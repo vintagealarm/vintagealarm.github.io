@@ -612,3 +612,11 @@ Do not rephrase this as "WHO approved ARSA" or "blind users found ARSA excellent
 
 
 **SUPERSEDED (refund sending status only) — 2026-10-16 PART-ONLY PROCUREMENT + REFUND PLAN:** Owner selected 60% as initial partial-refund ask (historical: not yet sent/accepted at that point; sending status superseded by CURRENT above; acceptance remains unconfirmed). AS1475 separate alarm click screw 57426 appears in eBay item 275186748488 variant selector, nominal USD7.99 plus displayed USD10.29 shipping; German Heß source indexes NOS 7426 click and 7436 spring but their prices are unverified. eBay 235537615409 has generic parts USD9.99, not proof it stocks 7426 or 7436. Seller return-cost motivation and acceptance probability not proven. Separate click fix from movement case retention and tactile minute-hand issue. Ledger holds URLs and FX snapshot. Public anecdotal 50% refund is not comparable transaction precedent or entitlement.
+
+
+## 15. 2026-11-28 — 触読比較モックのブラッシュアップ（非公開）
+
+- モック内の事実主張32件を本MapとLedgerの確定線で照合した。観察3件（2026-10-15動画／10-16訂正／10-19時針不動）を含む大半は確定線と一致。
+- 判断として実施: 年代の置き方の分離（型は Beitl の around 1956／1958年は掲載例／掲載個体の製造年は未確認）、切替カードと表の二重表示の解消、筒カナ一般解説の断定緩和、実サイト値へのデザイン統一。詳細と棄却分は CHANGE_DECISIONS.md の 2026-11-28 12:07 JST の記録に集約。
+- 保留: 冒頭リードと OWNER'S NOTE の文の重なりの扱い。外部監査（ChatGPT、Relay依頼済み・返信待ち）の結果で再判定する。
+- 公開状態は不変（research-settings.json: published: false、ja のみ）。公開判断・独立内部監査は未実施のまま。
