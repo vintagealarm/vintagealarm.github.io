@@ -136,6 +136,27 @@ Then comes the gong. Its clear, bright tone has earned
 - **Observed creative decision**: small seconds, aged 18K watch dial under changing light and an explicit bidirectional alarm-setting fact. Gong is mentioned, but actual hammer/tone-spring explanation (CYM-13) isn't in the visible text. Don't backfill the rest from a pre-publication draft.
 - **Distinction**: Prior `IG-CYM-001` highlighted 18K, open-work lugs, CHRONOMÈTRE and alarm sound; `IG-CYM-002` was an Edits still-photo side-profile Reel. This is a third separate published CYMA Reel, creative using new macro detail and partial reuse of CYM-09.
 
+### Fourth CYMA Reel — timing wheel — published 2026-12-02
+
+- **Content ID**: `IG-CYM-004`.
+- **Publication**: 2026-12-02 20:29 JST (user posted; Instagram API `created_at` 2026-12-02 03:29:03 PST). Public URL: https://www.instagram.com/reel/DgccqpFz9dM/ (post ID `18116851733588761`).
+- **Evidence**: Full published caption read back via the Instagram connector API on 2026-12-02 (not a screenshot). The API record also shows licensed BGM "Cafe Jazz" (Luminary Lofi & Jazz Cafe) attached to the Reel.
+- **Format**: Reel, approx. 21 seconds. Single user-shot take: display-back movement with the bottom-right timing wheel turning, flipped to the dial at the end. Primary asset CYM-03.
+- **Published caption (API verified 2026-12-02)**:
+
+```text
+Watch the gear at the bottom right. 🔔
+This is the timing wheel — the part that stops the alarm after about 8 seconds. The Cyma Time-O-Vox runs on a single barrel, shared by the time and the alarm, so the ring has to be cut short. One ring spends about 9 hours of power.
+Enjoy the beautiful sound played by its beautifully aged solid 18k gold case.
+Full owner's notes — and to compare how each watch rings, side by side — visit HOW THEY RING, via the link in bio.
+#alarmwatch #vintagewatch #cyma #watchmechanism #vintagealarm
+```
+
+- **Final creative selection**: 冒頭で観察位置を「右下の歯車」と指定し、それが鳴動を約8秒で止めるタイミングホイールであることを明かす。背景は1香箱の動力共有と、1回の鳴動で約9時間分のパワーリザーブ消費（WATCH Deep 04）。結びは経年した18K無垢ケースの音へ。CTAは HOW THEY RING への link in bio。
+- **承認稿からの公開差分**: 本文はユーザーが確定した日本語キャプションの英訳と一致する。ただし公開hashtagsは旧草案の `#alarmwatch #vintagewatch #cyma #watchmechanism #vintagealarm` で、投稿直前に実投稿16件と照合して提示した `#Cyma #TimeOVox #AlarmWatch #VintageWatch #horology` は公開本文に入っていない。公開側（API読み）を正として記録する。
+- **制作経緯の訂正記録**: ベルは当初この歯車を香箱側の動きと結びつけて台本を組んだが、ユーザーがタイミングホイールであると訂正。サイトCYMAページ §04「単一香箱のアラーム」に、鳴動時間を制御するタイミングホイールが約8秒間作動する様子を掲載個体の実機動画で確認できる旨が明記されていることを確認し、台本を組み直した。
+- **Insights**: 数値は `instagram-insights-timeseries.md` へ `IG-CYM-004` として7日判定時に記録する。このファイルには複製しない。
+
 
 ---
 
