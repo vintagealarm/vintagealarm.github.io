@@ -704,6 +704,39 @@
 
 ---
 
+### Snapshot — 2026-12-03 08:07 JST
+- observed_at_jst: 2026-12-03 08:07
+- content_id: IG-CYM-004
+- published_at_jst: 2026-12-02 20:29
+- elapsed_since_publish: 11h38m
+- views: 1318
+- viewers: 1140
+- average_watch_time: 7s
+- likes: 33
+- reposts: 2
+- saves: 7
+- follows: 1
+- profile_accesses: 7
+- skip_rate: 39.9%
+- share_rate: 0.4%
+- like_rate: 2.9%
+- save_rate: 0.6%
+- repost_rate: 0.2%
+- comment_rate: 0.0%
+- non_followers: 93.7%
+- age: 13–17 2.5% / 18–24 29.6% / 25–34 40.3% / 35–44 12.5% / 45–54 7.1% / 55–64 3.9% / 65+ 4.0%
+- age_18_34_combined: 69.9%
+- countries: India 29.0% / Turkey 10.8% / France 6.3% / United States 4.9% / Italy 3.7%
+- gender: male 99.3% / female 0.7%
+- top_source_reels_tab_pct: 73.7
+- top_source_explore_pct: 17.2
+- top_source_feed_pct: 8.9
+- top_source_profile_pct: 0.2
+- source_status: HANDOFF_RECOVERED
+- note: User-supplied observation report; original screenshots not independently inspected in this turn. Separate send icon count 4; exact Insights share count and comment count unconfirmed. Instagram labels skip low, share high, like low, save high, repost high, comment low. View trajectory reportedly slowed below usual Reel after several hours. Publication minute corroborated by content-inventory.md.
+
+---
+
 # Pierce Duofon
 
 ## Publication evidence
