@@ -702,8 +702,6 @@
 - screenshot_evidence: IMG_3208.jpeg; IMG_3209.png; IMG_3210.png; IMG_3211.png; IMG_3212.png; IMG_3213.png; IMG_3214.png; IMG_3215.png
 - note: Own-post overlay displayed 1,268 views and 27 likes; Insights displayed 1,269 views and 27 likes at ~06:37. Separate UI surfaces, not sequential observations. Earlier 19:04 snapshot had 628 views/375 viewers; later snapshot shows 1,269 views/1,091 viewers. Avoid inferring replays or converting viewers-vs-views discrepancy into a causal story.
 
----
-
 ### Snapshot — 2026-12-03 08:07 JST
 - observed_at_jst: 2026-12-03 08:07
 - content_id: IG-CYM-004
@@ -734,6 +732,48 @@
 - top_source_profile_pct: 0.2
 - source_status: HANDOFF_RECOVERED
 - note: User-supplied observation report; original screenshots not independently inspected in this turn. Separate send icon count 4; exact Insights share count and comment count unconfirmed. Instagram labels skip low, share high, like low, save high, repost high, comment low. View trajectory reportedly slowed below usual Reel after several hours. Publication minute corroborated by content-inventory.md.
+
+### Snapshot — 2026-12-03 20:37 JST
+- observed_at_jst: 2026-12-03 20:37
+- content_id: IG-CYM-004
+- published_at_jst: 2026-12-02 20:29
+- elapsed_since_publish: 24h08m
+- age_of_post_display: 1日前
+- reel_duration: graph axis 0:00–0:20; exact duration not independently confirmed
+- views: 1407
+- viewers: 1205
+- average_watch_time: 7s
+- likes: 43
+- comments: 0
+- reposts: 2
+- shares: UI `--` (count unconfirmed)
+- saves: 8
+- follows: 2
+- profile_accesses: 8
+- skip_rate: 40.1%
+- share_rate: 0.3%
+- like_rate: 3.6%
+- save_rate: 0.7%
+- repost_rate: 0.2%
+- comment_rate: 0.0%
+- followers: 6.3%
+- non_followers: 93.7%
+- age: 13–17 2.4% / 18–24 28.5% / 25–34 38.9% / 35–44 13.6% / 45–54 7.1% / 55–64 5.4% / 65+ 4.0%
+- age_18_34_combined: 67.4%
+- countries: India 27.4% / Turkey 10.3% / France 6.1% / Japan 5.6% / United States 5.6%
+- gender: male 99.4% / female 0.6%
+- top_source_reels_tab_pct: 70.4
+- top_source_explore_pct: 16.1
+- top_source_feed_pct: 13.3
+- top_source_search_pct: 0.1
+- top_source_profile_pct: 0.1
+- screenshot_ui_quality_note: skip low (green), share high, like low, save high, repost high, comment low
+- normal_reel_baseline_graph_note: purple trajectory initially above usual gray dashed curve, crosses near 1200 views and remains below usual trajectory at observation; no exact comparator data
+- retention_curve_observation: graph falls to around 50% at 4–5s and around 10–12% by 20s; visual estimates, not exact UI values
+- likes_at_video_frame: prominent spikes in first 0–1s, near 4s and at 20s; exact counts not supported
+- source_status: CANONICAL_LOG_SCREENSHOT
+- screenshot_evidence: IMG_3594.webp; IMG_3595.png; IMG_3596.png; IMG_3597.png; IMG_3598.png; IMG_3599.png; IMG_3600.png; IMG_3601.png; IMG_3602.png
+- note: Separate own-post UI at 20:37 shows 1385 views, 41 likes, 2 reposts, send icon 4, and BGM label Autumn Jazz · Pumpkin Spice (Autumn Jazz); Insights shows 1407 views, 43 likes, 2 reposts and share count unavailable. Keep UI surfaces separate, not sequential growth. Visible caption begins Watch the gear at the bottom right; full caption already recorded in published copy, not independently visible here. Bio-link clicks not displayed. Publication time from existing canonical evidence. BGM display differs from the previous API record; reason unconfirmed.
 
 ---
 
