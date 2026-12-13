@@ -595,7 +595,7 @@ Do not rephrase this as "WHO approved ARSA" or "blind users found ARSA excellent
 
 ## 14. ARSA RESEARCH v1 — comparison design gate (2026-10-12)
 
-**CURRENT:** Keep five DEEP DIVE chapters. Vendor photo evidence supports **12=3 / 9=2 / 3=1 / 6=1** tactile marks in the pictured individual specimen. The specimen-only DEEP DIVE 03 paragraph and source/provenance row are retained in draft PR #235.
+**CURRENT:** Keep five DEEP DIVE chapters. The owner's specimen shows **12=3 / 3=2 / 6=2 / 9=2** raised dots. The earlier single-dot reading at 3 and 6 is withdrawn; this count applies only to the photographed dial. [2026-12-13 correction and both photographs](ARSA_BLIND_ALARM_LEDGER.md#2026-12-13-arsa-dial-marker-count). The specimen-only DEEP DIVE 03 paragraph and source/provenance row are retained in draft PR #235.
 
 **REJECTED, NOT TO BE USED:** The earlier SVG triptych `tactile-alarm-comparison-v1.svg` showed an invented line-art ARSA in spite of the explicit user requirement for an **actual ARSA specimen photo** and schematized undocumented portions of other watches. It was deleted from the draft PR, its DEEP DIVE 04 image attachment removed, and the `wide-zoom` changes to shared DeepDive UI/schema/layout checks reverted. Do not resurrect the deleted SVG or call passing CI proof of design acceptance.
 
