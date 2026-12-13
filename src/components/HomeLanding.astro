@@ -1,5 +1,6 @@
 ---
 import SectionMast from './SectionMast.astro';
+import HomeListening from './HomeListening.astro';
 import researchSettings from '../data/research-settings.json';
 import howTheyRingSettings from '../data/how-they-ring-settings.json';
 
@@ -81,7 +82,7 @@ const languageLinks = locale === 'ja'
     </div>
   </section>
 
-  <slot name="after-cover" />
+  {locale === 'ja' && showSoundOnTop && <HomeListening />}
 
   <nav class="shell home-index" aria-label={copy.navAria}>
     <div class="home-index-head" aria-hidden="true"><span>CONTENTS</span><span>{contentCount}</span></div>

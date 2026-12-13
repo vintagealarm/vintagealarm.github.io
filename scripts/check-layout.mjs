@@ -25,7 +25,6 @@ const arsaPreviewRoutes = [
   'preview/watch/arsa-blind-alarm/de/'
 ];
 const routes = [
-  'lab/top-b2/',
   '',
   'history/',
   'owners-notes/',
@@ -51,7 +50,8 @@ const routes = [
   ...arsaPreviewRoutes,
   'history/smartwatch/'
 ];
-const widths = [320, 390, 768];
+const widths = [320, 375, 390, 768, 1440];
+const homeOnlyWidths = new Set([375, 1440]);
 
 const browser = await chromium.launch({ headless: true });
 const failures = [];
@@ -64,7 +64,7 @@ try {
     });
     const page = await context.newPage();
 
-    for (const route of routes) {
+    for (const route of homeOnlyWidths.has(width) ? [''] : routes) {
       const url = new URL(route, root).href;
       const response = await page.goto(url, { waitUntil: 'networkidle' });
       if (!response?.ok()) {
@@ -96,7 +96,7 @@ try {
         failures.push(`${width}px ${route || '/'}: broken images: ${result.brokenImages.join(', ')}`);
       }
 
-      if (route === 'lab/top-b2/') {
+      if (route === '' && await page.locator('.home-ring').count()) {
         const aligned = await page.evaluate(() => {
           const pair = selector => {
             const rects = Array.from(document.querySelectorAll(selector), el => el.getBoundingClientRect());
@@ -104,11 +104,18 @@ try {
             return rects.length === 2 && a.width > 0 && a.height >= 44 && a.right <= b.left &&
               ['top', 'width', 'height'].every(key => Math.abs(a[key] - b[key]) <= 1);
           };
-          return pair('.ring-frame') && pair('.ring-play') &&
+          const centered = [...document.querySelectorAll('.ring-card')].every(card => {
+            const box = card.getBoundingClientRect();
+            const frame = card.querySelector('.ring-frame').getBoundingClientRect();
+            const photoColumn = matchMedia('(max-width:760px)').matches
+              ? box.width : parseFloat(getComputedStyle(card).gridTemplateColumns);
+            return Math.abs(frame.left + frame.width / 2 - box.left - photoColumn / 2) <= 1;
+          });
+          return centered && pair('.ring-frame') && pair('.ring-play') &&
             [...document.querySelectorAll('.ring-name,.ring-play,.ring-heading,.ring-link')]
               .every(el => el.scrollWidth <= el.clientWidth + 1);
         });
-        if (!aligned) failures.push(`${width}px B-2: uneven or clipped listening controls`);
+        if (!aligned) failures.push(`${width}px B-2: uncentered portraits or uneven/clipped listening controls`);
       }
 
       if (arsaPreviewRoutes.includes(route) && width <= 390) {

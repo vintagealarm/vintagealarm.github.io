@@ -2566,3 +2566,13 @@
 - **検証状態**：対象のAstroビルド、Chrome 320/390/768/1440px、単体HTML 375px、実音源の同時再生・片側停止・終了、疑似タッチとキーボードを確認。iPhone実機・公開確認は未実施。
 - **関連**：lab/top-b2-20261213、src/pages/lab/top-b2/index.astro、scripts/top-b2.mjs、check-build-output / check-layout / check-live-site。起点はU提示のB-2修正版。公開判断は未決。
 - **日時根拠**：実行ホストのTokyo Standard Time換算で2026-12-13 13:02 JSTを確認。
+
+### 2026-12-13 14:14 JST — B-2を日本語TOPの表紙直後へ組み込み
+
+- **変更**：Pierce Duofon（WECKER）／Citizen Alarmの試聴を日本語TOPの表紙直後に配置。狭い幅では実機写真を各カード内で水平中央に置く。
+- **理由**：りまの赤丸指示に合わせて、実物写真だけを各枠の中心に寄せ、承認済みの構成を維持する。
+- **旧状態・棄却**：左寄せ写真、目次後への移動、試聴の縦積み、lab専用の表示は採用しない。
+- **影響範囲**：日本語TOPのみ。音源・写真・表紙・目次04・公開フラグ・英語/独語TOPは変更しない。従来のlabページは本番配布物に含めない。
+- **検証状態**：公開前にbuild / mobile layout / live gateを揃える。iPhone実機は未確認。
+- **関連**：PR #283、HomeListening、check-build-output / check-layout / check-live-site。
+- **日時根拠**：作業ホスト 2026-12-13T05:14:01Z → 2026-12-13 14:14 JST。

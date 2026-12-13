@@ -1,4 +1,4 @@
-import { checkTopB2, topB2 } from './top-b2.mjs';
+import { checkTopB2 } from './top-b2.mjs';
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
@@ -477,7 +477,9 @@ const soundProdPath = path.join(dist, 'how-they-ring', 'index.html');
 const adminPath = path.join(dist, 'admin', 'index.html');
 const soundProdHtml = fs.existsSync(soundProdPath) ? fs.readFileSync(soundProdPath, 'utf8') : '';
 const adminHtml = fs.existsSync(adminPath) ? fs.readFileSync(adminPath, 'utf8') : '';
-checkTopB2(fs.readFileSync(path.join(dist, topB2, 'index.html'), 'utf8'), homeHtml, sitemap, failures);
+checkTopB2({home: homeHtml, english: englishHomeHtml, german: germanHomeHtml, sitemap,
+  enabled: howTheyRingRelease.productionPublished && howTheyRingRelease.showOnTop}, failures);
+if (fs.existsSync(path.join(dist, 'lab/top-b2/index.html'))) failures.push('B-2: lab variant should not ship');
 
 const soundProdUrl = 'https://vintagealarm.github.io/how-they-ring/';
 
