@@ -28,6 +28,14 @@ if (watchStates.some((item) => item.slug === 'cyma-time-o-vox' && item.published
 }
 if (howTheyRingRelease.productionPublished) required['/how-they-ring/'] = ['CollectionPage'];
 
+const homeAlternates = new Map([
+  ['ja', '/'],
+  ['en', '/en/'],
+  ['de', '/de/'],
+  ['x-default', '/']
+]);
+const homeRoutes = new Set(homeAlternates.values());
+
 const errors = [], seen = new Set();
 const titles = new Map(), descriptions = new Map();
 for (const file of files().filter(f => f.endsWith('.html'))) {
@@ -57,6 +65,17 @@ for (const file of files().filter(f => f.endsWith('.html'))) {
   };
   const canonical = canonicalNodes[0] ? attr(canonicalNodes[0], 'href') : '';
   if (canonicalNodes.length !== 1 || canonical !== origin + page) fail(`canonical must be ${origin + page}`);
+  if (homeRoutes.has(page)) {
+    const matches = nodes.filter(n => n.tagName === 'link' &&
+      attr(n, 'rel')?.split(/\s+/).includes('alternate') && attr(n, 'hreflang') !== undefined);
+    for (const [code, path] of homeAlternates) {
+      const links = matches.filter(n => attr(n, 'hreflang') === code);
+      if (links.length !== 1 || links[0].parentNode?.tagName !== 'head' || attr(links[0], 'href') !== origin + path) {
+        fail(`home hreflang ${code} must appear once in <head> and point to ${origin + path}`);
+      }
+    }
+    if (matches.some(n => !homeAlternates.has(attr(n, 'hreflang')))) fail('unexpected home hreflang');
+  }
   const titleNodes = nodes.filter(n => n.tagName === 'title');
   const title = titleNodes[0] ? content(titleNodes[0]).trim() : '';
   if (titleNodes.length !== 1 || !title) fail('missing/duplicate/empty title');

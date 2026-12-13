@@ -37,6 +37,22 @@ try {
   run('check-seo', false, 'canonical must be');
   fs.writeFileSync(home, original.replace(/<meta name="description"[^>]*>/, ''));
   run('check-seo', false, 'description');
+  const homeEnTag = '<link rel="alternate" hreflang="en" href="https://vintagealarm.github.io/en/">';
+  for (const relativePath of ['index.html', path.join('en', 'index.html'), path.join('de', 'index.html')]) {
+    const localHome = path.join(fixture, relativePath);
+    const clean = fs.readFileSync(path.join('dist', relativePath), 'utf8');
+    assert.ok(clean.includes(homeEnTag), relativePath);
+    for (const bad of [
+      clean.replace(homeEnTag, ''),
+      clean.replace(homeEnTag, homeEnTag.repeat(2)),
+      clean.replace(homeEnTag, homeEnTag.replace('https://vintagealarm.github.io', '')),
+      clean.replace(homeEnTag, '').replace('</body>', homeEnTag + '</body>')
+    ]) {
+      fs.writeFileSync(localHome, bad);
+      run('check-seo', false, 'home hreflang en must');
+    }
+    fs.writeFileSync(localHome, clean);
+  }
   fs.writeFileSync(home, original.replace('</body>', '<a href="mailto:test@example.com">mail</a><a href="tel:123">phone</a><a href="https://example.com/missing#fragment">external</a></body>'));
   run('check-internal-links', true);
   fs.writeFileSync(home, original);
@@ -47,7 +63,7 @@ try {
   fs.writeFileSync(localizedProbe, localizedOriginal);
   run('check-localized-visible-text', true);
   run('check-internal-links', true); run('check-seo', true); run('check-localized-visible-text', true);
-  console.log('Quality gate regression tests: PASS — URL, fragment, asset, srcset, canonical, description, localized-language leakage, exclusions and restored output');
+  console.log('Quality gate regression tests: PASS — URL, fragment, asset, srcset, canonical, description, reciprocal home hreflang, localized-language leakage, exclusions and restored output');
 } finally {
   fs.rmSync(fixture, { recursive: true, force: true });
 }
