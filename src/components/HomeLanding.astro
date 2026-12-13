@@ -1,5 +1,6 @@
 ---
 import SectionMast from './SectionMast.astro';
+import HomeListening from './HomeListening.astro';
 import researchSettings from '../data/research-settings.json';
 import howTheyRingSettings from '../data/how-they-ring-settings.json';
 
@@ -80,6 +81,8 @@ const languageLinks = locale === 'ja'
       <img class="art-digital" src={`${base}images/history-motifs/1970s-digital-watercolor.png`} alt="" />
     </div>
   </section>
+
+  {showSoundOnTop && <HomeListening locale={locale} soundHref={soundHref} />}
 
   <nav class="shell home-index" aria-label={copy.navAria}>
     <div class="home-index-head" aria-hidden="true"><span>CONTENTS</span><span>{contentCount}</span></div>

@@ -50,7 +50,9 @@ const routes = [
   ...arsaPreviewRoutes,
   'history/smartwatch/'
 ];
-const widths = [320, 390, 768];
+const widths = [320, 375, 390, 768, 1440];
+const homeRoutes = ['', 'en/', 'de/'];
+const homeOnlyWidths = new Set([375, 1440]);
 
 const browser = await chromium.launch({ headless: true });
 const failures = [];
@@ -63,7 +65,7 @@ try {
     });
     const page = await context.newPage();
 
-    for (const route of routes) {
+    for (const route of homeOnlyWidths.has(width) ? homeRoutes : routes) {
       const url = new URL(route, root).href;
       const response = await page.goto(url, { waitUntil: 'networkidle' });
       if (!response?.ok()) {
@@ -93,6 +95,43 @@ try {
       }
       if (result.brokenImages.length) {
         failures.push(`${width}px ${route || '/'}: broken images: ${result.brokenImages.join(', ')}`);
+      }
+
+      if (homeRoutes.includes(route) && await page.locator('.home-ring').count()) {
+        const aligned = await page.evaluate(() => {
+          const pair = selector => {
+            const rects = Array.from(document.querySelectorAll(selector), el => el.getBoundingClientRect());
+            const [a, b] = rects;
+            return rects.length === 2 && a.width > 0 && a.height >= 44 && a.right <= b.left &&
+              ['top', 'width', 'height'].every(key => Math.abs(a[key] - b[key]) <= 1);
+          };
+          const shell = document.querySelector('.home-ring').getBoundingClientRect();
+          const grid = document.querySelector('.ring-grid').getBoundingClientRect();
+          const lead = document.querySelector('.ring-lead').getBoundingClientRect();
+          const hint = document.querySelector('.ring-duet')?.getBoundingClientRect();
+          if (!hint?.height || Math.abs(hint.right - shell.right) > 1 || hint.bottom > grid.top) return false;
+          const sameRow = hint.left >= lead.right && hint.top < lead.bottom;
+          if (!sameRow && hint.top < lead.bottom) return false;
+          if (document.documentElement.lang === 'ja' && shell.width >= 350 && !sameRow) return false;
+          const centered = Math.abs(grid.left + grid.right - shell.left - shell.right) <= 2;
+          const cardsAligned = [...document.querySelectorAll('.ring-card')].every(card => {
+            const play = card.querySelector('.ring-play');
+            const note = play.nextElementSibling;
+            if (!note?.matches('.ring-note') || note.id !== play.getAttribute('aria-describedby')) return false;
+            const button = play.getBoundingClientRect();
+            const caption = note.getBoundingClientRect();
+            if (!caption.height || caption.top < button.bottom || Math.abs(caption.left - button.left) > 1) return false;
+            const box = card.getBoundingClientRect();
+            const frame = card.querySelector('.ring-frame').getBoundingClientRect();
+            const photoColumn = matchMedia('(max-width:760px)').matches
+              ? box.width : parseFloat(getComputedStyle(card).gridTemplateColumns);
+            return Math.abs(frame.left + frame.width / 2 - box.left - photoColumn / 2) <= 1;
+          });
+          return centered && cardsAligned && pair('.ring-frame') && pair('.ring-play') &&
+            [...document.querySelectorAll('.ring-name,.ring-play,.ring-note,.ring-heading,.ring-link,.ring-lead,.ring-duet')]
+              .every(el => el.scrollWidth <= el.clientWidth + 1);
+        });
+        if (!aligned) failures.push(`${width}px ${route || '/'} B-2: misaligned hint, grid, portraits, controls or captions`);
       }
 
       if (arsaPreviewRoutes.includes(route) && width <= 390) {

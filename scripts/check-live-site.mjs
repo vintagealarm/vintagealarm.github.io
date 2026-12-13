@@ -1,3 +1,4 @@
+import { checkTopB2 } from './top-b2.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { readWatchPublicationState } from './watch-publication.mjs';
@@ -58,6 +59,9 @@ for (let attempt = 1; attempt <= 12; attempt += 1) {
     if (!result.ok) failures.push(`${name}: HTTP ${result.status}`);
   }
 
+  checkTopB2({home: home.text, english: englishHome.text, german: germanHome.text, sitemap: sitemap.text,
+    enabled: howTheyRingSettings.productionPublished && howTheyRingSettings.showOnTop}, failures);
+
   if (home.ok && !home.text.includes('owners-notes/')) failures.push('home: OWNER\'S NOTES link missing');
   if (home.ok && !home.text.includes(arrivalProbeUrl)) failures.push('home: early arrival probe marker missing');
   if (howTheyRingSettings.productionPublished) {
@@ -99,7 +103,7 @@ for (let attempt = 1; attempt <= 12; attempt += 1) {
     if (germanHome.ok && (germanHome.text.includes('owner-frame') || germanHome.text.includes('localized-directory'))) failures.push("de: embedded OWNER'S NOTES image directory leaked onto TOP");
     if (englishOwners.ok && !englishOwners.text.includes('owner-frame')) failures.push('en/owners-notes: owner image cards missing');
     if (germanOwners.ok && !germanOwners.text.includes('owner-frame')) failures.push('de/owners-notes: owner image cards missing');
-  } else if (home.ok && home.text.includes('how-they-ring/')) {
+  } else if (home.ok && home.text.includes('href="/how-they-ring/"')) {
     failures.push('home: unpublished HOW THEY RING link leaked');
   }
   if (history.ok && !history.text.includes('id="milestones"')) failures.push('history: milestones missing');

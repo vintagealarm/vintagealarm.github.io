@@ -969,6 +969,9 @@ const specimens = orderedSlugs
                     watch.recordings.map((recording) => (
                       <div>
                         <p>{copy.recordingLabel(recording.label)}</p>
+                        {watch.slug === 'pierce-duofon' && recording.label === 'SIGNAL / 振動のみ（静音）' && (
+                          <small class="signal-note">{copy.signalNote}</small>
+                        )}
                         {recording.src?.trim() ? (
                           <audio controls preload="none" src={`${base}${recording.src.replace(/^\//, '')}`}></audio>
                         ) : (
