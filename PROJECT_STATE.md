@@ -1,6 +1,6 @@
 # VINTAGE ALARM — CURRENT PROJECT STATE
 
-更新日: 2026-10-06
+更新日: 2026-12-13
 
 この文書は、VINTAGE ALARMで作業を再開するときに最初に読む「現在位置の索引」です。
 
@@ -61,7 +61,7 @@ VINTAGE ALARMは、機械式アラーム腕時計の歴史・実機・音・一�
 
 - 正規公開ホスト: `https://vintagealarm.github.io/`
 - 旧 `orima1995-create.github.io/orima1995-creator.github.io/` はlegacy扱い
-- 主セクション: HISTORY / OWNER'S NOTES / WATCH / RESEARCH
+- 主な公開セクション: HISTORY / OWNER'S NOTES / WATCH / HOW THEY RING。独立RESEARCHの公開可否は下記の設定を参照
 - SMARTWATCHはHISTORYのエピローグ。検索流入目的ではなく `noindex,follow`、sitemap対象外
 - 日本語WATCH本文が多言語版の意味上の正本
 - 公開中のWATCH routeの正本は `src/content/watches/*.md` の `published: true`。**公開本数と対象一覧をこのStateへ固定しない**。`public/llms.txt` と各checkerは作業時点のfrontmatterへ追従する。Analytics運用上の **measurement target 5本**（Basis / Pierce / Cyma / Citizen / Westclox）は公開状態とは別の固定groupingとする
@@ -74,7 +74,7 @@ VINTAGE ALARMは、機械式アラーム腕時計の歴史・実機・音・一�
 - WATCH末尾「次の一本」の正本は `src/data/watch-recommendations.ts`
 - WATCH研究メタデータ / 修正履歴の正本は `src/data/watch-research/` と `src/data/watch-research.ts`
 - RESEARCH表示は `src/data/research-settings.json` の `published` で公開可否、`locales` で公開言語を制御する
-- **RESEARCH公開対象は日本語のみ。** ARSA Blind Alarmの独立RESEARCHは `/research/arsa-blind-alarm/` で表示し、EN / DE RESEARCH routeは撤回状態を維持する。**通常ARSA WATCHはJA `/arsa-blind-alarm/`、EN `/en/arsa-blind-alarm/`、DE `/de/arsa-blind-alarm/` を公開する。** `src/content/watches/arsa-blind-alarm.md` の `published: true` が3言語共通release gateで、EN / DE本文は `src/data/watch-locales/arsa-en.json` / `arsa-de.json` のPages CMS editable dataを参照する。既存の `noindex,nofollow,noarchive` プレビュー3言語は確認用として維持し、sitemapには載せない。
+- 独立RESEARCHと通常のWATCHは別の公開設定。独立RESEARCHは現行の [`research-settings.json`](src/data/research-settings.json) で `published: false`。**RESEARCH公開対象は日本語のみ。** `locales: ["ja"]` は公開を有効にした場合の対象言語であり、現在日本語版が公開中という意味ではない。通常のARSA WATCHはJA `/arsa-blind-alarm/`、EN `/en/arsa-blind-alarm/`、DE `/de/arsa-blind-alarm/` で公開。`src/content/watches/arsa-blind-alarm.md` の `published: true` が3言語共通release gateで、EN / DE本文は `src/data/watch-locales/arsa-en.json` / `arsa-de.json` のPages CMS editable dataを参照する。既存の `noindex,nofollow,noarchive` プレビュー3言語は確認用として維持し、sitemapには載せない。
 - 視聴者画面には制作・編集・公開状態のメタ説明を出さない。認証付きプレビューも同様で、保護は認証と `noindex` で行う
 - HOW THEY RING上段の代表機はHISTORY正本の著名機を使う。現行の所有・掲載個体一覧を代表機として転記しない
 - HOW THEY RINGの現行分類は **GONG / CASEBACK の2種類だけ**。詳細機構を第三・第四カテゴリへ増やさない。
@@ -88,9 +88,9 @@ VINTAGE ALARMは、機械式アラーム腕時計の歴史・実機・音・一�
 - FIG.03 CASEBACK: 「ピン伝達型 — JUNGHANS MINIVOX」。
 - FIG.04 CASEBACK: 「BELL-BASE型 — LANCO-FON · CAL.1241」。Lanco-Fon全体へ一般化しない。Cal.1241は資料上hammerがGlockeを打つことを確認したため、このcaliberに限定する。
 - HOW THEY RINGの機構図根拠は、各FIGにつき確定的な1出典だけを折りたたみ表示する。原則『The Alarm Wristwatch』『ALARM AM ARM』を優先し、2冊で直接支えられない場合のみ外部資料1件を採用する。補助資料は内部検証用で、閲覧者へ列挙しない。GONG / CASEBACKと各型名はVINTAGE ALARMでの整理として明示する。
-- 掲載個体の大分類は CYMA Time-O-Vox / Pierce Duofon / Wittnauer 10WA＝GONG、Citizen Alarm / Westclox Watchlarm / Basis Alarm＝CASEBACK。
-- Pierce Duofonの二音源表示は **WECKER / 音あり** と **SIGNAL / 音無し**。ファイル名由来の WAKER / SILENT を表示ラベルへ戻さない。
-- HOW THEY RINGのページ名／TOP入口表示名は **HOW THEY RING**。旧「音で選ぶ」は失効。TOPではOWNER'S NOTES直下に置く。**共通ハンバーガーメニュー内の日本語ラベルだけは「音で見る」**とする。
+- HOW THEY RINGの掲載個体・分類・音源は [`src/content/how-they-ring/`](src/content/how-they-ring/) を参照。表示対象は [`試聴室の実装`](src/pages/lab/how-they-ring/index.astro) の表示順に従い、WATCHと試聴項目の両方が公開状態の個体。この索引には本数・分類の一覧を複製しない。
+- Pierce DuofonのWECKER / SIGNALの表示と音源は [`pierce-duofon.md`](src/content/how-they-ring/pierce-duofon.md)、多言語の表示・録音注記は [`how-they-ring-localizations.ts`](src/data/how-they-ring-localizations.ts) を参照。ファイル名由来の WAKER / SILENT を表示ラベルへ戻さない。
+- HOW THEY RINGのページ名／TOP入口表示名は **HOW THEY RING**。日英独TOPの展示は表紙直後、CONTENTSの前。配置は [`HomeLanding.astro`](src/components/HomeLanding.astro)、公開設定は [`how-they-ring-settings.json`](src/data/how-they-ring-settings.json) を参照。旧「音で選ぶ」は失効し、共通ハンバーガーメニュー内の日本語ラベルは「音で見る」。
 - 履歴保持: **PR / branch / commit / decision / rejected・superseded候補は、整理だけを理由に削除しない。** 現行作業キューと履歴保存を分離し、不要になった作業は close / draft / superseded / HOLD 等で退避する。過去の取捨選択・訂正・撤回理由はGitHub履歴と `CHANGE_DECISIONS.md` から再参照できる状態を維持する。
 - active queueと履歴の境界: **open PR = 現在の作業候補、closed / superseded PRとPRなしbranch = 原則HISTORY**。例外は会話または正本で明示的に作業中指定されたbranchのみ。これによりbranch数が増えても、履歴保存と現在作業の発見性を両立する。
 - Manager Control Plane pilot: `.codex/MANAGER_CONTROL_PLANE.md`。Task Envelope field正本は `.codex/TASK_ENVELOPE_TEMPLATE.md`。lifecycle / Chat Audit / VerifierはManager、分野固有CURRENT / write contractは各domain ownerを正とし、このStateへ再定義しない
