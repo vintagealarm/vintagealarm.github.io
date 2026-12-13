@@ -17,8 +17,10 @@ export function checkTopB2({home, english, german, sitemap, enabled}, failures) 
     const contents = html.indexOf('class="shell home-index"');
     const soundUrl = `href="${route}how-they-ring/"`;
     if (html.includes('/lab/top-b2/')) fail('obsolete lab route linked');
+    // The shared menu can still link to the public room while showOnTop is off.
+    const inContents = contents >= 0 && html.slice(contents).includes(soundUrl);
     if (!enabled) {
-      if (ring >= 0 || html.includes(soundUrl)) fail('listening exhibit or link visible while disabled');
+      if (ring >= 0 || inContents) fail('listening exhibit or link visible while disabled');
       continue;
     }
     if (!(cover >= 0 && cover < ring && ring < contents)) {
@@ -27,7 +29,7 @@ export function checkTopB2({home, english, german, sitemap, enabled}, failures) 
     }
     if (html.indexOf(ringClass, ring + 1) >= 0) fail('duplicate listening section');
     const section = html.slice(ring, contents);
-    if (!section.includes('HOW THEY RING') || !section.includes(soundUrl) || !html.slice(contents).includes(soundUrl)) {
+    if (!section.includes('HOW THEY RING') || !section.includes(soundUrl) || !inContents) {
       fail('missing heading or localized listening / contents link');
     }
     if (route !== '/' && /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u.test(section)) {
