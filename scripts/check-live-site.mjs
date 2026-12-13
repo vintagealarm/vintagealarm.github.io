@@ -1,3 +1,4 @@
+import { checkTopB2, topB2 } from './top-b2.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { readWatchPublicationState } from './watch-publication.mjs';
@@ -57,6 +58,10 @@ for (let attempt = 1; attempt <= 12; attempt += 1) {
   ]) {
     if (!result.ok) failures.push(`${name}: HTTP ${result.status}`);
   }
+
+  const trial = await get(topB2);
+  if (!trial.ok) failures.push(`B-2: HTTP ${trial.status}`);
+  else checkTopB2(trial.text, home.text, sitemap.text, failures);
 
   if (home.ok && !home.text.includes('owners-notes/')) failures.push('home: OWNER\'S NOTES link missing');
   if (home.ok && !home.text.includes(arrivalProbeUrl)) failures.push('home: early arrival probe marker missing');

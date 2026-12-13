@@ -2556,3 +2556,13 @@
 - **検証状態**：修復branchで実描画回帰テストをCIでPASS後、PRをmainへmerge、Cloudflare Worker本番deploy、APIの認証境界と到達性を検証。Safari実機の認証済み描画は機密パスワードを持たないため未確認と明記し、デプロイ成功を実機検証済みと混同しない。
 - **関連**：直近のInstagram表示改修PR #278、`main` SHA `b4a79fbdc5115430038386fa1dd425b6a9549de8`、修正commit `7e2a918b`、回帰テストcommit `3e00ca20`、ブラウザテスト補完commit `1f20333a`、ユーザー提供Safariスクリーンショットのエラー全文。
 - **日時根拠**：実行ホスト `2026-11-11T11:45:51.187Z → 2026-11-11 20:45 JST`。ユーザー提示画面の時刻 `15:32` と本作業時刻を区別する。
+
+### 2026-12-13 13:02 JST — TOP B-2の試聴展示をlabに分離
+
+- **変更**：Uが提示したB-2修正版をテスト実装。表紙直後にPierce Duofon（WECKER）とCitizen Alarmの試聴を横並びで置き、目次04も維持。各録音は個別に再生・停止できる。
+- **理由**：目次を経由せず実機音を聴ける配置を、現行の表紙・目次と組み合わせて評価する。
+- **旧状態・棄却**：試聴を目次末尾に送る案、モード選択欄、左右で異なる操作を採用しない。公開TOPは現状維持。
+- **影響範囲**：/lab/top-b2/ のみ。HomeLandingに空の差し込み口を追加。noindex,nofollow、サイトマップ外。本番TOP・公開フラグ・素材は変更しない。
+- **検証状態**：対象のAstroビルド、Chrome 320/390/768/1440px、単体HTML 375px、実音源の同時再生・片側停止・終了、疑似タッチとキーボードを確認。iPhone実機・公開確認は未実施。
+- **関連**：lab/top-b2-20261213、src/pages/lab/top-b2/index.astro、scripts/top-b2.mjs、check-build-output / check-layout / check-live-site。起点はU提示のB-2修正版。公開判断は未決。
+- **日時根拠**：実行ホストのTokyo Standard Time換算で2026-12-13 13:02 JSTを確認。

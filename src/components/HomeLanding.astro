@@ -81,6 +81,8 @@ const languageLinks = locale === 'ja'
     </div>
   </section>
 
+  <slot name="after-cover" />
+
   <nav class="shell home-index" aria-label={copy.navAria}>
     <div class="home-index-head" aria-hidden="true"><span>CONTENTS</span><span>{contentCount}</span></div>
     <a href={historyHref}>

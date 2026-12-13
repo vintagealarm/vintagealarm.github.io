@@ -1,3 +1,4 @@
+import { checkTopB2, topB2 } from './top-b2.mjs';
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
@@ -476,6 +477,8 @@ const soundProdPath = path.join(dist, 'how-they-ring', 'index.html');
 const adminPath = path.join(dist, 'admin', 'index.html');
 const soundProdHtml = fs.existsSync(soundProdPath) ? fs.readFileSync(soundProdPath, 'utf8') : '';
 const adminHtml = fs.existsSync(adminPath) ? fs.readFileSync(adminPath, 'utf8') : '';
+checkTopB2(fs.readFileSync(path.join(dist, topB2, 'index.html'), 'utf8'), homeHtml, sitemap, failures);
+
 const soundProdUrl = 'https://vintagealarm.github.io/how-they-ring/';
 
 if (!fs.existsSync(adminPath)) failures.push('CMS admin entrance missing: dist/admin/index.html');

@@ -25,6 +25,7 @@ const arsaPreviewRoutes = [
   'preview/watch/arsa-blind-alarm/de/'
 ];
 const routes = [
+  'lab/top-b2/',
   '',
   'history/',
   'owners-notes/',
@@ -93,6 +94,21 @@ try {
       }
       if (result.brokenImages.length) {
         failures.push(`${width}px ${route || '/'}: broken images: ${result.brokenImages.join(', ')}`);
+      }
+
+      if (route === 'lab/top-b2/') {
+        const aligned = await page.evaluate(() => {
+          const pair = selector => {
+            const rects = Array.from(document.querySelectorAll(selector), el => el.getBoundingClientRect());
+            const [a, b] = rects;
+            return rects.length === 2 && a.width > 0 && a.height >= 44 && a.right <= b.left &&
+              ['top', 'width', 'height'].every(key => Math.abs(a[key] - b[key]) <= 1);
+          };
+          return pair('.ring-frame') && pair('.ring-play') &&
+            [...document.querySelectorAll('.ring-name,.ring-play,.ring-heading,.ring-link')]
+              .every(el => el.scrollWidth <= el.clientWidth + 1);
+        });
+        if (!aligned) failures.push(`${width}px B-2: uneven or clipped listening controls`);
       }
 
       if (arsaPreviewRoutes.includes(route) && width <= 390) {
