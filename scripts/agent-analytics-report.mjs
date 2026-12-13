@@ -2,7 +2,7 @@
 // GitHub connector can inspect these sanitized run logs without user-issued
 // AI URLs. This is intentionally a PUBLIC aggregate report in a public repo.
 import { analyticsResponse } from "../cloudflare/analytics-dashboard/worker.js";
-import { buildAgentAnalyticsReport } from "../cloudflare/analytics-dashboard/agent-analytics-report.js";
+import { buildAgentAnalyticsReport } from "./agent-analytics-public-report.mjs";
 
 const env = {
   CF_API_TOKEN: process.env.CLOUDFLARE_API_TOKEN || "",
