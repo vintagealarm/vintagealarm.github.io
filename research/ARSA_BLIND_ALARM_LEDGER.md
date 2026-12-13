@@ -3599,6 +3599,7 @@ The user reports that there is **no separate A. Reymond 60th-anniversary article
 **IMAGE-CONFIRMED from the near-frontal dial image (user-uploaded `IMG_2684(1).jpeg`) and angled open-cover views (`IMG_2676(1).jpeg`–`IMG_2680(2).jpeg`):**
 - Raised orientation landmark at **12 o'clock: three vertically grouped dots**.
 - Landmark at **9 o'clock: two horizontally grouped dots**.
+- **点数のみ訂正（2026-12-13）：** 次の行と本節末の旧判定は、3時と6時の点数について撤回。[所蔵個体の写真による再確認](#2026-12-13-arsa-dial-marker-count)を優先する。
 - **3 and 6 o'clock: one visible raised dot each** in the best near-frontal image, not the previously recorded 6 o'clock multi-dot arrangement.
 - Remaining hours use visible raised points; some are partially hidden by the pointers in angled views.
 - The hour/minute pointers are visibly different in width and tip/length; a third narrower alarm-setting pointer carries a crosshatched / patterned visual finish. **Relief and touch distinguishability remain untested.**
@@ -3763,6 +3764,8 @@ The user reports that there is **no separate A. Reymond 60th-anniversary article
 5. `IMG_3104(1).jpeg` — owner specimen with caseback removed, whole exposed mechanical movement.
 6. `IMG_3102(1).jpeg` — removable back inner surface.
 7. `IMG_3103(1).jpeg` — internal cup-like metal component with off-centre projecting pin; identification and acoustic/mechanical function not established from image alone.
+
+> **点数のみ訂正（2026-12-13）：** 以下の3時と6時は各1点ではなく各2点。[当該個体の写真と判定](#2026-12-13-arsa-dial-marker-count)を参照。
 
 **DIRECT PHOTO OBSERVATIONS:** Dial `ARSA / ALARM / 17 JEWELS / SWISS MADE`, hinged cover at 9 o'clock side, raised points with 12=3, 9=2, 3=1, 6=1 arrangement, two operating crowns and a patterned alarm pointer. Movement photograph has `17 JEWELS` on bridge. Do not say an `AS 1475` calibre stamp was read from this photograph. The caseback shows faint stamping and lower numeric marks, but numeral reading and case material remain tentative; a back marked steel does not establish full case material. No mechanical identification should be assigned to the separate metal component without physical and corroborating evidence.
 
@@ -4093,3 +4096,14 @@ Byte-identical local original-image copies retained under workspace `output/ARSA
 | ARSA-white-2019-2811410.jpg | 1040083 | abbfa3711b1c0632b6ffb5dae64dd0183af69a8827261fea37870a96de1a2298 |
 | Tactile-gold-2019-2811419.jpg | 197982 | 797599b0dda81353245d43e49a25548f526952fd11a93e4aa37b0c9548ecabf7 |
 | Tactile-gold-2019-2811423.jpg | 1076906 | 9bf0fb0d65a7045a25db4105cc705ffe9a7fadaf432263bd923a56c3a10a6643 |
+
+### 2026-12-13 ARSA dial marker count
+
+**IMAGE-CONFIRMED｜所蔵個体の文字盤**　12時は縦に3点、3時は横に2点、6時は縦に2点、9時は横に2点。12時から時計回りに **3・2・2・2**。
+
+- [IMG_3120.jpeg（触読用の針・文字盤の拡大）](https://vintagealarm.github.io/images/IMG_3120.jpeg)：数字の「3」の右に2点。「6」の下は「SWISS」と「MADE」の間に1点、そのさらに外周側にもう1点が見える。
+- [IMG_3118.jpeg（前蓋を開いた正面）](https://vintagealarm.github.io/images/IMG_3118.jpeg)：文字盤全体で同じ4か所を照合。2枚とも[公開ギャラリー](https://vintagealarm.github.io/arsa-blind-alarm/)にある同一個体の写真で、別個体の証拠ではない。
+
+**撤回する判断**　2026-10-12の写真判定と2026-10-16の登録記録にある「3時と6時は各1点」を撤回する。この読みを根拠に、当該個体だけが3時・6時の2点目を省いたとする比較も採用しない。12時と9時の点数は変わらない。
+
+**範囲**　既存写真を読み直した訂正。製造時の共通仕様、個体差の原因、触ったときの識別しやすさは、この2枚からは判断しない。確認日：2026-12-13 JST。
