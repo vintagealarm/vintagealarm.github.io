@@ -529,7 +529,7 @@ if (howTheyRingRelease.productionPublished) {
 
 const shouldShowSoundOnTop = howTheyRingRelease.productionPublished && howTheyRingRelease.showOnTop;
 for (const [name, html] of [['TOP', homeHtml], ['X', xHtml]]) {
-  const hasTopLink = html.includes('how-they-ring/') && html.includes('HOW THEY RING');
+  const hasTopLink = html.split('class="shell home-index"')[1]?.includes('href="/how-they-ring/"');
   if (shouldShowSoundOnTop && !hasTopLink) {
     failures.push(`${name}: HOW THEY RING is enabled for TOP but the HOW THEY RING link is missing`);
   }

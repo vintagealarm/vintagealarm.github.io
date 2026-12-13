@@ -82,7 +82,7 @@ const languageLinks = locale === 'ja'
     </div>
   </section>
 
-  {locale === 'ja' && showSoundOnTop && <HomeListening />}
+  {showSoundOnTop && <HomeListening locale={locale} soundHref={soundHref} />}
 
   <nav class="shell home-index" aria-label={copy.navAria}>
     <div class="home-index-head" aria-hidden="true"><span>CONTENTS</span><span>{contentCount}</span></div>

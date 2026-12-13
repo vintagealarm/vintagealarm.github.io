@@ -1,25 +1,50 @@
 const ringClass = 'class="shell home-ring"';
+const exhibits = [
+  ['PIERCE DUOFON', 'GONG', '/audio/alarms/duofon-waker.m4a'],
+  ['CITIZEN ALARM', 'CASEBACK', '/audio/alarms/file.m4a']
+];
 
 export function checkTopB2({home, english, german, sitemap, enabled}, failures) {
-  const cover = home.indexOf('class="shell home-cover"');
-  const ring = home.indexOf(ringClass);
-  const contents = home.indexOf('class="shell home-index"');
-  if (home.includes('/lab/top-b2/') || sitemap.includes('/lab/top-b2/')) failures.push('B-2: obsolete lab route linked');
-  if (english.includes(ringClass) || german.includes(ringClass)) failures.push('B-2: Japanese exhibit leaked into localized TOP');
-  if (!enabled) {
-    if (ring >= 0) failures.push('B-2: visible while the sound entry is disabled');
-    return;
-  }
-  if (!(cover >= 0 && cover < ring && ring < contents)) failures.push('B-2: Japanese TOP must follow cover / listening / contents');
-  if (home.match(/class="shell home-ring"/g)?.length !== 1) failures.push('B-2: expected exactly one listening section');
-  const section = home.slice(ring, contents);
-  const toc = home.slice(contents);
-  const soundUrl = 'href="/how-they-ring/"';
-  if (!toc.includes(soundUrl)) failures.push('B-2: original contents link missing');
-  for (const marker of ['HOW THEY RING', 'PIERCE DUOFON', 'CITIZEN ALARM', '/audio/alarms/duofon-waker.m4a', '/audio/alarms/file.m4a', soundUrl]) {
-    if (!section.includes(marker)) failures.push('B-2: missing ' + marker);
-  }
-  if (section.includes('<select') || (section.match(/<audio\b/g) || []).length !== 2 || (section.match(/<button\b/g) || []).length !== 2) {
-    failures.push('B-2: expected only two independently operable recordings');
+  if (sitemap.includes('/lab/top-b2/')) failures.push('B-2: obsolete lab route in sitemap');
+  for (const [route, html, play, stop, notes] of [
+    ['/', home, '音を聴く', '停止', ['澄んだベルのような音', 'セミのようにジーッと鳴るブザー音']],
+    ['/en/', english, 'Play', 'Stop', ['A clear, bell-like ring.', 'A classic, cicada-like buzz.']],
+    ['/de/', german, 'Anhören', 'Stopp', ['Ein heller, klarer Glockenton.', 'Ein typisches Sirren wie von einer Zikade.']]
+  ]) {
+    const fail = message => failures.push(`B-2 ${route}: ${message}`);
+    const cover = html.indexOf('class="shell home-cover"');
+    const ring = html.indexOf(ringClass);
+    const contents = html.indexOf('class="shell home-index"');
+    const soundUrl = `href="${route}how-they-ring/"`;
+    if (html.includes('/lab/top-b2/')) fail('obsolete lab route linked');
+    // The shared menu can still link to the public room while showOnTop is off.
+    const inContents = contents >= 0 && html.slice(contents).includes(soundUrl);
+    if (!enabled) {
+      if (ring >= 0 || inContents) fail('listening exhibit or link visible while disabled');
+      continue;
+    }
+    if (!(cover >= 0 && cover < ring && ring < contents)) {
+      fail('expected cover / listening / contents');
+      continue;
+    }
+    if (html.indexOf(ringClass, ring + 1) >= 0) fail('duplicate listening section');
+    const section = html.slice(ring, contents);
+    if (!section.includes('HOW THEY RING') || !section.includes(soundUrl) || !inContents) {
+      fail('missing heading or localized listening / contents link');
+    }
+    if (route !== '/' && /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u.test(section)) {
+      fail('Japanese text in localized exhibit');
+    }
+    const cards = section.split('class="ring-card"').slice(1);
+    if (cards.length !== 2 || section.includes('<select') || (section.match(/<audio\b/g) || []).length !== 2 || (section.match(/<button\b/g) || []).length !== 2) {
+      fail('expected two independently operable recordings');
+      continue;
+    }
+    exhibits.forEach(([name, kind, audio], i) => {
+      const card = cards[i].split('</article>')[0];
+      for (const marker of [name, kind, audio, `>${play}</span>`, `data-stop="${stop}"`, `>${notes[i]}</p>`]) {
+        if (!card.includes(marker)) fail(`${name} missing ${marker}`);
+      }
+    });
   }
 }

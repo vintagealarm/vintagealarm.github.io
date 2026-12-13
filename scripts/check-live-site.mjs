@@ -103,7 +103,7 @@ for (let attempt = 1; attempt <= 12; attempt += 1) {
     if (germanHome.ok && (germanHome.text.includes('owner-frame') || germanHome.text.includes('localized-directory'))) failures.push("de: embedded OWNER'S NOTES image directory leaked onto TOP");
     if (englishOwners.ok && !englishOwners.text.includes('owner-frame')) failures.push('en/owners-notes: owner image cards missing');
     if (germanOwners.ok && !germanOwners.text.includes('owner-frame')) failures.push('de/owners-notes: owner image cards missing');
-  } else if (home.ok && home.text.includes('how-they-ring/')) {
+  } else if (home.ok && home.text.includes('href="/how-they-ring/"')) {
     failures.push('home: unpublished HOW THEY RING link leaked');
   }
   if (history.ok && !history.text.includes('id="milestones"')) failures.push('history: milestones missing');
