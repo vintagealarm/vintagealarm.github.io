@@ -493,6 +493,17 @@ if (howTheyRingRelease.productionPublished) {
   if (soundProdHtml.includes('noindex,nofollow,noarchive')) failures.push('HOW THEY RING: production release ON but page is still noindex');
   if (soundProdHtml.includes('非公開プレビュー')) failures.push('HOW THEY RING: production release ON but preview label leaked');
   if (!soundProdHtml.includes('HOW THEY RING')) failures.push('HOW THEY RING: production release ON but gallery content is missing');
+  for (const [name, html, label, old, note] of [
+    ['JA', soundProdHtml, 'SIGNAL / 振動のみ（静音）', 'SIGNAL / 音無し', '録音には機械の作動音が入ります。'],
+    ['EN', englishHowTheyRingHtml, 'SIGNAL / Vibration only (quiet mode)', 'SIGNAL / NO SOUND', 'You can hear the mechanism in this recording.'],
+    ['DE', germanHowTheyRingHtml, 'SIGNAL / Nur Vibration (Leisemodus)', 'SIGNAL / OHNE TON', 'In der Aufnahme ist die Mechanik zu hören.'],
+  ]) {
+    const pierce = html.split('data-watch-slug="pierce-duofon"')[1]?.split('</article>')[0] ?? '';
+    if (!pierce.includes(label) || !pierce.includes(note) || pierce.includes(old) ||
+        !pierce.includes('/audio/alarms/duofon-silent.m4a') || !pierce.includes('/audio/alarms/duofon-waker.m4a')) {
+      failures.push(`HOW THEY RING ${name}: Pierce SIGNAL wording or source drift`);
+    }
+  }
   for (const stale of ['鳴らし方で見る、', '音と鳴らし方で時計を見る']) {
     if (soundProdHtml.includes(stale)) failures.push(`HOW THEY RING: stale hero copy remains: ${stale}`);
   }

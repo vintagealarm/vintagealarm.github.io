@@ -13,7 +13,7 @@ audio:
       distanceCm: 20
       processed: false
     - id: 7ee4f3e8-7035-4031-8477-c69db0c974a7
-      label: SIGNAL / 音無し
+      label: SIGNAL / 振動のみ（静音）
       src: /audio/alarms/duofon-silent.m4a
       recordedWith: iPhone16
       distanceCm: 20

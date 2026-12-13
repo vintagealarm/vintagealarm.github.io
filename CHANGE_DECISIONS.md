@@ -2627,3 +2627,14 @@
 - **検証状態**：同一個体の既存写真2枚を別々に目視し、4か所の位置と点数を照合。新規史料の発見でも触読性能の試験でもない。
 - **関連**：[台帳の訂正と写真](research/ARSA_BLIND_ALARM_LEDGER.md#2026-12-13-arsa-dial-marker-count)、[Research Map §14](research/ARSA_BLIND_ALARM_RESEARCH_MAP.md)、`IMG_3120.jpeg`、`IMG_3118.jpeg`。
 - **日時根拠**：記録依頼 2026-12-13T05:46:40Z → 2026-12-13 14:46 JST、台帳と写真の照合 2026-12-13T05:57:40Z → 2026-12-13 14:57 JST。
+
+
+### 2026-12-13 17:22 JST — Pierce SIGNALの静音表記を日英独で訂正
+
+- **変更**：HOW THEY RING のPierce SIGNALを「振動のみ（静音）」とし、録音には機械の作動音が入ることを短く示す。英語・ドイツ語も文字通り無音とはしない。
+- **理由**：ゴングには打撃しない方式だが、設定ページにはSIGNALの実機録音がある。「音無し」は再生内容と一致しない。
+- **旧状態・棄却**：「音無し／NO SOUND／OHNE TON」を撤回。音量の測定条件をそろえていない録音から、音量差・無音を断定しない。
+- **影響範囲**：試聴室のPierce SIGNALの表記と補足のみ。WECKER、音源、分類、操作、回遊リンク、計測、公開設定は変更しない。
+- **検証状態**：現行公開音源2本の応答と、SIGNALにも録音信号があることを確認。3言語の新表記、補足、元の2音源URLをビルド検査の対象にする。
+- **関連**：Pierce WATCHのゴングを打たない機構説明、`src/content/how-they-ring/pierce-duofon.md`、`src/data/how-they-ring-localizations.ts`。
+- **日時根拠**：作業指示 2026-12-13 17:22 JST。
