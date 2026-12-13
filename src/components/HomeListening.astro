@@ -1,0 +1,116 @@
+---
+
+const base = import.meta.env.BASE_URL;
+const pair = [
+  {
+    id: 'pierce', name: 'PIERCE DUOFON', kind: 'GONG', recording: 'Pierce Duofon WECKER',
+    photo: 'images/pierce-duofon/gallery/pierce-duofon-wrist-front.jpg',
+    audio: 'audio/alarms/duofon-waker.m4a'
+  },
+  {
+    id: 'citizen', name: 'CITIZEN ALARM', kind: 'CASEBACK', recording: 'Citizen Alarm',
+    photo: 'images/owners-thumbnails/citizen-alarm-full.jpg',
+    audio: 'audio/alarms/file.m4a'
+  }
+];
+---
+<section class="shell home-ring" aria-labelledby="ring-heading">
+  <h2 class="ring-heading" id="ring-heading">HOW THEY RING</h2>
+  <p class="ring-lead">音で見る、アラーム腕時計。</p>
+  <div class="ring-grid">
+    {pair.map(({id, name, kind, recording, photo, audio}) => (
+      <article class="ring-card">
+        <div class="ring-frame">
+          <img class:list={['ring-photo', id]} src={base + photo} alt={name + 'の実機'} />
+        </div>
+        <div>
+          <p class="ring-kind">{kind}</p>
+          <h3 class="ring-name">{name}</h3>
+          <button class="ring-play" type="button" aria-pressed="false" aria-controls={id}
+            aria-label={recording + 'の音を聴く'} data-recording={recording}>
+            <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1 11 6 2 11Z" /></svg>
+            <span>音を聴く</span>
+          </button>
+          <audio id={id} preload="none" src={base + audio}></audio>
+          <p class="ring-error" hidden role="status">再生できませんでした。</p>
+        </div>
+      </article>
+    ))}
+  </div>
+  <a class="ring-link" href={base + 'how-they-ring/'}>すべての音を聴く <span aria-hidden="true">→</span></a>
+</section>
+<script is:inline>
+  document.querySelectorAll('.ring-card').forEach(card => {
+    const button = card.querySelector('button');
+    const audio = card.querySelector('audio');
+    const error = card.querySelector('.ring-error');
+    const sync = () => {
+      const playing = !audio.paused && !audio.ended && !audio.error;
+      button.setAttribute('aria-pressed', String(playing));
+      button.setAttribute('aria-label', button.dataset.recording + (playing ? 'の再生を停止' : 'の音を聴く'));
+      button.querySelector('span').textContent = playing ? '停止' : '音を聴く';
+      button.querySelector('path').setAttribute('d', playing ? 'M2 2H10V10H2Z' : 'M2 1 11 6 2 11Z');
+    };
+    for (const event of ['play', 'pause', 'ended']) audio.addEventListener(event, sync);
+    audio.addEventListener('error', () => { error.hidden = false; sync(); });
+    const stop = () => {
+      audio.pause();
+      audio.currentTime = 0;
+      sync();
+    };
+    button.addEventListener('click', async () => {
+      error.hidden = true;
+      if (!audio.paused) return stop();
+      if (audio.error) audio.load();
+      try {
+        await audio.play();
+      } catch (reason) {
+        if (reason.name !== 'AbortError') error.hidden = false;
+        sync();
+      }
+    });
+    window.addEventListener('pagehide', stop);
+  });
+</script>
+<style>
+  .home-ring{padding:22px 0 20px;border-bottom:1px solid var(--rule)}
+  .ring-heading{margin:0;font:400 clamp(26px,4vw,38px)/1.1 Georgia,'Times New Roman',serif;letter-spacing:-.02em}
+  .ring-lead{margin:6px 0 16px;color:var(--soft);font:400 14px/1.65 var(--jp)}
+  .ring-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:720px}
+  .ring-card{display:grid;grid-template-columns:112px minmax(0,1fr);gap:14px;align-items:center;min-width:0}
+  .ring-card+.ring-card{position:relative}
+  .ring-card+.ring-card::before{content:"";position:absolute;left:-8px;top:0;bottom:0;border-left:1px solid var(--rule)}
+  .ring-frame{display:block;overflow:hidden;width:112px;max-width:100%;aspect-ratio:1}
+  .ring-photo{display:block;width:100%;height:100%;object-fit:cover}
+  .ring-photo.pierce{object-position:center 90%;transform:translateX(-3.5%) scale(1.08)}
+  .ring-photo.citizen{object-position:center 50%;transform:translateX(3.5%) scale(1.08)}
+  .ring-kind{margin:0;color:var(--soft);font:500 10px/1.5 var(--sans);letter-spacing:.1em}
+  .ring-name{overflow-wrap:anywhere;margin:4px 0 7px;font:400 18px/1.1 Georgia,'Times New Roman',serif;letter-spacing:0}
+  .ring-play{appearance:none;display:flex;align-items:center;justify-content:flex-start;gap:7px;width:100%;max-width:170px;min-height:44px;padding:0 8px;border:1px solid var(--rule);background:transparent;color:var(--ink);font:400 12px/1.3 var(--sans);cursor:pointer;overflow-wrap:anywhere;border-radius:0;touch-action:manipulation}
+  .ring-play svg{width:13px;height:13px;flex:none;fill:currentColor}
+  .ring-play[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+  .ring-play:focus-visible,.ring-link:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .ring-link{display:flex;align-items:center;justify-content:space-between;width:max-content;max-width:100%;gap:12px;min-height:44px;margin:8px 0 0 auto;font:400 13px/1.5 var(--jp);color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}
+  .ring-error{margin:4px 0 0;font:400 11px/1.5 var(--sans);color:var(--accent)}
+  @media(max-width:760px){.home-ring{padding:20px 0 12px}
+  .ring-lead{font-size:12px;margin-bottom:12px}
+  .ring-grid{gap:20px}
+  .ring-card{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;align-items:start;gap:7px}
+  .ring-card+.ring-card::before{left:-10px}
+  .ring-frame{justify-self:center}
+  .ring-name{font-size:14px;margin:3px 0 6px;min-height:1.1em}
+  .ring-play{font-size:11px}
+  .ring-link{font-size:12px;margin-top:5px}}
+  @media(max-width:350px){.ring-name{font-size:13px}
+  .ring-frame{width:96px}
+  .ring-grid{gap:16px}
+  .ring-card+.ring-card::before{left:-8px}}
+  @media (hover:hover) and (pointer:fine){
+    .ring-play:hover{border-color:var(--ink)}
+    .ring-link:hover{color:var(--accent)}
+  }
+  @media(prefers-reduced-motion:reduce){
+    :global(html){scroll-behavior:auto}
+    :global(.home-v2 .home-index>a:hover .home-index-arrow){transform:none}
+  }
+</style>

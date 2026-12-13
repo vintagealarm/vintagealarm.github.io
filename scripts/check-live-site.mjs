@@ -1,3 +1,4 @@
+import { checkTopB2 } from './top-b2.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { readWatchPublicationState } from './watch-publication.mjs';
@@ -57,6 +58,9 @@ for (let attempt = 1; attempt <= 12; attempt += 1) {
   ]) {
     if (!result.ok) failures.push(`${name}: HTTP ${result.status}`);
   }
+
+  checkTopB2({home: home.text, english: englishHome.text, german: germanHome.text, sitemap: sitemap.text,
+    enabled: howTheyRingSettings.productionPublished && howTheyRingSettings.showOnTop}, failures);
 
   if (home.ok && !home.text.includes('owners-notes/')) failures.push('home: OWNER\'S NOTES link missing');
   if (home.ok && !home.text.includes(arrivalProbeUrl)) failures.push('home: early arrival probe marker missing');
