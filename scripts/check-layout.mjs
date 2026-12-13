@@ -107,6 +107,12 @@ try {
           };
           const shell = document.querySelector('.home-ring').getBoundingClientRect();
           const grid = document.querySelector('.ring-grid').getBoundingClientRect();
+          const lead = document.querySelector('.ring-lead').getBoundingClientRect();
+          const hint = document.querySelector('.ring-duet')?.getBoundingClientRect();
+          if (!hint?.height || Math.abs(hint.right - shell.right) > 1 || hint.bottom > grid.top) return false;
+          const sameRow = hint.left >= lead.right && hint.top < lead.bottom;
+          if (!sameRow && hint.top < lead.bottom) return false;
+          if (document.documentElement.lang === 'ja' && shell.width >= 350 && !sameRow) return false;
           const centered = Math.abs(grid.left + grid.right - shell.left - shell.right) <= 2;
           const cardsAligned = [...document.querySelectorAll('.ring-card')].every(card => {
             const play = card.querySelector('.ring-play');
@@ -122,10 +128,10 @@ try {
             return Math.abs(frame.left + frame.width / 2 - box.left - photoColumn / 2) <= 1;
           });
           return centered && cardsAligned && pair('.ring-frame') && pair('.ring-play') &&
-            [...document.querySelectorAll('.ring-name,.ring-play,.ring-note,.ring-heading,.ring-link')]
+            [...document.querySelectorAll('.ring-name,.ring-play,.ring-note,.ring-heading,.ring-link,.ring-lead,.ring-duet')]
               .every(el => el.scrollWidth <= el.clientWidth + 1);
         });
-        if (!aligned) failures.push(`${width}px ${route || '/'} B-2: uncentered grid, portraits or misaligned controls / captions`);
+        if (!aligned) failures.push(`${width}px ${route || '/'} B-2: misaligned hint, grid, portraits, controls or captions`);
       }
 
       if (arsaPreviewRoutes.includes(route) && width <= 390) {

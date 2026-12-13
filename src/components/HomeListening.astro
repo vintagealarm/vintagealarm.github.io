@@ -10,6 +10,7 @@ const base = import.meta.env.BASE_URL;
 const copy = {
   ja: {
     lead: '音で見る、アラーム腕時計。',
+    duet: '2本同時に聴いて、好みの音を。',
     pierce: '澄んだベルのような音',
     citizen: 'セミのようにジーッと鳴るブザー音',
     play: '音を聴く', stop: '停止', error: '再生できませんでした。',
@@ -20,6 +21,7 @@ const copy = {
   },
   en: {
     lead: 'Listen to two mechanical alarm watches.',
+    duet: 'Play both at once. Find your favorite.',
     pierce: 'A clear, bell-like ring.',
     citizen: 'A classic, cicada-like buzz.',
     play: 'Play', stop: 'Stop', error: 'Couldn’t play this recording.',
@@ -30,6 +32,7 @@ const copy = {
   },
   de: {
     lead: 'So klingen zwei mechanische Armbandwecker.',
+    duet: 'Beide gleichzeitig hören. Den Lieblingsklang finden.',
     pierce: 'Ein heller, klarer Glockenton.',
     citizen: 'Ein typisches Sirren wie von einer Zikade.',
     play: 'Anhören', stop: 'Stopp', error: 'Die Aufnahme konnte nicht abgespielt werden.',
@@ -54,7 +57,10 @@ const pair = [
 ---
 <section class="shell home-ring" aria-labelledby="ring-heading">
   <h2 class="ring-heading" id="ring-heading">HOW THEY RING</h2>
-  <p class="ring-lead">{copy.lead}</p>
+  <div class="ring-intro">
+    <p class="ring-lead">{copy.lead}</p>
+    <p class="ring-duet">{copy.duet}</p>
+  </div>
   <div class="ring-grid">
     {pair.map(({id, name, kind, recording, photo, audio}) => (
       <article class="ring-card">
@@ -118,7 +124,9 @@ const pair = [
 <style>
   .home-ring{padding:22px 0 20px;border-bottom:1px solid var(--rule)}
   .ring-heading{margin:0;font:400 clamp(26px,4vw,38px)/1.1 Georgia,'Times New Roman',serif;letter-spacing:-.02em}
-  .ring-lead{margin:6px 0 16px;color:var(--soft);font:400 14px/1.65 var(--jp)}
+  .ring-intro{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin:6px 0 16px;color:var(--soft);font:400 14px/1.65 var(--jp)}
+  .ring-lead{margin:0}
+  .ring-duet{margin:0 0 0 auto;font-size:12px;text-align:right;text-wrap:balance;overflow-wrap:anywhere}
   .ring-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;max-width:720px;margin-inline:auto}
   .ring-card{display:grid;grid-template-columns:112px minmax(0,1fr);gap:14px;align-items:start;min-width:0}
   .ring-card+.ring-card{position:relative}
@@ -138,7 +146,8 @@ const pair = [
   .ring-note:lang(ja){word-break:auto-phrase}
   .ring-error{margin:4px 0 0;font:400 11px/1.5 var(--sans);color:var(--accent)}
   @media(max-width:760px){.home-ring{padding:20px 0 12px}
-  .ring-lead{font-size:12px;margin-bottom:12px}
+  .ring-intro{font-size:12px;margin-bottom:12px}
+  .ring-duet{font-size:11px}
   .ring-grid{gap:20px}
   .ring-card{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;gap:7px}
   .ring-card+.ring-card::before{left:-10px}

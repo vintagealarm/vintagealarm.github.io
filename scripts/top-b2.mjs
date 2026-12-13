@@ -6,10 +6,10 @@ const exhibits = [
 
 export function checkTopB2({home, english, german, sitemap, enabled}, failures) {
   if (sitemap.includes('/lab/top-b2/')) failures.push('B-2: obsolete lab route in sitemap');
-  for (const [route, html, play, stop, notes] of [
-    ['/', home, '音を聴く', '停止', ['澄んだベルのような音', 'セミのようにジーッと鳴るブザー音']],
-    ['/en/', english, 'Play', 'Stop', ['A clear, bell-like ring.', 'A classic, cicada-like buzz.']],
-    ['/de/', german, 'Anhören', 'Stopp', ['Ein heller, klarer Glockenton.', 'Ein typisches Sirren wie von einer Zikade.']]
+  for (const [route, html, play, stop, duet, notes] of [
+    ['/', home, '音を聴く', '停止', '2本同時に聴いて、好みの音を。', ['澄んだベルのような音', 'セミのようにジーッと鳴るブザー音']],
+    ['/en/', english, 'Play', 'Stop', 'Play both at once. Find your favorite.', ['A clear, bell-like ring.', 'A classic, cicada-like buzz.']],
+    ['/de/', german, 'Anhören', 'Stopp', 'Beide gleichzeitig hören. Den Lieblingsklang finden.', ['Ein heller, klarer Glockenton.', 'Ein typisches Sirren wie von einer Zikade.']]
   ]) {
     const fail = message => failures.push(`B-2 ${route}: ${message}`);
     const cover = html.indexOf('class="shell home-cover"');
@@ -35,6 +35,8 @@ export function checkTopB2({home, english, german, sitemap, enabled}, failures) 
     if (route !== '/' && /[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/u.test(section)) {
       fail('Japanese text in localized exhibit');
     }
+    const intro = section.slice(0, section.indexOf('class="ring-grid"'));
+    if (!intro.includes(`>${duet}</p>`)) fail('missing localized simultaneous listening hint before the pair');
     const cards = section.split('class="ring-card"').slice(1);
     if (cards.length !== 2 || section.includes('<select') || (section.match(/<audio\b/g) || []).length !== 2 || (section.match(/<button\b/g) || []).length !== 2) {
       fail('expected two independently operable recordings');
