@@ -32,6 +32,12 @@ const schema = {
     }
   ]
 };
+const alternates = [
+  { hreflang: 'ja', href: '/' },
+  { hreflang: 'en', href: '/en/' },
+  { hreflang: 'de', href: '/de/' },
+  { hreflang: 'x-default', href: '/' }
+];
 ---
 <!doctype html>
 <html lang="ja">
@@ -40,7 +46,7 @@ const schema = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#f7f8f4" />
     <OwnerFonts />
-    <SeoHead title={title} description={description} path="" image={socialImage} schema={schema} />
+    <SeoHead title={title} description={description} path="" image={socialImage} schema={schema} alternates={alternates} />
   </head>
   <body class="home-v2">
     <HomeLanding />
