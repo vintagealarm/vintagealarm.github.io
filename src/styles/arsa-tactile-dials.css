@@ -11,8 +11,6 @@
 .arsa-back { text-underline-offset: .3em; margin-top: 1.2rem; font-size: .9rem; display: inline-block; }
 .arsa-end { border-top: 1px solid var(--rule); padding: 1rem 0 3rem; }
 @media (width<=760px) {
-  .proto-owner-index>.shell { grid-template-columns: repeat(3,minmax(0,1fr)); width: auto; padding-inline: 14px; display: grid; }
-  .proto-owner-index a { gap: 4px; min-width: 0; min-height: 45px; padding: 8px; }
   .proto-owner-hero { gap: 1.05rem; }
   .proto-owner-watch img { height: 210px; }
 }
@@ -513,4 +511,55 @@
     min-height: 24px;
     padding-inline: 4px;
   }
+}
+
+/* A single closed frame and separators, shared by the three appendix contents lists. */
+.arsa-appendix .proto-owner-hero { border-bottom: 0; }
+.arsa-appendix .proto-owner-index { border-bottom: 0; overflow: visible; }
+.arsa-appendix .proto-owner-index > .shell {
+  display: grid;
+  grid-template-columns: repeat(5,minmax(0,1fr));
+  width: min(calc(100% - 80px),1100px);
+  min-width: 0;
+  padding: 0;
+  box-sizing: border-box;
+  border: 1px solid var(--rule);
+  gap: 1px;
+  background: var(--rule);
+}
+.arsa-appendix .proto-owner-index > .shell > a {
+  grid-template-columns: auto minmax(0,1fr);
+  min-width: 0;
+  min-height: 52px;
+  border: 0;
+  background: var(--paper);
+}
+.arsa-appendix .proto-owner-index > .shell > a > strong {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.arsa-appendix .proto-owner-index > .shell > a:last-child {
+  grid-template-columns: minmax(0,1fr);
+  justify-items: center;
+}
+.arsa-appendix .proto-owner-index > .shell > a:last-child > span:empty { display: none; }
+.arsa-appendix .proto-owner-index > .shell > a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+@media (max-width: 760px) {
+  .arsa-appendix .proto-owner-index > .shell {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    width: calc(100% - 40px);
+  }
+  .arsa-appendix .proto-owner-index > .shell > a {
+    gap: 6px;
+    padding: 10px 12px;
+  }
+  .arsa-appendix .proto-owner-index > .shell > a > strong { font-size: 13px; }
+  .arsa-appendix .proto-owner-index > .shell > a:last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 350px) {
+  .arsa-appendix .proto-owner-index > .shell { width: calc(100% - 36px); }
 }

@@ -110,6 +110,42 @@ try {
         }
       }
 
+
+      if (route.endsWith('arsa-blind-alarm/tactile-dials/')) {
+        const frame = await page.locator('.proto-owner-index > .shell').evaluate((shell) => {
+          const bounds = shell.getBoundingClientRect();
+          const cover = document.querySelector('.proto-owner-hero').getBoundingClientRect();
+          const style = getComputedStyle(shell);
+          const rows = new Map();
+          const cells = [...shell.querySelectorAll(':scope > a')];
+          const fits = cells.every(cell => {
+            const box = cell.getBoundingClientRect();
+            const top = Math.round(box.top);
+            rows.set(top, [...(rows.get(top) ?? []), box.width]);
+            const label = document.createRange();
+            label.selectNodeContents(cell.querySelector('strong'));
+            return box.height >= 44 && box.left >= bounds.left && box.right <= bounds.right &&
+              [...label.getClientRects()].every(rect => rect.left >= box.left - 1 && rect.right <= box.right + 1);
+          });
+          return {
+            fits, width: bounds.width, rows: [...rows.values()],
+            aligned: Math.abs(bounds.left - cover.left) < 1 && Math.abs(bounds.right - cover.right) < 1,
+            closed: [style.borderTopWidth, style.borderRightWidth, style.borderBottomWidth, style.borderLeftWidth]
+              .every(value => value === '1px'),
+            divided: style.rowGap === '1px' && style.columnGap === '1px' && cells.every(cell => {
+              const fill = getComputedStyle(cell).backgroundColor;
+              return fill !== 'rgba(0, 0, 0, 0)' && fill !== style.backgroundColor;
+            })
+          };
+        });
+        const mobile = width <= 760;
+        if (!(frame.fits && frame.aligned && frame.closed && frame.divided &&
+            frame.rows.map(row => row.length).join() === (mobile ? '2,2,1' : '5') &&
+            (!mobile || Math.abs(frame.rows[2][0] - frame.width + 2) <= 1))) {
+          failures.push(width + 'px ' + route + ': appendix contents grid is clipped or open');
+        }
+      }
+
       if (homeRoutes.includes(route) && await page.locator('.home-ring').count()) {
         const aligned = await page.evaluate(() => {
           const pair = selector => {
