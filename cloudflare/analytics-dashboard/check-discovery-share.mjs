@@ -131,6 +131,13 @@ assert.ok(!inbox().includes('0.0%'), 'no missing CTR or unverified previous comp
 
 // Google's CSV can encode a missing position as 0. No displayed result
 // with impressions has position 0; keep no-impression days out of the mean.
+async function assertSharedPosition(expected){
+  await listeners.get('aiShare:click')();
+  assert.equal(JSON.parse(copied).discovery.seo.latest.summary.position, expected, 'AI COPY must agree with the displayed average position');
+  await listeners.get('aiReadable:click')();
+  const shared=JSON.parse(decodeURIComponent(new URL(copied).hash.split(';discovery=')[1]));
+  assert.equal(shared.seo.latest.summary.position, expected, 'AI URL must agree with the displayed average position');
+}
 const positionFixture = (firstDayImpressions) => ({
   ...imported,
   files: [{
@@ -143,9 +150,11 @@ const positionFixture = (firstDayImpressions) => ({
 values.set(key,JSON.stringify([positionFixture(100)]));
 rerender();
 assert.equal(metric('AVG POSITION'),'未確認', 'zero is not a valid position for a day with impressions');
+await assertSharedPosition(null);
 values.set(key,JSON.stringify([positionFixture(0)]));
 rerender();
 assert.equal(metric('AVG POSITION'),'4.0', 'zero-impression days do not make a valid mean unavailable');
+await assertSharedPosition(4);
 
 // A static HTTP 200 must never count as delivery verification at issuance.
 const originalBaseFetch = baseWorker.fetch;

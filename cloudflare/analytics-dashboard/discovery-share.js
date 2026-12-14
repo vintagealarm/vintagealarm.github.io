@@ -1,4 +1,20 @@
-// Self-contained so the same function can run in the generated dashboard.
+// Keep the same calculation in the dashboard and both share formats.
+export function discoveryAveragePosition(snapshot) {
+  const dates = snapshot?.files?.filter(file => file.dimension === 'date');
+  if (dates?.length !== 1 || !dates[0].rows.length) return null;
+  const file = dates[0];
+  const headers = file.headers.map(value => String(value || '').trim().toLowerCase().replace(/[\s_\-（）()％%]/g, ''));
+  if (!headers.some(h => ['impressions', 'impression', '表示回数', 'インプレッション数', 'インプレッション'].includes(h)) ||
+      !headers.some(h => ['position', 'avgposition', 'averageposition', '掲載順位', '平均掲載順位'].includes(h))) return null;
+  if (file.rows.some(row => !Number.isFinite(row.impressions) || row.impressions < 0)) return null;
+  const observed = file.rows.filter(row => row.impressions > 0);
+  if (!observed.length || observed.some(row => !Number.isFinite(row.position) || row.position < 1)) return null;
+  const weight = observed.reduce((sum, row) => sum + row.impressions, 0);
+  const average = observed.reduce((sum, row) => sum + row.position * row.impressions, 0) / weight;
+  return Number.isFinite(average) ? average : null;
+}
+
+// This function and its calculation helper are embedded in the dashboard.
 export function buildDiscoveryShare(storage, compact = false) {
   const result = {
     schemaVersion: 'vintage-alarm-discovery-share-v1',
@@ -36,12 +52,13 @@ export function buildDiscoveryShare(storage, compact = false) {
         const source = item.files.find(file => file.dimension === 'date') || item.files.find(file => file.rows.length);
         const headers = source?.headers.join(' ') || '';
         const patterns = { clicks: /click|クリック/i, impressions: /impression|表示回数/i,
-          ctr: /ctr|クリック率/i, position: /position|掲載順位/i };
+          ctr: /ctr|クリック率/i };
         const summary = {};
         for (const [metric, pattern] of Object.entries(patterns)) {
           const value = item.summary?.[metric];
           summary[metric] = (kind === 'seo' || metric === 'impressions') && pattern.test(headers) && typeof value === 'number' && Number.isFinite(value) ? value : null;
         }
+        summary.position = kind === 'seo' ? discoveryAveragePosition(item) : null;
         return {
           importedAt: item.importedAt,
           dataPeriod: dates.length ? { start: dates[0], end: dates.at(-1), basis: 'observed CSV date rows' } : null,

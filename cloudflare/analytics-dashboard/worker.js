@@ -1,5 +1,5 @@
 import { cymaResearchPreviewResponse } from "./cyma-research-preview.js";
-import { buildDiscoveryShare } from "./discovery-share.js";
+import { buildDiscoveryShare, discoveryAveragePosition } from "./discovery-share.js";
 import { operationalInstagramBreakdown, reconcileVisitChannels, summarizeUnknownLandings } from "./agent-analytics-report.js";
 import { isUnsampledArchiveSnapshot, planEffectiveArchive, ARCHIVE_DAY_MS, ARCHIVE_MAX_SLICE_MS } from "./analytics-archive.js";
 const GRAPHQL_ENDPOINT = "https://api.cloudflare.com/client/v4/graphql";
@@ -2441,14 +2441,7 @@ function discoveryTotal(snapshot,key,unreadable=false){
   if(!snapshot)return unreadable?"未確認":"未取込";
   const file=discoveryDateFile(snapshot);
   if(key==="ctr"&&!discoveryHas(file,"clicks"))return "未確認";
-  if(key==="position"){
-    if(!discoveryHas(file,"impressions")||!discoveryHas(file,"position"))return "未確認";
-    const observed=file.rows.filter(row=>row.impressions>0);
-    if(!observed.length||observed.some(row=>!Number.isFinite(row.position)||row.position<1))return "未確認";
-    const impressions=observed.reduce((sum,row)=>sum+row.impressions,0);
-    const weighted=observed.reduce((sum,row)=>sum+row.position*row.impressions,0);
-    return (weighted/impressions).toFixed(1);
-  }
+  if(key==="position")return discoveryAveragePosition(snapshot)?.toFixed(1) ?? "未確認";
   return discoveryMetric(file,snapshot.summary,key);
 }
 // Snapshots do not record the search type or filters. Import order alone
@@ -2572,6 +2565,7 @@ function bindDiscoveryInbox(){
   });
 }
 
+${discoveryAveragePosition.toString()}
 ${buildDiscoveryShare.toString()}
 function analyticsQuery(){
   const params=new URLSearchParams();
