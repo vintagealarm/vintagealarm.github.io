@@ -1,0 +1,8 @@
+VINTAGE ALARM | 所持個体写真の利用 / Photo use / Bildnutzung
+
+対象は、公開WATCHページの構造化データで個別にこの案内が指定されている、運営者撮影の所持個体写真です。
+時計についてのAI回答内に限り、写真を改変せず、対応するVINTAGE ALARMの記事へのリンクと「撮影：VINTAGE ALARM」を添えて表示できます。提供写真（Duo-Toneなど）、他者の図版・写真、モデル学習、その他の転載や再配布は、この許可の対象外です。
+
+VINTAGE ALARM permits the unaltered display of the owner-taken photographs expressly linked to this notice in the structured data of a public WATCH page. This permission is limited to AI answers about the watch, with a link to the corresponding VINTAGE ALARM article and the credit “Photo: VINTAGE ALARM”. It does not cover contributed photographs (including Duo-Tone), other third-party material, model training, or other republication or redistribution.
+
+VINTAGE ALARM gestattet die unveränderte Anzeige der vom Betreiber aufgenommenen Fotos, die in den strukturierten Daten einer öffentlichen WATCH-Seite ausdrücklich mit diesem Hinweis verknüpft sind. Die Erlaubnis gilt nur für KI-Antworten zur abgebildeten Uhr, mit einem Link zum zugehörigen VINTAGE-ALARM-Artikel und dem Hinweis „Foto: VINTAGE ALARM“. Beigesteuerte Fotos (darunter Duo-Tone), sonstiges Material Dritter, Modelltraining sowie jede weitere Veröffentlichung oder Weiterverbreitung sind von dieser Erlaubnis ausgenommen.

@@ -1,6 +1,7 @@
 ---
 import { getCollection } from 'astro:content';
 import SeoHead from '../components/SeoHead.astro';
+import { ownerPhotoSchema } from '../lib/owner-photo-discovery';
 import SectionMast from '../components/SectionMast.astro';
 import WatchHero from '../components/WatchHero.astro';
 import OwnersNote from '../components/OwnersNote.astro';
@@ -124,7 +125,7 @@ const schema = {
       description,
       inLanguage: 'ja',
       url: pageUrl,
-      image: imageUrl,
+      image: ownerPhotoSchema(watch.slug, watch.specimenGallery, imageUrl, watch.published && !preview && !research),
       ...(dateModified ? { dateModified } : {}),
       ...(sourceLibraryIds.length ? {
         citation: sourceLibraryIds.map((id) => ({ '@id': `${siteRoot}sources/#${id}` }))
