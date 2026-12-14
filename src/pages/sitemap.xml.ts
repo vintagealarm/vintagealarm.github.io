@@ -47,6 +47,10 @@ export async function GET() {
       loc: `${root}${locale === 'ja' ? '' : `${locale}/`}research/${slug}/`,
       lastmod: getGitLastmod(`src/content/watches/${slug}.md`)
     }))) : []),
+    ...(published.some(({ data }) => data.slug === 'arsa-blind-alarm') ? [{
+      loc: `${root}arsa-blind-alarm/tactile-dials/`,
+      lastmod: getGitLastmod('src/pages/arsa-blind-alarm/[appendix].astro')
+    }] : []),
     ...(cymaChronometreResearch.published ? [
       {
         loc: `${root}cyma-time-o-vox/chronometre/`,

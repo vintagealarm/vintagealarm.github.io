@@ -85,6 +85,7 @@ export const RESEARCH_PAGE_NAMES = Object.freeze({
   "/how-they-ring/": "How They Ring",
   "/en/how-they-ring/": "How They Ring (EN)",
   "/de/how-they-ring/": "How They Ring (DE)",
+  "/arsa-blind-alarm/tactile-dials/": "ARSA Blind Alarm｜指で読む腕時計",
   "/cyma-time-o-vox/chronometre/": "Cyma Time-O-Vox Chronomètre",
   "/en/cyma-time-o-vox/chronometre/": "Cyma Time-O-Vox Chronomètre (EN)",
   "/de/cyma-time-o-vox/chronometre/": "Cyma Time-O-Vox Chronomètre (DE)",

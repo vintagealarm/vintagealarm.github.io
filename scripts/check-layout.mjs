@@ -31,6 +31,7 @@ const routes = [
   'how-they-ring/',
   'sources/',
   'cyma-time-o-vox/chronometre/',
+  ...(publishedWatchRoutes.includes('arsa-blind-alarm/') ? ['arsa-blind-alarm/tactile-dials/'] : []),
   ...researchRoutes,
   ...publishedWatchRoutes,
   'en/',

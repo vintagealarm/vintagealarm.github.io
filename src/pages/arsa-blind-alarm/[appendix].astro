@@ -1,0 +1,422 @@
+---
+import { getCollection } from 'astro:content';
+import SectionMast from '../../components/SectionMast.astro';
+import SeoHead from '../../components/SeoHead.astro';
+import OwnerFonts from '../../components/OwnerFonts.astro';
+import '../../styles/site.css';
+import '../../styles/owners-v15.css';
+import '../../styles/cyma-chronometre-prototypes.css';
+import '../../styles/arsa-tactile-dials.css';
+
+// This Japanese appendix follows the public WATCH, not the independent RESEARCH feature.
+export async function getStaticPaths() {
+  const watches = await getCollection('watches');
+  return watches.some(({ data }) => data.slug === 'arsa-blind-alarm' && data.published)
+    ? [{ params: { appendix: 'tactile-dials' } }]
+    : [];
+}
+
+const parentPath = '/arsa-blind-alarm/';
+const path = parentPath + 'tactile-dials/';
+const heading = '指で読む腕時計';
+const description = 'ARSA Blind Alarmの実機写真と図で、シチズンとセイコーの触読腕時計を見比べる。12時の目印、三本の針の見分け方、針に触れたときのずれ。';
+const cover = '/images/IMG_3117-1.jpeg';
+const dial = '/images/IMG_3120.jpeg';
+const absolute = (url: string) => new URL(url, Astro.site).href;
+const chapters = [
+  ['01', '12時の目印', '#ta-dial-marks'],
+  ['02', '三本の針', '#ta-hands'],
+  ['03', '縦一列と三角形', '#ta-limits'],
+  ['04', '針のずれ', '#ta-hand-shift'],
+  ['', '出典', '#ta-sources']
+];
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: heading,
+    description,
+    inLanguage: 'ja',
+    mainEntityOfPage: absolute(path),
+    isPartOf: { '@type': 'Article', url: absolute(parentPath), name: 'ARSA Blind Alarm' },
+    image: [cover, dial, '/images/IMG_3118.jpeg'].map(absolute)
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'VINTAGE ALARM', item: absolute('/') },
+      { '@type': 'ListItem', position: 2, name: 'ARSA Blind Alarm', item: absolute(parentPath) },
+      { '@type': 'ListItem', position: 3, name: heading, item: absolute(path) }
+    ]
+  }
+];
+---
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <OwnerFonts />
+    <SeoHead title={heading + '｜ARSA別録｜VINTAGE ALARM'} {description} {path} image={cover} type="article" {schema} />
+  </head>
+  <body class="cyma-proto cyma-proto--owners owners-v15 arsa-appendix">
+    <div class="proto-mast"><SectionMast rightLabel="ARSA / BLIND ALARM" /></div>
+    <main class="proto-owner">
+      <header class="proto-owner-hero shell">
+        <div class="proto-owner-title">
+          <p class="proto-kicker">ARSA BLIND ALARM / 触読腕時計</p>
+          <h1>{heading}</h1>
+          <a class="arsa-back" href={parentPath}>← ARSA Blind Alarm 本編</a>
+        </div>
+        <figure class="proto-owner-watch">
+          <img src={cover} alt="所蔵のARSA Blind Alarmを正面から撮影した写真。" fetchpriority="high" />
+          <figcaption>ARSA BLIND ALARM</figcaption>
+        </figure>
+      </header>
+      <nav class="proto-owner-index" aria-label="この別録の内容">
+        <div class="shell">
+          {chapters.map(([number, label, href]) => (
+            <a href={href}><span>{number}</span><strong>{label}</strong></a>
+          ))}
+        </div>
+      </nav>
+      <section class="arsa-tactile" id="tactile-comparison" aria-label="触読腕時計の比較"><svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>
+      <g id="ta-mark-dot"><circle r="3.5" class="ink-dot"></circle><path d="M-2 -1.2Q0 -2.9 2 -1.2" class="ink-inner"></path></g>
+      <g id="ta-mark-pair"><use href="#ta-mark-dot" y="-5.4"></use><use href="#ta-mark-dot" y="5.4"></use></g>
+      <g id="ta-mark-triangle"><use href="#ta-mark-dot" x="-5.3" y="-5"></use><use href="#ta-mark-dot" x="5.3" y="-5"></use><use href="#ta-mark-dot" y="5"></use></g>
+      <g id="ta-mark-bar"><rect x="-3.8" y="-10.5" width="7.6" height="21" rx="1.1" class="ink-stroke"></rect><path d="M-1.65 -7.2v14.4" class="ink-inner"></path></g>
+      </defs></svg>
+      <section class="arsa-section" id="ta-dial-marks" aria-labelledby="ta-dial-marks-heading">
+       <div class="section-head"><span class="section-id">01</span><h3 id="ta-dial-marks-heading">12時の目印</h3></div>
+       <div class="prose"><p>12時の目印は、ARSAも初代シャインも3点。このARSAは縦一列、1960年のシャインは三角に並ぶ。<a class="inline-ref" href="#ta-ref1">[1]</a><a class="inline-ref" href="#ta-ref2">[2]</a></p>
+      <p>1966年のセイコーは、12・3・6・9時が棒で、その間は丸い点だ。<a class="inline-ref" href="#ta-ref3">[3]</a></p></div>
+      <div class="trio" aria-label="所蔵ARSAの実機写真と、シチズンとセイコーの比較用目盛図">
+      <figure class="arsa owned-card">
+      <span class="kind">所蔵実機</span><div class="view"><img alt="ARSA Blind Alarmの文字盤。12時は縦に3点、3時と9時は横に2点、6時は縦に2点。" src={dial} fetchpriority="high" /></div>
+      <figcaption><div class="brandhead">ARSA</div><span class="model">Blind Alarm</span><span class="era">アラーム付き</span><a href="#ta-ref1" class="photo-link" aria-label="ARSAの出典1">写真出典 [1]</a></figcaption></figure>
+      <figure class="citizen diagram-card">
+          <span class="kind is-diagram">目盛の図</span><div class="view diagram-view"><svg viewBox="0 0 240 240" class="dial-schematic" role="img" aria-label="Citizenの時刻目盛の比較図。12時は三角に3点、3・9時は横に2点、6時は縦に2点。">
+          <circle cx="120" cy="120" r="103" class="ink-guide"></circle>
+          <circle cx="120" cy="120" r="90" class="ink-light"></circle>
+          <circle cx="120" cy="120" r="76" class="ink-light"></circle>
+          <path d="M120 30v180M30 120h180" class="ink-light"></path>
+          <path d="M109 120h22M120 109v22" class="ink-guide"></path>
+          <circle cx="120" cy="120" r="3" class="ink-center"></circle>
+          <text class="dial-number" x="120" y="83">12</text><text class="dial-number" x="151" y="125">3</text><text class="dial-number" x="120" y="165">6</text><text class="dial-number" x="89" y="125">9</text>
+          <path transform="rotate(30 120 120)" d="M120 36v6" class="ink-guide" opacity=".53"></path><path transform="rotate(60 120 120)" d="M120 36v6" class="ink-guide" opacity=".53"></path><path transform="rotate(120 120 120)" d="M120 36v6" class="ink-guide" opacity=".53"></path><path transform="rotate(150 120 120)" d="M120 36v6" class="ink-guide" opacity=".53"></path><path transform="rotate(210 120 120)" d="M120 36v6" class="ink-guide" opacity=".53"></path><path transform="rotate(240 120 120)" d="M120 36v6" class="ink-guide" opacity=".53"></path><path transform="rotate(300 120 120)" d="M120 36v6" class="ink-guide" opacity=".53"></path><path transform="rotate(330 120 120)" d="M120 36v6" class="ink-guide" opacity=".53"></path>
+          <g data-mark-hour="12" data-current="false" transform="rotate(0 120 120)"><circle class="compare-ring" cx="120" cy="53" r="15"></circle><use href="#ta-mark-triangle" x="120" y="53"></use></g><g data-mark-hour="3" data-current="false" transform="rotate(90 120 120)"><circle class="compare-ring" cx="120" cy="53" r="15"></circle><use href="#ta-mark-pair" x="120" y="53"></use></g><g data-mark-hour="6" data-current="false" transform="rotate(180 120 120)"><circle class="compare-ring" cx="120" cy="53" r="15"></circle><use href="#ta-mark-pair" x="120" y="53"></use></g><g data-mark-hour="9" data-current="false" transform="rotate(270 120 120)"><circle class="compare-ring" cx="120" cy="53" r="15"></circle><use href="#ta-mark-pair" x="120" y="53"></use></g>
+          </svg></div>
+          <figcaption><div class="brandhead">CITIZEN</div><span class="model">シャイン</span><span class="era">1960年・時刻用</span><a href="#ta-ref2" class="photo-link" aria-label="CITIZENの出典2">公式資料 [2]</a></figcaption></figure>
+      <figure class="seiko diagram-card">
+          <span class="kind is-diagram">目盛の図</span><div class="view diagram-view"><svg viewBox="0 0 240 240" class="dial-schematic" role="img" aria-label="Seikoの時刻目盛の比較図。12・6時は縦長、3・9時は横長の棒状。中間に丸点が見える。">
+          <circle cx="120" cy="120" r="103" class="ink-guide"></circle>
+          <circle cx="120" cy="120" r="90" class="ink-light"></circle>
+          <circle cx="120" cy="120" r="76" class="ink-light"></circle>
+          <path d="M120 30v180M30 120h180" class="ink-light"></path>
+          <path d="M109 120h22M120 109v22" class="ink-guide"></path>
+          <circle cx="120" cy="120" r="3" class="ink-center"></circle>
+          <text class="dial-number" x="120" y="83">12</text><text class="dial-number" x="151" y="125">3</text><text class="dial-number" x="120" y="165">6</text><text class="dial-number" x="89" y="125">9</text>
+          <g transform="rotate(30 120 120)"><use href="#ta-mark-dot" x="120" y="52" scale="0.7"></use></g><g transform="rotate(60 120 120)"><use href="#ta-mark-dot" x="120" y="52" scale="0.7"></use></g><g transform="rotate(120 120 120)"><use href="#ta-mark-dot" x="120" y="52" scale="0.7"></use></g><g transform="rotate(150 120 120)"><use href="#ta-mark-dot" x="120" y="52" scale="0.7"></use></g><g transform="rotate(210 120 120)"><use href="#ta-mark-dot" x="120" y="52" scale="0.7"></use></g><g transform="rotate(240 120 120)"><use href="#ta-mark-dot" x="120" y="52" scale="0.7"></use></g><g transform="rotate(300 120 120)"><use href="#ta-mark-dot" x="120" y="52" scale="0.7"></use></g><g transform="rotate(330 120 120)"><use href="#ta-mark-dot" x="120" y="52" scale="0.7"></use></g>
+          <g data-mark-hour="12" data-current="false" transform="rotate(0 120 120)"><circle class="compare-ring" cx="120" cy="53" r="15"></circle><use href="#ta-mark-bar" x="120" y="53"></use></g><g data-mark-hour="3" data-current="false" transform="rotate(90 120 120)"><circle class="compare-ring" cx="120" cy="53" r="15"></circle><use href="#ta-mark-bar" x="120" y="53"></use></g><g data-mark-hour="6" data-current="false" transform="rotate(180 120 120)"><circle class="compare-ring" cx="120" cy="53" r="15"></circle><use href="#ta-mark-bar" x="120" y="53"></use></g><g data-mark-hour="9" data-current="false" transform="rotate(270 120 120)"><circle class="compare-ring" cx="120" cy="53" r="15"></circle><use href="#ta-mark-bar" x="120" y="53"></use></g>
+          </svg></div>
+          <figcaption><div class="brandhead">SEIKO</div><span class="model">触読腕時計</span><span class="era">1966年・時刻用</span><a href="#ta-ref3" class="photo-link" aria-label="SEIKOの出典3">公式資料 [3]</a></figcaption></figure>
+      </div>
+
+      <div class="compare" id="ta-compare">
+      <div class="choose"><strong>同じ位置を見比べる</strong></div>
+      <div id="ta-macro">
+      <div class="ta-spot" data-spot="12"><h4>12時</h4>
+      <div class="trio">
+      <figure class="arsa" data-focus="12" style="--x: -52%; --y: -12.35%;"><div class="lens"><img alt="所蔵ARSAの12時の目盛" src={dial} /></div>
+      <figcaption><span class="era">ARSA｜実機写真</span><span class="detail-label">縦に3点</span></figcaption></figure>
+      <figure class="citizen"><div class="lens diagram-lens"><svg viewBox="0 0 144 88" class="detail-drawing" role="img" aria-label="シチズンの12時の目盛。三角に3点">
+          <path d="M18 44h108M72 11v66" class="ink-light"></path>
+          <path d="M24 26v36m96-36v36M55 19h34m-34 50h34" class="ink-guide" opacity=".33"></path>
+          <text x="14" y="20" class="legend-line detail-hour">12</text>
+          <use class="detail-trait" href="#ta-mark-triangle" transform="translate(72 44) scale(2.25) rotate(0)"></use>
+          </svg></div>
+      <figcaption><span class="era">CITIZEN｜図</span><span class="detail-label">三角に3点</span></figcaption></figure>
+      <figure class="seiko"><div class="lens diagram-lens"><svg viewBox="0 0 144 88" class="detail-drawing" role="img" aria-label="セイコーの12時の目盛。縦に棒状">
+          <path d="M18 44h108M72 11v66" class="ink-light"></path>
+          <path d="M24 26v36m96-36v36M55 19h34m-34 50h34" class="ink-guide" opacity=".33"></path>
+          <text x="14" y="20" class="legend-line detail-hour">12</text>
+          <use class="detail-trait" href="#ta-mark-bar" transform="translate(72 44) scale(2.25) rotate(0)"></use>
+          </svg></div>
+      <figcaption><span class="era">SEIKO｜図</span><span class="detail-label">縦に棒状</span></figcaption></figure>
+      </div>
+      <p class="fit-note"><span>ARSAの3点は縦一列。</span><span>シャインは</span><span>外側に2点、</span><span>内側に1点で、</span><span>三角に並ぶ。</span></p></div>
+      <div class="ta-spot" data-spot="3"><h4>3時</h4>
+      <div class="trio">
+      <figure class="arsa" data-focus="3" style="--x: -88.15%; --y: -50.4%;"><div class="lens"><img alt="所蔵ARSAの3時の目盛" src={dial} /></div>
+      <figcaption><span class="era">ARSA｜実機写真</span><span class="detail-label">横に2点</span></figcaption></figure>
+      <figure class="citizen"><div class="lens diagram-lens"><svg viewBox="0 0 144 88" class="detail-drawing" role="img" aria-label="シチズンの3時の目盛。横に2点">
+          <path d="M18 44h108M72 11v66" class="ink-light"></path>
+          <path d="M24 26v36m96-36v36M55 19h34m-34 50h34" class="ink-guide" opacity=".33"></path>
+          <text x="14" y="20" class="legend-line detail-hour">3</text>
+          <use class="detail-trait" href="#ta-mark-pair" transform="translate(72 44) scale(2.25) rotate(90)"></use>
+          </svg></div>
+      <figcaption><span class="era">CITIZEN｜図</span><span class="detail-label">横に2点</span></figcaption></figure>
+      <figure class="seiko"><div class="lens diagram-lens"><svg viewBox="0 0 144 88" class="detail-drawing" role="img" aria-label="セイコーの3時の目盛。横に棒状">
+          <path d="M18 44h108M72 11v66" class="ink-light"></path>
+          <path d="M24 26v36m96-36v36M55 19h34m-34 50h34" class="ink-guide" opacity=".33"></path>
+          <text x="14" y="20" class="legend-line detail-hour">3</text>
+          <use class="detail-trait" href="#ta-mark-bar" transform="translate(72 44) scale(2.25) rotate(90)"></use>
+          </svg></div>
+      <figcaption><span class="era">SEIKO｜図</span><span class="detail-label">横に棒状</span></figcaption></figure>
+      </div>
+      <p class="fit-note"><span>ARSAとシャインは、</span><span>横に2点。</span><span>セイコーは</span><span>横長の棒が1本。</span></p></div>
+      <div class="ta-spot" data-spot="6"><h4>6時</h4>
+      <div class="trio">
+      <figure class="arsa" data-focus="6" style="--x: -48.4%; --y: -90.5%;"><div class="lens"><img alt="所蔵ARSAの6時の目盛" src={dial} /></div>
+      <figcaption><span class="era">ARSA｜実機写真</span><span class="detail-label">縦に2点</span></figcaption></figure>
+      <figure class="citizen"><div class="lens diagram-lens"><svg viewBox="0 0 144 88" class="detail-drawing" role="img" aria-label="シチズンの6時の目盛。縦に2点">
+          <path d="M18 44h108M72 11v66" class="ink-light"></path>
+          <path d="M24 26v36m96-36v36M55 19h34m-34 50h34" class="ink-guide" opacity=".33"></path>
+          <text x="14" y="20" class="legend-line detail-hour">6</text>
+          <use class="detail-trait" href="#ta-mark-pair" transform="translate(72 44) scale(2.25) rotate(0)"></use>
+          </svg></div>
+      <figcaption><span class="era">CITIZEN｜図</span><span class="detail-label">縦に2点</span></figcaption></figure>
+      <figure class="seiko"><div class="lens diagram-lens"><svg viewBox="0 0 144 88" class="detail-drawing" role="img" aria-label="セイコーの6時の目盛。縦に棒状">
+          <path d="M18 44h108M72 11v66" class="ink-light"></path>
+          <path d="M24 26v36m96-36v36M55 19h34m-34 50h34" class="ink-guide" opacity=".33"></path>
+          <text x="14" y="20" class="legend-line detail-hour">6</text>
+          <use class="detail-trait" href="#ta-mark-bar" transform="translate(72 44) scale(2.25) rotate(0)"></use>
+          </svg></div>
+      <figcaption><span class="era">SEIKO｜図</span><span class="detail-label">縦に棒状</span></figcaption></figure>
+      </div>
+      <p class="fit-note"><span>ARSAは</span><span>「SWISS MADE」を挟んで</span><span>上下に1点ずつ。</span><span>シャインも縦に2点、</span><span>セイコーは</span><span>縦長の棒が1本。</span></p></div>
+      <div class="ta-spot" data-spot="9"><h4>9時</h4>
+      <div class="trio">
+      <figure class="arsa" data-focus="9" style="--x: -11.85%; --y: -46.8%;"><div class="lens"><img alt="所蔵ARSAの9時の目盛" src={dial} /></div>
+      <figcaption><span class="era">ARSA｜実機写真</span><span class="detail-label">横に2点</span></figcaption></figure>
+      <figure class="citizen"><div class="lens diagram-lens"><svg viewBox="0 0 144 88" class="detail-drawing" role="img" aria-label="シチズンの9時の目盛。横に2点">
+          <path d="M18 44h108M72 11v66" class="ink-light"></path>
+          <path d="M24 26v36m96-36v36M55 19h34m-34 50h34" class="ink-guide" opacity=".33"></path>
+          <text x="14" y="20" class="legend-line detail-hour">9</text>
+          <use class="detail-trait" href="#ta-mark-pair" transform="translate(72 44) scale(2.25) rotate(90)"></use>
+          </svg></div>
+      <figcaption><span class="era">CITIZEN｜図</span><span class="detail-label">横に2点</span></figcaption></figure>
+      <figure class="seiko"><div class="lens diagram-lens"><svg viewBox="0 0 144 88" class="detail-drawing" role="img" aria-label="セイコーの9時の目盛。横に棒状">
+          <path d="M18 44h108M72 11v66" class="ink-light"></path>
+          <path d="M24 26v36m96-36v36M55 19h34m-34 50h34" class="ink-guide" opacity=".33"></path>
+          <text x="14" y="20" class="legend-line detail-hour">9</text>
+          <use class="detail-trait" href="#ta-mark-bar" transform="translate(72 44) scale(2.25) rotate(90)"></use>
+          </svg></div>
+      <figcaption><span class="era">SEIKO｜図</span><span class="detail-label">横に棒状</span></figcaption></figure>
+      </div>
+      <p class="fit-note"><span>9時の目盛は3時と同じ。</span><span>ARSAとシャインは</span><span>横に2点、</span><span>セイコーは</span><span>横長の棒が1本。</span></p></div>
+      </div>
+      </div>
+      <p class="later-example">2020年に発売された別のシチズンでは、12・3・6・9時に三角形の突起が一つずつある。<a class="inline-ref" href="#ta-ref4">[4]</a></p></section>
+      <section class="arsa-section" id="ta-hands" aria-labelledby="ta-hands-heading">
+       <div class="section-head"><span class="section-id">02</span><h3 id="ta-hands-heading">いまの時刻と、アラームの時刻</h3></div>
+       <p class="hand-intro">時針と分針は、いまの時刻を示す。このARSAにはもう一本、鳴らす時刻を示す針がある。<a class="inline-ref" href="#ta-ref1">[1]</a></p>
+       <div class="duo">
+        <figure class="own marked-arsa">
+         <div class="hand-photo"><img src="/images/IMG_3118.jpeg" class="open-photo" alt="前蓋を開いた所蔵ARSA。左上に時針、右上に分針、右下に網目状の刻みがあるアラーム針。" />
+          <svg viewBox="550 510 2020 1515" aria-hidden="true">
+          <g class="photo-leaders"><path d="M1100 941L1346 1120"></path><path d="M2150 906L1900 1107"></path><path d="M2210 1540L1825 1468"></path></g>
+          <g class="photo-tags"><circle cx="1100" cy="941" r="57"></circle><text x="1100" y="941">1</text><circle cx="2150" cy="906" r="57"></circle><text x="2150" y="906">2</text><circle class="alarm" cx="2210" cy="1540" r="57"></circle><text x="2210" y="1540">3</text></g>
+          </svg>
+         </div>
+         <figcaption class="subtle"><div class="hand-legend"><span><b>1</b> 時針</span><span><b>2</b> 分針</span><span><b>3</b> アラーム針</span></div>ARSA Blind Alarm（所蔵個体）<a class="inline-ref" href="#ta-ref1">[1]</a></figcaption>
+        </figure>
+        <div class="words">
+         <p>写真の右下、先に格子の刻みがあるのがアラーム針だ。<a class="inline-ref" href="#ta-ref1">[1]</a></p>
+        </div>
+       </div>
+
+       <section class="alarm-tip-section" aria-labelledby="ta-tip-title">
+         <h4 id="ta-tip-title">鳴らす時刻を示す針の先</h4>
+         <p>アラーム針だけ細くし、先に横筋をつけた個体がある。<br />時針と分針にも幅の違いがあり、三本を指で区別できるようにした。<a class="inline-ref" href="#ta-ref5">[5]</a></p>
+         <div class="alarm-tip-grid">
+           <figure class="alarm-tip">
+             <svg viewBox="0 0 180 65" role="img" aria-label="細い軸の先に三角の目印が付く例"><path class="baseline" d="M13 33h154"></path><path class="shaft" d="M23 33h104"></path><path class="tip-fill" d="M122 20l39 13-39 13z"></path></svg>
+             <figcaption><strong>三角の先端</strong><span>白文字盤のBEAT <a href="#ta-ref19" aria-label="白文字盤のBEATの出典19">[19]</a></span></figcaption>
+           </figure>
+           <figure class="alarm-tip">
+             <svg viewBox="0 0 180 65" role="img" aria-label="幅のある先端に格子の刻みが見える例"><path class="baseline" d="M13 33h154"></path><path class="shaft" d="M23 33h54"></path><path class="tip-fill" d="M72 33l20-10h69v20H92z"></path><path class="texture" d="M93 23l20 20m-7-20 20 20m-7-20 20 20m-7-20 20 20m-7-20 16 16m-67 4 20-20m-7 20 20-20m-7 20 20-20m-7 20 20-20m-7 20 14-14"></path></svg>
+             <figcaption><strong>格子の刻み</strong><span>所蔵のARSA <a href="#ta-ref1" aria-label="所蔵のARSAの出典1">[1]</a></span></figcaption>
+           </figure>
+           <figure class="alarm-tip">
+             <svg viewBox="0 0 180 65" role="img" aria-label="細い針の先に四本の横筋が並ぶ例"><path class="baseline" d="M13 33h154"></path><path class="shaft" d="M23 33h101"></path><path class="tip-fill" d="M119 28h43v10h-43z"></path><path class="texture" d="M130 29v8m8-8v8m8-8v8m8-8v8"></path></svg>
+             <figcaption><strong>先端の横筋</strong><span>無銘の個体 <a href="#ta-ref5" aria-label="無銘の個体の出典5">[5]</a></span></figcaption>
+           </figure>
+         </div>
+       </section>
+       <details class="lid-disclosure">
+        <summary>前蓋を開けるボタンはどこにある？</summary>
+        <div class="lid-grid">
+         <figure class="lid-card">
+       <figcaption><strong>ARSA</strong><span>所蔵個体</span></figcaption>
+       <svg viewBox="0 0 215 108" role="img" aria-label="ARSAは4時側で前蓋を開ける">
+       <circle cx="108" cy="48" r="38" fill="none" stroke="currentColor" stroke-width="1.4"></circle>
+       <path d="M108 10v11m38 27h-11m-27 38v-11m-38-27h11" stroke="currentColor" opacity=".5"></path>
+       <circle cx="148" cy="71" r="5.1" fill="var(--red)"></circle>
+       <path d="M153 71h18" stroke="var(--red)" stroke-width="1.3"></path><text x="175" y="76" class="lid-hour">4時</text></svg>
+       <p><b class="lid-mobile-hour">4時</b>リューズ中央<a class="inline-ref" href="#ta-ref1">[1]</a></p>
+       </figure>
+         <figure class="lid-card">
+       <figcaption><strong>Enicar</strong><span>1957年頃の掲載個体</span></figcaption>
+       <svg viewBox="0 0 215 108" role="img" aria-label="Enicarは4時側で前蓋を開ける">
+       <circle cx="108" cy="48" r="38" fill="none" stroke="currentColor" stroke-width="1.4"></circle>
+       <path d="M108 10v11m38 27h-11m-27 38v-11m-38-27h11" stroke="currentColor" opacity=".5"></path>
+       <circle cx="148" cy="71" r="5.1" fill="var(--red)"></circle>
+       <path d="M153 71h18" stroke="var(--red)" stroke-width="1.3"></path><text x="175" y="76" class="lid-hour">4時</text></svg>
+       <p><b class="lid-mobile-hour">4時</b>リューズ中央<a class="inline-ref" href="#ta-ref8">[8]</a></p>
+       </figure>
+         <figure class="lid-card">
+       <figcaption><strong>BEAT</strong><span>Friedli-Frères</span></figcaption>
+       <svg viewBox="0 0 215 108" role="img" aria-label="BEATは6時側で前蓋を開ける">
+       <circle cx="108" cy="48" r="38" fill="none" stroke="currentColor" stroke-width="1.4"></circle>
+       <path d="M108 10v11m38 27h-11m-27 38v-11m-38-27h11" stroke="currentColor" opacity=".5"></path>
+       <circle cx="108" cy="90" r="5.1" fill="var(--red)"></circle>
+       <path d="M113 90h18" stroke="var(--red)" stroke-width="1.3"></path><text x="135" y="95" class="lid-hour">6時</text></svg>
+       <p><b class="lid-mobile-hour">6時</b>リューズとは別のボタン<a class="inline-ref" href="#ta-ref6">[6]</a></p>
+       </figure>
+        </div>
+       </details>
+      </section>
+
+      <section class="arsa-section" id="ta-limits" aria-labelledby="ta-limits-heading">
+       <div class="section-head"><span class="section-id">03</span><h3 id="ta-limits-heading">縦一列と三角形</h3></div>
+       <div class="prose">
+        <p><span class="va03-phrase">日本点字図書館の</span><span class="va03-phrase">「本間一夫と</span><span class="va03-phrase">盲人用具の50年展」（2014年）。</span><span class="va03-phrase">展示品リストに載る</span><span class="va03-phrase">スイス製の</span><span class="va03-phrase">触読腕時計は、</span><span class="va03-phrase">4本とも</span><span class="va03-phrase">3時・6時・9時に</span><span class="va03-phrase">2点ずつある。<a class="inline-ref" href="#ta-ref7">[7]</a></span></p>
+        <p><span class="va03-phrase">掲載写真の12時を見ると、</span><span class="va03-phrase">GOTHAM、</span><span class="va03-phrase">Hafis、</span><span class="va03-phrase">ARLYは</span><span class="va03-phrase">3点が縦一列に並ぶ。</span><span class="va03-phrase">ARSAの婦人用だけは、</span><span class="va03-phrase">上に1点、</span><span class="va03-phrase">下に2点の三角形だ。</span></p>
+       </div>
+      </section>
+
+      <section class="arsa-section" id="ta-hand-shift" aria-labelledby="ta-sh04-title">
+       <div class="section-head"><span class="section-id">04</span><h3 id="ta-sh04-title">針のずれ</h3></div>
+       <div class="arsa-observation">
+        <figure class="observation-photo">
+         <img id="ta-sh04-owned-dial" width="2457" height="2409" alt="所蔵ARSAの文字盤。短い時針は左上、長い分針は右上、先に刻みのあるアラーム針は右下。" src={dial} />
+         <figcaption><span class="va04-phrase">所蔵ARSAの文字盤。</span><span class="va04-phrase">左上が時針、</span><span class="va04-phrase">右上が分針。<a class="inline-ref" href="#ta-ref1">[1]</a></span></figcaption>
+        </figure>
+
+        <div class="observation-prose">
+         <h4>ARSAの分針が動いた</h4>
+         <p><span class="va04-phrase">この個体では、</span><span class="va04-phrase">時針に触れても</span><span class="va04-phrase">動かなかった。</span><span class="va04-phrase">分針は</span><span class="va04-phrase">軽く触れただけで</span><span class="va04-phrase">動き、</span><span class="va04-phrase">さらに分針を指で回すと、</span><span class="va04-phrase">時針も</span><span class="va04-phrase">一緒に進んだ。</span></p>
+         <p><span class="va04-phrase">なぜ分針が軽く動くのかは</span><span class="va04-phrase">分かっていない。</span></p>
+        </div>
+       </div>
+
+      <div class="retention-records retention-history"><h4>ほかの触読時計では</h4>
+      <p><span class="va04-phrase">2004年、</span><span class="va04-phrase">アニル・ルイスは</span><span class="va04-phrase">触読時計を</span><span class="va04-phrase">実演したあと、</span><span class="va04-phrase">理事会に</span><span class="va04-phrase">10分ほど遅れたと</span><span class="va04-phrase">会報に書いた。</span><span class="va04-phrase">実演中に</span><span class="va04-phrase">針が動くことがあるため、</span><span class="va04-phrase">前後で時刻を</span><span class="va04-phrase">確かめるよう</span><span class="va04-phrase">勧めている。<a class="inline-ref" href="#ta-ref32">[32]</a></span></p>
+      <p><span class="va04-phrase">2021年、</span><span class="va04-phrase">セイコーで</span><span class="va04-phrase">触読時計を担当した</span><span class="va04-phrase">長谷川明弘は、</span><span class="va04-phrase">慣れないうちは</span><span class="va04-phrase">指で時刻を読む間に</span><span class="va04-phrase">針がずれるという声を、</span><span class="va04-phrase">対談で紹介した。<a class="inline-ref" href="#ta-ref35">[35]</a></span></p>
+      <p><span class="va04-phrase">ジャスティン・ハリスは</span><span class="va04-phrase">2024年の投稿で、</span><span class="va04-phrase">子どもの頃、</span><span class="va04-phrase">時刻を読もうとして</span><span class="va04-phrase">うっかり</span><span class="va04-phrase">針を動かしたことが</span><span class="va04-phrase">あると</span><span class="va04-phrase">振り返っている。<a class="inline-ref" href="#ta-ref33">[33]</a></span></p>
+      <p><span class="va04-phrase">対談の翌年の2022年、</span><span class="va04-phrase">セイコーは</span><span class="va04-phrase">触読時に</span><span class="va04-phrase">モーターで</span><span class="va04-phrase">針にブレーキをかける</span><span class="va04-phrase">仕組みを出願した。</span><span class="va04-phrase">2026年に</span><span class="va04-phrase">特許を取得している。<a class="inline-ref" href="#ta-ref11">[11]</a></span></p>
+      </div>
+       <section class="vf-comparison" aria-labelledby="va04-figure-title"><h4 id="va04-figure-title">四つの工夫</h4><p class="vf-touch-key">赤で示したのが、指で触れる針と球。</p>
+      <div class="vf-grid"><figure><header><span class="type">1959｜米国特許</span><span class="f-title">Ferguson</span></header><div class="sketch"><svg viewBox="0 0 240 128" role="img" aria-label="Fergusonの特許案。表側の外周の球は分、内周の球は時。"><circle cx="120" cy="64" r="50"></circle><circle class="thin" cx="120" cy="64" r="39"></circle><circle class="thin" cx="120" cy="64" r="23"></circle><circle class="dot" cx="146" cy="35" r="5"></circle><circle class="dot" cx="109" cy="84" r="5"></circle></svg></div><span class="f-hint">文字盤の球</span><figcaption class="figure-note"><span class="va04-phrase">板の下で回る針を、</span><span class="va04-phrase">二つの球が</span><span class="va04-phrase">磁力で追う。</span><span class="va04-phrase">外が分、内が時。</span><span class="va04-phrase">指でずらしても</span><span class="va04-phrase">元に戻る。<a class="inline-ref" href="#ta-ref9">[9]</a></span></figcaption></figure>
+      <figure><header><span class="type">1960｜製品</span><span class="f-title">シャイン</span></header><div class="sketch"><svg viewBox="0 0 240 128" role="img" aria-label="シャインの概要：指で文字盤上の時針と分針に触れる"><circle cx="120" cy="64" r="49"></circle><circle cx="120" cy="64" r="3"></circle><path class="a" d="M120 64L98 51m22 13 18-27"></path></svg></div><span class="f-hint">針に触れる</span><figcaption class="figure-note"><span class="va04-phrase">分針を取り付けた歯車に、</span><span class="va04-phrase">ぜんまいの力が</span><span class="va04-phrase">いつも同じ向きにかかり、</span><span class="va04-phrase"><span class="va04-phrase">針のぐらつきを抑える。</span><a class="inline-ref" href="#ta-ref10">[10]</a></span></figcaption></figure>
+      <figure><header><span class="type">2014｜製品<a class="inline-ref" href="#ta-ref26">[26]</a></span><span class="f-title">Bradley</span></header><div class="sketch"><svg viewBox="0 0 240 128" role="img" aria-label="Bradleyの概要：正面は分の球、側面は時の球"><circle cx="73" cy="62" r="46"></circle><circle class="thin" cx="73" cy="62" r="36"></circle><circle class="dot" cx="98" cy="36" r="5"></circle><rect x="134" y="45" width="86" height="35" rx="6"></rect><path class="thin" d="M141 62h71"></path><circle class="dot" cx="180" cy="62" r="5"></circle></svg></div><span class="f-hint"><span class="phrase">文字盤と</span><span class="phrase">側面の球</span></span><figcaption class="figure-note"><span class="va04-phrase">正面が分、</span><span class="va04-phrase">側面が時。</span><span class="va04-phrase">ずれた球は</span><span class="va04-phrase">手首を振ると</span><span class="va04-phrase">戻る。<a class="inline-ref" href="#ta-ref25">[25]</a></span></figcaption></figure>
+      <figure><header><span class="type">2026｜特許取得</span><span class="f-title">セイコーウオッチ</span></header><div class="sketch"><svg viewBox="0 0 240 128" role="img" aria-label="セイコーウオッチの特許。モーターで針にブレーキをかける。"><circle cx="67" cy="64" r="38"></circle><path class="a" d="M67 64 48 48m19 16 14-20"></path><circle cx="67" cy="64" r="3"></circle><path class="thin" d="M106 64H148m-10-8 10 8-10 8"></path><rect x="153" y="40" width="60" height="48" rx="9"></rect><circle cx="183" cy="64" r="13"></circle><path class="thin" d="M183 45a20 20 0 0 1 17 9m-7-4 8 5 1-8"></path></svg></div><span class="f-hint">針に触れる</span><figcaption class="figure-note"><span class="va04-phrase">指が文字盤に近づくと、</span><span class="va04-phrase">モーターで</span><span class="va04-phrase">針にブレーキをかける。<a class="inline-ref" href="#ta-ref11">[11]</a></span></figcaption></figure></div>
+      <dl class="vf-mobile-notes"><div><dt>Ferguson</dt><dd><span class="va04-phrase">板の下で回る針を、</span><span class="va04-phrase">二つの球が</span><span class="va04-phrase">磁力で追う。</span><span class="va04-phrase">外が分、内が時。</span><span class="va04-phrase">指でずらしても</span><span class="va04-phrase">元に戻る。<a class="inline-ref" href="#ta-ref9">[9]</a></span></dd></div>
+      <div><dt>シャイン</dt><dd><span class="va04-phrase">分針を取り付けた歯車に、</span><span class="va04-phrase">ぜんまいの力が</span><span class="va04-phrase">いつも同じ向きにかかり、</span><span class="va04-phrase"><span class="va04-phrase">針のぐらつきを抑える。</span><a class="inline-ref" href="#ta-ref10">[10]</a></span></dd></div>
+      <div><dt>Bradley</dt><dd><span class="va04-phrase">正面が分、</span><span class="va04-phrase">側面が時。</span><span class="va04-phrase">ずれた球は</span><span class="va04-phrase">手首を振ると</span><span class="va04-phrase">戻る。<a class="inline-ref" href="#ta-ref25">[25]</a></span></dd></div>
+      <div><dt><span class="va04-phrase">セイコー</span><span class="va04-phrase">ウオッチ</span></dt><dd><span class="va04-phrase">指が文字盤に近づくと、</span><span class="va04-phrase">モーターで</span><span class="va04-phrase">針にブレーキをかける。<a class="inline-ref" href="#ta-ref11">[11]</a></span></dd></div></dl></section>
+      </section>
+      <details class="sources" id="ta-sources">
+      <summary>所蔵写真・比較資料の出典</summary>
+      <ol>
+      <li id="ta-ref1" value="1" data-source-number="1"><a href={parentPath} target="_blank" rel="noopener">VINTAGE ALARM「ARSA BLIND ALARM」</a><span class="subtle">掲載個体の写真03「触読用 針・ダイヤル」と02「正面（前蓋オープン）」。いずれも同じ個体。時刻目盛の点数と並びはこの2枚から読み取った。</span></li>
+      <li id="ta-ref2" value="2" data-source-number="2"><a href="https://citizen.jp/locus/product/019.html" target="_blank" rel="noopener">シチズン時計　歴代モデル「シャイン」</a><span class="subtle">1960年12月発売の手巻き二針式、Cal.9120。公式掲載写真の12・3・6・9時を観察。図は点数と向きだけを示す。細かな高さ、位置、中間目盛は図に入れていない。</span></li>
+      <li id="ta-ref3" value="3" data-source-number="3"><a href="https://www.seikowatches.com/jp-ja/news/20201028-2" target="_blank" rel="noopener">セイコーウオッチ　2020年10月28日発表資料</a><span class="subtle">セイコーが1966年に発売した、同社初の触読腕時計。図は棒状の目盛と中間の丸点の区別を示す。中間の丸点の数や位置、突起の断面は再現していない。 触読時計の刷新については、時針・分針・目盛に直接触れる5機種を2020年9月に発売と記載。</span></li>
+      <li id="ta-ref4" value="4" data-source-number="4"><a href="https://citizen.jp/touchtimewatch/index.html" target="_blank" rel="noopener">シチズン時計「触って時間を知る時計」</a><span class="subtle">AC2200-55Eの12・3・6・9時の三角形と、時針の矢印についてのメーカー説明。</span></li>
+      <li id="ta-ref5" value="5" data-source-number="5">Michael Philip Horlbeck, <i>The Alarm Wristwatch</i>, Schiffer, 2007, pp. 222–223.<span class="subtle">針の幅と先端の隆起は同書の記載。著者は、1964年のローザンヌ博覧会に向けた無銘の個体をEnicar製とみている。</span></li>
+      <li id="ta-ref6" value="6" data-source-number="6">Leonhard Beitl, <i>Alarm am Arm</i>, 2009, S. 91, Abb. 1 / S. 74, Abb. 5.<span class="subtle">BEATの正面写真と図の説明、A. Schildの試作例。2例ともアラーム付きの触読腕時計。</span></li>
+      <li id="ta-ref7" value="7" data-source-number="7">日本点字図書館『本間一夫と盲人用具の50年展　展示品リスト』（2014年）　<a href="https://www.nittento.or.jp/images/files/news/youguten_pamphlet_2014.pdf#page=12" target="_blank" rel="noopener">印刷10頁・2-46</a>、<a href="https://www.nittento.or.jp/images/files/news/youguten_pamphlet_2014.pdf#page=13" target="_blank" rel="noopener">印刷11頁・2-47～49</a></li>
+      <li id="ta-ref8" value="8" data-source-number="8">Leonhard Beitl, <i>Alarm am Arm</i>, 2009, S. 153, Abb. 5.<span class="subtle">Enicarの1957年頃の掲載個体。4時リューズ上の開蓋ボタン、凸点、触読針、秒針なし。比較図は操作部の位置のみ。</span></li>
+      <li id="ta-ref9" value="9" data-source-number="9"><a href="https://patents.google.com/patent/US2915874A/en" target="_blank" rel="noopener">Edgar A. Ferguson Jr., <i>Tactile Indicators</i>, US2915874A</a><span class="subtle">1957年8月26日出願、1959年12月8日米国特許取得。図2の外側の球14が分、内側の球16が時。市販記録は確認できていない。</span></li>
+      <li id="ta-ref10" value="10" data-source-number="10"><a href="https://www.design.citizenwatch-global.com/article/items/20240330-83" target="_blank" rel="noopener">CITIZEN DESIGN「目で見ても、手で触れても 可読性のよい文字板」</a><span class="subtle">2024年3月25日。冒頭と「ENGINEER’S EYE」。針のぐらつきを抑える仕組みと、強く押したときに破損を防ぐ仕組みは別。図は指が触れる針を示す。</span></li>
+      <li id="ta-ref11" value="11" data-source-number="11">参考：<a href="https://patents.google.com/patent/JP7898948B2/ja#claims" target="_blank" rel="noopener">セイコーウオッチ株式会社「時計」特許第7898948号</a><span class="subtle">針に制動をかける仕組み。2022年6月14日出願、2026年に特許取得。</span></li>
+
+      <li id="ta-ref19" value="19" data-source-number="19"><a href="https://uhrforum.de/attachments/p1050911a-jpg.800227/" target="_blank" rel="noopener">UhrForum「Vintage Armbandwecker – zeigt sie in Bild und Ton」投稿 #152 の開蓋写真</a><span class="subtle">白文字盤のBEAT。第三針の先に赤い三角の目印が見える。青文字盤の書籍掲載例とは別。写真からは三角の部分をどの程度触って識別できたかまでは分からない。</span></li>
+
+      <li id="ta-ref25" value="25" data-source-number="25"><a href="https://www.eone-time.com/pages/the-timepiece" target="_blank" rel="noopener">Eone「How the Bradley Works」</a><span class="subtle">正面が分、側面が時。球が動いたときは手首を振って戻す。</span></li>
+      <li id="ta-ref26" value="26" data-source-number="26"><a href="https://www.eone-time.com/blogs/intouch/welcome-to-eone-intouch" target="_blank" rel="noopener">Eone「Welcome to InTouch」</a><span class="subtle">メーカーによる2014年発売の記録。2013年の先行受注は開発者の記事に記載。</span></li>
+      <li id="ta-ref32" value="32" data-source-number="32"><a href="https://nfb.org/sites/default/files/images/nfb/publications/bm/bm04/bm0408/bm040803.htm" target="_blank" rel="noopener">Anil Lewis, “Federationists Feeling Peachy Keen in Atlanta”, <i>Braille Monitor</i></a><span class="subtle">全米盲人連合の会報、2004年8・9月号。音声時計と触読時計の違いを実演した際の記録。</span></li>
+      <li id="ta-ref33" value="33" data-source-number="33"><a href="https://www.applevis.com/forum/smart-home-tech-gadgets/what-smart-watch-should-i-purchase-other-apple-one#comment-170502" target="_blank" rel="noopener">Justin Harris, “Braille watches”, AppleVis</a><span class="subtle">2024年6月9日の投稿。子どもの頃に使っていた触読時計について。</span></li>
+      <li id="ta-ref35" value="35" data-source-number="35"><a href="https://by.seiko-design.com/stories/barrierfree/" target="_blank" rel="noopener">by Seiko Design「気持ちに寄り添う、バリアフリーウオッチのグッドなデザインとは。」</a><span class="subtle">2021年2月26日。触読時計を担当した長谷川明弘が、針のずれについて寄せられた声を紹介。</span></li></ol>
+      </details>
+      </section>
+      <footer class="shell arsa-end">
+        <a class="arsa-back" href={parentPath}>← ARSA Blind Alarm 本編へ戻る</a>
+      </footer>
+    </main>
+  </body>
+</html>
+
+<script is:inline>
+  (() => {
+    const root = document.getElementById('tactile-comparison');
+    const sources = document.getElementById('ta-sources');
+    if (!root || !sources) return;
+
+    // Reveal the source before the browser follows the fragment, including direct links.
+    function openSource() {
+      if (!/^#(?:ta-sources|ta-ref[1-9][0-9]*)$/.test(location.hash)) return;
+      const target = document.getElementById(location.hash.slice(1));
+      if (!target || !sources.contains(target)) return;
+      sources.open = true;
+      requestAnimationFrame(() => target.scrollIntoView({ block: 'start' }));
+    }
+    document.querySelectorAll('a[href^="#ta-ref"],a[href="#ta-sources"]').forEach(link => {
+      link.addEventListener('click', () => { sources.open = true; });
+    });
+    window.addEventListener('hashchange', openSource);
+    openSource();
+
+    // Keep all four positions readable by default, including touch and scriptless views.
+    const box = root.querySelector('#ta-compare');
+    const macro = box?.querySelector('#ta-macro');
+    const mount = box?.querySelector('.choose');
+    if (!macro || !mount || !window.matchMedia) return;
+    const desktop = window.matchMedia('screen and (min-width: 900px) and (hover: hover) and (pointer: fine)');
+    if (!desktop.addEventListener) return;
+    const rows = [...macro.querySelectorAll('.ta-spot')];
+    if (rows.map(row => row.dataset.spot).join(',') !== '12,3,6,9') return;
+    const controls = document.createElement('div');
+    controls.className = 'selectors';
+    controls.setAttribute('role', 'group');
+    controls.setAttribute('aria-label', '見比べる位置');
+    const buttons = rows.map(row => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.dataset.hour = row.dataset.spot;
+      button.textContent = row.querySelector('h4').textContent;
+      button.setAttribute('aria-controls', macro.id);
+      button.addEventListener('click', () => show(button.dataset.hour));
+      controls.appendChild(button);
+      return button;
+    });
+
+    function show(hour) {
+      rows.forEach(row => row.toggleAttribute('data-visible', row.dataset.spot === hour));
+      buttons.forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.hour === hour)));
+      root.querySelectorAll('[data-mark-hour]').forEach(mark => {
+        mark.dataset.current = String(mark.dataset.markHour === hour);
+      });
+    }
+
+    function fit() {
+      controls.remove();
+      box.removeAttribute('data-ready');
+      macro.removeAttribute('aria-live');
+      show(null);
+      if (!desktop.matches) return;
+      // Keep controls detached until the four positions respond; leave 12 selected.
+      for (const i of [1, 2, 3, 0]) {
+        buttons[i].click();
+        if (!rows[i].hasAttribute('data-visible') || buttons[i].getAttribute('aria-pressed') !== 'true') return;
+      }
+      macro.setAttribute('aria-live', 'polite');
+      mount.appendChild(controls);
+      box.setAttribute('data-ready', '');
+    }
+    desktop.addEventListener('change', fit);
+    fit();
+  })();
+</script>

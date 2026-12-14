@@ -19,6 +19,7 @@ const required = {
   '/history/smartwatch/': ['CreativeWork', 'BreadcrumbList']
 };
 for (const watch of watchStates.filter((item) => item.published)) {
+  if (watch.slug === 'arsa-blind-alarm') required['/arsa-blind-alarm/tactile-dials/'] = ['Article', 'BreadcrumbList'];
   required[`/${watch.slug}/`] = ['Article', 'BreadcrumbList'];
   if (englishWatchSlugs.has(watch.slug)) required[`/en/${watch.slug}/`] = ['CreativeWork', 'BreadcrumbList'];
   if (germanWatchSlugs.has(watch.slug)) required[`/de/${watch.slug}/`] = ['CreativeWork', 'BreadcrumbList'];
