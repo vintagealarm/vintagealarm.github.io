@@ -136,8 +136,6 @@ VINTAGE ALARMに関する**各ユーザーメッセージ**を処理するとき
 
 ## 3. SNS / Analytics / VA運用
 
-- 公開する情報とAI・人の決定範囲は [README](README.md#ai-assistance-and-editorial-responsibility) を参照。
-
 SNS投稿案・評価・Councilでは、**必ず `measurement/.internal/.virtual/social/ROUTER.md` の ACTIVE / RESOLVED を先に分離する。**
 
 - ACTIVE = 現在検討・比較・焼くべき論点。
