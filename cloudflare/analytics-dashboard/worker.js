@@ -208,7 +208,7 @@ function decodeHtmlText(value) {
 }
 
 const AI_EXPORT_MAX_TTL_SECONDS = 7 * 24 * 60 * 60;
-const DASHBOARD_UI_VERSION = "2026-09-24-range-v3";
+const DASHBOARD_UI_VERSION = "2026-12-14-sns-fold-v1";
 const AI_EXPORT_MIN_TTL_SECONDS = 5 * 60;
 
 async function aiShareLinkResponse(request, url, env) {
@@ -1755,6 +1755,7 @@ details.drawer{grid-column:1/-1;padding:0}details.drawer>summary,details.discove
 .bar{height:100%;background:var(--green)}
 .zero-routes:not(.drawer){border-top:1px solid var(--line);margin-top:8px;padding-top:7px}.zero-routes:not(.drawer)>summary{color:var(--muted);cursor:pointer;font-size:11px;padding:4px 0}.zero-routes:not(.drawer)>summary:focus-visible{outline:2px solid var(--green);outline-offset:3px}
 #discovery{margin-top:10px}.discovery{padding:0 14px 14px}.discovery .grid{margin-top:0}.discovery-shell{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}.discovery-status{grid-column:1/-1}.index-table{grid-column:1/-1}.health{grid-column:span 4}.seo-kpi{grid-column:span 2}.seo-kpi .value{font-family:Georgia,"Times New Roman",serif;font-size:24px;margin-top:6px}.inbox{grid-column:1/-1}.inbox-controls{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:7px;align-items:center}.inbox-controls select,.inbox-controls input,.inbox-controls button,.index-select{border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--ink);padding:7px;font:inherit;font-size:10px}.snapshot-list{display:grid;gap:6px;margin-top:8px}.snapshot-item{display:flex;justify-content:space-between;gap:12px;padding-top:6px;border-top:1px solid var(--line);font-size:10px}.drop-note{font-size:9px;color:var(--muted);line-height:1.55;margin-top:7px}.diagnostic{border-left:3px solid var(--accent)}.error{border:1px solid var(--accent);border-radius:10px;padding:12px;color:var(--accent);background:#fff8f5;white-space:pre-wrap}
+.zero-routes:is([data-zero-sns],[data-unverified-sns])>summary{font-size:13px;padding:13px 0;min-height:44px}
 .sns-row{padding:12px 0;border-top:1px solid var(--line)}.sns-heading{display:flex;justify-content:space-between;gap:10px;font-size:13px;margin-bottom:8px}.sns-heading span{font-variant-numeric:tabular-nums}.sns-track{display:flex;height:18px;background:var(--soft);border-radius:4px;overflow:hidden}.sns-track span{height:100%}.sns-breakdown{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;margin-top:7px}.sns-note{font-size:12px;line-height:1.6;color:var(--muted);margin:8px 0}.sns-heading strong{min-width:0}.sns-heading span{flex-shrink:0}@media(max-width:390px){.sns-heading{flex-wrap:wrap}.sns-breakdown{gap:6px 10px}}
 footer{margin-top:16px;color:var(--muted);font-size:9px;line-height:1.6}
 @media(max-width:980px){.kpi,.seo-kpi{grid-column:span 4}.health{grid-column:span 4}.primary-chart,.summary-chart{grid-column:span 6}.inbox-controls{grid-template-columns:1fr}.campaign-form{grid-template-columns:1fr 1fr}.campaign-grid{grid-template-columns:repeat(3,1fr)}}@media(max-width:760px){main{width:min(100% - 20px,1240px);padding-top:18px}header{align-items:flex-start;flex-direction:column}.actions{justify-content:flex-start}.host-grid{grid-template-columns:1fr}.kpi,.seo-kpi,.health{grid-column:span 6}.pages,.channels,.referrers,.half,.chart-half,.primary-chart,.summary-chart{grid-column:1/-1}.donut-grid{grid-template-columns:100px minmax(0,1fr)}.campaign-grid{grid-template-columns:repeat(2,1fr)}.campaign-form{grid-template-columns:1fr}.flow-viz-row{grid-template-columns:1fr auto 1fr}.flow-viz-row .flow-track,.flow-viz-row .flow-count{grid-column:1/-1}.status{flex-direction:column}.detail-grid>.card{grid-column:1/-1}}@media(max-width:390px){main{width:calc(100% - 14px)}.actions{gap:4px}.actions button{padding:6px 8px}.seo-kpi,.health{grid-column:1/-1}details.drawer>summary,details.discovery-shell>summary{align-items:flex-start;flex-direction:column}.drawer-meta{line-height:1.5}}
@@ -1798,7 +1799,7 @@ footer{margin-top:16px;color:var(--muted);font-size:9px;line-height:1.6}
 <footer>Cloudflare Web Analytics / RUM。Page views と Visits は別定義。ページ表の ENTRY VISITS は、そのページが外部流入・直接流入の入口になった回数。内部遷移は0になり得る。検索露出は Search Console と分離して扱う。</footer>
 </main>
 <script>
-const DASHBOARD_UI_VERSION="2026-09-24-range-v3";
+const DASHBOARD_UI_VERSION="${DASHBOARD_UI_VERSION}";
 let windowKey="7d";
 let bucketKey="auto";
 const esc=(v)=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\\\"":"&quot;","'":"&#039;"}[c]));
@@ -1937,14 +1938,36 @@ function flowVisual(items){
   if(!list.length)return '<div class="muted">内部遷移データなし</div>';
   return '<div class="flow-viz">'+list.map(x=>'<div class="flow-viz-row"><strong>'+esc(x.sourceName)+'</strong><span>→</span><strong>'+esc(x.destinationName)+'</strong><div class="flow-track"><div class="flow-fill" style="width:'+((x.pageviews/max)*100)+'%"></div></div><span class="flow-count">'+n(x.pageviews)+'</span></div>').join("")+'</div>';
 }
-function snsEntryChart(data){
-  if(!data)return '<div class="muted">SNS入口データを取得できませんでした。</div>';
+function snsEntryChart(data,verified=false){
+  if(!Array.isArray(data?.pages)||!data.pages.length)return '<div class="muted">SNS入口データを取得できませんでした。</div>';
   const channels=["X","Instagram","Other SNS"];
-  const pages=[...data.pages].sort((a,b)=>Number(b.total||0)-Number(a.total||0));
-  const max=Math.max(1,...pages.map(p=>p.total));
-  const note=data.complete?'判別できたSNS入口 '+n(data.total)+'件':'取得上限に到達：表示分 '+n(data.total)+'件（全体比は算出保留）';
-  return '<div class="sns-note">'+note+(data.total<30?' · 少数データ：傾向判断は保留':'')+'<br>棒の共通目盛り：0〜'+n(max)+'件</div>'+
-    pages.map(p=>'<div class="sns-row"><div class="sns-heading"><strong>'+esc(p.name)+'</strong><span>'+n(p.total)+'件'+(data.complete&&data.total?' · SNS全体の'+(p.total/data.total*100).toFixed(0)+'%':'')+'</span></div><div class="sns-track" role="img" aria-label="'+esc(p.name+' '+channels.map(c=>c+' '+p.values[c]+'件').join('、'))+'">'+channels.map(c=>'<span style="width:'+(p.values[c]/max*100)+'%;background:'+channelColor(c)+'"></span>').join('')+'</div><div class="sns-breakdown">'+channels.map(c=>'<span><i class="legend-dot" style="background:'+channelColor(c)+'"></i>'+esc(c)+' '+n(p.values[c])+'</span>').join('')+'</div></div>').join('')+
+  const count=v=>Number.isSafeInteger(v)&&v>=0;
+  const valid=p=>count(p?.total)&&channels.every(c=>count(p.values?.[c]))&&
+    channels.reduce((sum,c)=>sum+p.values[c],0)===p.total;
+  const pages=[...data.pages].sort((a,b)=>(count(b?.total)?b.total:0)-(count(a?.total)?a.total:0));
+  const consistent=count(data.total)&&pages.every(valid)&&pages.reduce((sum,p)=>sum+p.total,0)===data.total;
+  const exact=verified&&data.complete===true&&consistent;
+  const empty=pages.filter(p=>valid(p)&&p.total===0);
+  const active=pages.filter(p=>!valid(p)||p.total>0);
+  const max=Math.max(1,...active.filter(valid).map(p=>p.total));
+  const note=!consistent?'SNS入口の合計は未確認':exact?'判別できたSNS入口 '+n(data.total)+'件':
+    data.total?'集計できたSNS入口 '+n(data.total)+'件（全体比は算出保留）':'この集計ではSNS入口を確認できませんでした。';
+  const row=p=>{
+    const name=esc(p?.name||'着地先不明');
+    if(!valid(p)||(!exact&&p.total===0))return '<div class="sns-row"><div class="sns-heading"><strong>'+name+
+      '</strong><span>'+(count(p?.total)&&p.total>0?n(p.total)+'件・内訳未確認':'未確認')+'</span></div></div>';
+    return '<div class="sns-row"><div class="sns-heading"><strong>'+name+'</strong><span>'+n(p.total)+'件'+
+      (exact&&data.total?' · SNS全体の'+(p.total/data.total*100).toFixed(0)+'%':'')+'</span></div>'+
+      '<div class="sns-track" role="img" aria-label="'+esc(p.name+' '+channels.map(c=>c+' '+p.values[c]+'件').join('、'))+'">'+
+      channels.map(c=>'<span style="width:'+(p.values[c]/max*100)+'%;background:'+channelColor(c)+'"></span>').join('')+'</div>'+
+      '<div class="sns-breakdown">'+channels.map(c=>'<span><i class="legend-dot" style="background:'+channelColor(c)+'"></i>'+esc(c)+' '+n(p.values[c])+'</span>').join('')+'</div></div>';
+  };
+  return '<div class="sns-note">'+note+(consistent&&data.total>0&&data.total<30?' · 少数データ：傾向判断は保留':'')+
+    (active.some(valid)?'<br>棒の共通目盛り：0〜'+n(max)+'件':'')+'</div>'+
+    active.map(row).join('')+
+    (empty.length?'<details class="zero-routes" '+(exact?'data-zero-sns':'data-unverified-sns')+'><summary>'+
+      (exact?'SNS流入が0件の着地先':'今回の集計に記録のない着地先')+'（'+n(empty.length)+'）</summary>'+
+      empty.map(row).join('')+'</details>':'')+
     '<div class="sns-note">入口回数（人数・SNSクリック数ではありません）。Direct / UnknownにSNS由来が含まれる場合があります。Other pagesは個別表示対象外のページ。</div>';
 }
 const CAMPAIGN_KEY="vaCampaigns";
@@ -2289,8 +2312,15 @@ function render(data){
     '<div class="path">入口の内訳 '+renderedCount(unknownLandings.observedVisits)+' ／ 不明の分類 '+renderedCount(unknownLandings.visits)+
     '（'+esc(auditLabels[unknownLandings.status])+(unknownLandings.sampled===true?'・推計':'')+'）。合わない分の流入元は推定しません。</div></section>';
   const reportingTrend=trend.map(x=>({...x,instagramOperational:Number(x.instagram||0)+Number(x.facebook||0)}));
-  const reportingSnsEntries=c.snsEntries?{...c.snsEntries,pages:(c.snsEntries.pages||[]).map(p=>({
-    ...p,values:{...p.values,Instagram:Number(p.values?.Instagram||0)+Number(p.values?.Facebook||0),Facebook:0}
+  // Mapped SNS destinations also depend on structural flows. Do not present
+  // a missing entry as a measured zero if the independent counts disagree.
+  const snsTotal=(rows,key)=>rows.reduce((sum,r)=>sum+
+    (["X","Instagram","Facebook","Other SNS"].includes(r[key])?r.visits:0),0);
+  const exactSns=exactFlows&&exactChannels&&c.completeness?.entries===true&&c.sampling?.entries===1&&
+    c.snsEntries?.total===snsTotal(c.channels,"name")&&c.snsEntries.total===snsTotal(rawStructuralFlows,"channel");
+  const reportingSnsEntries=Array.isArray(c.snsEntries?.pages)?{...c.snsEntries,pages:c.snsEntries.pages.map(p=>({
+    ...p,values:{...p?.values,Instagram:nonnegativeInt(p?.values?.Instagram)&&nonnegativeInt(p?.values?.Facebook)
+      ?p.values.Instagram+p.values.Facebook:null,Facebook:0}
   }))}:null;
   const archiveQualityNote=Number(archiveCoverage.eligibleHostDays||0)>0
     ? '<section class="card low-sample"><strong>HISTORICAL ARCHIVE</strong><span>非サンプリングで期限内保存した期間: '+
@@ -2340,7 +2370,7 @@ function render(data){
     '<section class="card summary-chart"><div class="section-head"><div class="section-title">TRAFFIC MIX</div><span>Visits構成</span></div>'+trafficMix(reportingChannels)+'</section>'+
     '<section class="card primary-chart"><div class="section-head"><div class="section-title">TOTAL ACQUISITION TREND</div><span>新旧合算・流入元別</span></div>'+lineChart(reportingTrend,acquisitionSeries,campaigns,true)+'</section>'+
     '<section class="card summary-chart"><div class="section-head"><div class="section-title">ENTRY PAGES</div><span>入口回数</span></div>'+entryBars(c.pages)+'</section>'+
-    '<section class="card flow"><div class="section-head"><div class="section-title">SNS → SITE ENTRY</div><span>判別できたSNS流入の着地先</span></div>'+snsEntryChart(reportingSnsEntries)+'</section>'+
+    '<section class="card flow"><div class="section-head"><div class="section-title">SNS → SITE ENTRY</div><span>判別できたSNS流入の着地先</span></div>'+snsEntryChart(reportingSnsEntries,exactSns)+'</section>'+
     flowBlock("internal","SITE FLOW","同一ホスト内のページ間遷移",internalFlows)+
     flowBlock("migration","HOST MIGRATION FLOW","旧ホスト ↔ 新ホスト。SITE FLOWから分離",migrationFlows)+
     '<details class="card drawer campaign"><summary><span>CAMPAIGN FUNNEL</span><span class="drawer-meta">投稿ログはこのブラウザだけに保存</span></summary><div class="drawer-content">'+campaignPanel(entryFlows,internalFlows)+'</div></details>'+
