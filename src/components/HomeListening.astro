@@ -1,5 +1,6 @@
 ---
 import type { HowTheyRingLocale } from '../data/how-they-ring-localizations';
+import { topRecordingIdFor, recordingRoute } from '../lib/recording-links.mjs';
 
 interface Props {
   locale: HowTheyRingLocale;
@@ -42,6 +43,7 @@ const copy = {
     all: 'Alle Aufnahmen anhören'
   }
 }[locale];
+const openSound = { ja: 'この音を開く', en: 'Open this recording', de: 'Aufnahme öffnen' }[locale];
 const pair = [
   {
     id: 'pierce', name: 'PIERCE DUOFON', kind: 'GONG', recording: 'Pierce Duofon WECKER',
@@ -77,7 +79,9 @@ const pair = [
             <span>{copy.play}</span>
           </button>
           <p class="ring-note" id={`${id}-note`}>{copy[id]}</p>
-          <audio id={id} preload="none" src={base + audio}></audio>
+          <audio id={id} preload="none" src={base + audio}
+            data-recording-id={topRecordingIdFor(id)} data-recording-surface="top" data-recording-locale={locale}></audio>
+          <a class="ring-recording-link" href={recordingRoute(soundHref, topRecordingIdFor(id))}>{openSound} <span aria-hidden="true">→</span></a>
           <p class="ring-error" hidden role="status">{copy.error}</p>
         </div>
       </article>
@@ -103,6 +107,7 @@ const pair = [
     for (const event of ['play', 'pause', 'ended']) audio.addEventListener(event, sync);
     audio.addEventListener('error', () => { error.hidden = false; sync(); });
     const stop = () => {
+      audio.dispatchEvent(new Event('va-recording-reset'));
       audio.pause();
       audio.currentTime = 0;
       sync();
@@ -121,7 +126,11 @@ const pair = [
     window.addEventListener('pagehide', stop);
   });
 </script>
+<script>
+  import '../lib/recording-play';
+</script>
 <style>
+  .ring-recording-link{display:inline-block;margin-top:4px;color:var(--soft);font:400 12px/1.5 var(--jp);text-underline-offset:.2em;overflow-wrap:anywhere}
   .home-ring{padding:22px 0 20px;border-bottom:1px solid var(--rule)}
   .ring-heading{margin:0;font:400 clamp(26px,4vw,38px)/1.1 Georgia,'Times New Roman',serif;letter-spacing:-.02em}
   .ring-intro{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin:6px 0 16px;color:var(--soft);font:400 14px/1.65 var(--jp)}

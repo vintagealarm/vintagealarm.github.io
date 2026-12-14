@@ -1,6 +1,10 @@
 import profileWorker from "./profile-worker.js";
 import baseWorker, { captureDailyArchiveSnapshot } from "./worker.js";
 import { isUnsampledArchiveSnapshot, ARCHIVE_DAY_MS } from "./analytics-archive.js";
+import {
+  attachRecordingPlays, cleanRecordingPlayStore, RECORDING_PLAY_PATH,
+  recordingPlayIngest, recordingPlayStoreRequest,
+} from "./recording-play.mjs";
 
 const AI_READABLE_RELAY = "https://vintage-alarm-ai-relay.pages.dev/";
 const AI_READABLE_TTL_SECONDS = 15 * 60;
@@ -73,8 +77,16 @@ export class ArrivalProbeStore {
     `);
   }
 
+  async alarm() {
+    await cleanRecordingPlayStore(this.ctx.storage);
+  }
+
   async fetch(request) {
     const url = new URL(request.url);
+
+    if (url.origin === "https://recording-play.internal" && url.pathname.startsWith("/recording/")) {
+      return recordingPlayStoreRequest(request, this.ctx.storage);
+    }
 
     if (url.pathname === "/health" && request.method === "HEAD") {
       return new Response(null, { status: 204 });
@@ -362,7 +374,8 @@ async function profileResponseWithProbe(request, env, ctx) {
   const path = new URL(request.url).pathname;
   if (path !== "/api/analytics" && path !== "/api/ai-export") return response;
   const payload = await attachArrivalProbe(await response.json(), env);
-  return cloneJsonResponse(response, payload);
+  // profileWorker already enforced Basic Auth for /api/analytics; never add this to signed exports.
+  return cloneJsonResponse(response, path === "/api/analytics" ? await attachRecordingPlays(payload, env) : payload);
 }
 
 function jsonResponse(payload, status = 200) {
@@ -785,6 +798,9 @@ export default {
   },
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if (url.pathname === RECORDING_PLAY_PATH) {
+      return recordingPlayIngest(request, env);
+    }
     if (url.pathname === ARRIVAL_PROBE_PATH) {
       return arrivalProbeResponse(request, env);
     }

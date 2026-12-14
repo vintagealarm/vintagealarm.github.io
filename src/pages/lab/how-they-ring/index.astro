@@ -5,12 +5,14 @@ import { englishWatchEntries } from '../../../data/en-watch-entry';
 import { germanWatchEntriesWithCyma } from '../../../data/cyma-localizations';
 import { howTheyRingLocalizations, type HowTheyRingLocale } from '../../../data/how-they-ring-localizations';
 import SeoHead from '../../../components/SeoHead.astro';
+import { recordingIdFor } from '../../../lib/recording-links.mjs';
 import SectionMast from '../../../components/SectionMast.astro';
 import '../../../styles/site.css';
 
 const base = import.meta.env.BASE_URL;
 const { production = false, locale = 'ja' } = Astro.props as { production?: boolean; locale?: HowTheyRingLocale };
 const copy = howTheyRingLocalizations[locale];
+const soundLink = { ja: 'この音のリンク', en: 'Link to this recording', de: 'Link zur Aufnahme' }[locale];
 const productionSchema = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
@@ -966,18 +968,24 @@ const specimens = orderedSlugs
 
                 <div class="audio-slots">
                   {watch.recordings.length ? (
-                    watch.recordings.map((recording) => (
-                      <div>
+                    watch.recordings.map((recording, index) => (
+                      <div id={recordingIdFor(watch.slug,index) ? `listen-${recordingIdFor(watch.slug,index)}` : undefined}
+                        data-recording-target={recordingIdFor(watch.slug,index)} tabindex="-1">
                         <p>{copy.recordingLabel(recording.label)}</p>
                         {watch.slug === 'pierce-duofon' && recording.label === 'SIGNAL / 振動のみ（静音）' && (
                           <small class="signal-note">{copy.signalNote}</small>
                         )}
                         {recording.src?.trim() ? (
-                          <audio controls preload="none" src={`${base}${recording.src.replace(/^\//, '')}`}></audio>
+                          <audio controls preload="none" src={`${base}${recording.src.replace(/^\//, '')}`}
+                            data-recording-id={production ? recordingIdFor(watch.slug,index) : undefined}
+                            data-recording-surface="room" data-recording-locale={locale}></audio>
                         ) : (
                           <button class="audio-pending" type="button" disabled>
                             <span>{copy.audioPending}</span>
                           </button>
+                        )}
+                        {production && recording.src?.trim() && recordingIdFor(watch.slug,index) && (
+                          <a class="recording-permalink" href={`#listen-${recordingIdFor(watch.slug,index)}`}>{soundLink} <span aria-hidden="true">↗</span></a>
                         )}
                       </div>
                     ))
@@ -1023,10 +1031,36 @@ const specimens = orderedSlugs
           });
         };
 
+        const revealRecording = () => {
+          if (!/^#listen-[a-z0-9-]+$/.test(location.hash)) return;
+          const section = document.getElementById(location.hash.slice(1));
+          const card = section?.closest('[data-specimen]');
+          if (!section || !section.hasAttribute('data-recording-target') || !card) return;
+          selectCategory(card.dataset.category);
+          requestAnimationFrame(() => {
+            if (location.hash.slice(1) !== section.id) return;
+            section.focus({preventScroll: true});
+            section.scrollIntoView({block: 'center'});
+          });
+        };
         categoryButtons.forEach((button) => {
-          button.addEventListener('click', () => selectCategory(button.dataset.category));
+          button.addEventListener('click', () => {
+            if (/^#listen-[a-z0-9-]+$/.test(location.hash)) {
+              history.replaceState(null, '', location.pathname + location.search);
+            }
+            selectCategory(button.dataset.category);
+          });
         });
+        window.addEventListener('hashchange', revealRecording);
+        revealRecording();
       })();
     </script>
+    <script>
+      import '../../../lib/recording-play';
+    </script>
+    <style>
+      .recording-permalink{display:inline-block;font-size:12px;line-height:1.55;margin-top:3px;color:inherit;text-underline-offset:.2em}
+      [data-recording-target]:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+    </style>
   </body>
 </html>

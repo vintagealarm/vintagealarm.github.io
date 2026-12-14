@@ -208,7 +208,7 @@ function decodeHtmlText(value) {
 }
 
 const AI_EXPORT_MAX_TTL_SECONDS = 7 * 24 * 60 * 60;
-const DASHBOARD_UI_VERSION = "2026-09-24-range-v3";
+const DASHBOARD_UI_VERSION = "2026-12-14-recording-plays-v1";
 const AI_EXPORT_MIN_TTL_SECONDS = 5 * 60;
 
 async function aiShareLinkResponse(request, url, env) {
@@ -1798,7 +1798,7 @@ footer{margin-top:16px;color:var(--muted);font-size:9px;line-height:1.6}
 <footer>Cloudflare Web Analytics / RUM。Page views と Visits は別定義。ページ表の ENTRY VISITS は、そのページが外部流入・直接流入の入口になった回数。内部遷移は0になり得る。検索露出は Search Console と分離して扱う。</footer>
 </main>
 <script>
-const DASHBOARD_UI_VERSION="2026-09-24-range-v3";
+const DASHBOARD_UI_VERSION="2026-12-14-recording-plays-v1";
 let windowKey="7d";
 let bucketKey="auto";
 const esc=(v)=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\\\"":"&quot;","'":"&#039;"}[c]));
@@ -2165,6 +2165,34 @@ function bucketComparison(points){
     '<table><thead><tr><th>期間</th><th>データ状態</th><th class="num">PV</th><th class="num">訪問数</th><th class="num">X</th><th class="num">検索</th><th class="num">直接・参照元不明</th><th class="num">内部PV</th><th class="num">訪問数差</th></tr></thead><tbody>'+body+'</tbody></table></section>';
 }
 
+function recordingPlaysBlock(data){
+  const r=data.recordingPlays;
+  const title='<section class="card" id="recording-plays"><div class="section-head"><div class="section-title">音源別の再生回数</div></div>';
+  if(!r||r.available!==true) return title+'<p class="path">再生データを取得できませんでした。</p></section>';
+  const end=Date.parse(r.requestedEnd||r.windowEnd);
+  const first=Date.parse(r.observedFrom);
+  if(!Number.isFinite(first)||(Number.isFinite(end)&&end<=first)){
+    return title+'<p class="path">未計測。この期間の再生記録はありません。</p></section>';
+  }
+  const names={
+    "cyma-time-o-vox":"CYMA Time-O-Vox", "pierce-wecker":"Pierce Duofon · WECKER",
+    "pierce-signal":"Pierce Duofon · SIGNAL", "wittnauer-10wa":"Wittnauer 10WA",
+    "citizen-alarm":"Citizen Alarm", "basis-alarm":"Basis Alarm",
+    "westclox-watchlarm":"Westclox Watchlarm", "arsa-blind-alarm":"ARSA Blind Alarm"
+  };
+  const rows=Array.isArray(r.rows)?r.rows.filter(x=>Object.hasOwn(names,x.id)):[];
+  const foot=[
+    '再生位置が0.4秒進んだ時点で1回。人数・聴了回数ではありません。',
+    '記録開始: '+esc(new Date(first).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'}))+' JST',
+    r.rangeRounded?'指定範囲の端を1時間単位に丸めています。':''
+  ].filter(Boolean).join(' ');
+  return title+
+    '<table aria-label="音源別の再生回数"><thead><tr><th scope="col">音源</th><th scope="col" class="num">TOP</th><th scope="col" class="num">試聴室</th><th scope="col" class="num">計</th></tr></thead><tbody>'+
+    rows.map(x=>'<tr><th scope="row">'+esc(names[x.id])+'</th><td class="num">'+n(x.top)+'</td><td class="num">'+n(x.room)+'</td><td class="num">'+n(x.plays)+'</td></tr>').join('')+
+    '</tbody></table><p class="path">'+foot+'</p></section>';
+}
+
+
 function render(data){
   window.__vaLastData=data;
   window.__vaWindowStart=data.windowStart;
@@ -2348,6 +2376,7 @@ function render(data){
       c.pages.slice(0,20).map(x=>'<tr><td><strong>'+esc(x.name)+'</strong>'+(!x.mapped?'<span class="flag">UNMAPPED</span>':'')+'<span class="path">'+esc(x.path)+'</span></td><td class="num">'+n(x.pageviews)+'</td><td class="num">'+n(x.visits)+'</td></tr>').join("")+
     '</tbody></table></section>'+
     channelBlock+
+    recordingPlaysBlock(data)+
     '<details class="card drawer raw"><summary><span>LEGACY HOST DETAILS</span><span class="drawer-meta">'+esc(legacy.host||HOST_MIGRATION.oldHost)+' · 別計測</span></summary><div class="drawer-content detail-grid">'+
       '<section class="card pages"><div class="section-head"><div class="section-title">OLD HOST PAGES</div><span>'+n(lc.pages.length)+' paths</span></div><table><thead><tr><th>PAGE</th><th class="num">PV</th><th class="num">ENTRY VISITS</th></tr></thead><tbody>'+lc.pages.slice(0,20).map(x=>'<tr><td><strong>'+esc(x.name)+'</strong><span class="path">'+esc(x.path)+'</span></td><td class="num">'+n(x.pageviews)+'</td><td class="num">'+n(x.visits)+'</td></tr>').join("")+'</tbody></table></section>'+
       '<section class="card channels"><div class="section-head"><div class="section-title">OLD HOST CHANNELS / PV</div></div>'+rows(lc.channels,10)+'</section>'+

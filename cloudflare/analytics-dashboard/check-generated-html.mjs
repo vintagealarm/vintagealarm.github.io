@@ -471,7 +471,7 @@ for (const fragment of requiredLayoutFragments) {
 // the actual render(data) function with only browser globals and UI helpers.
 assert.ok(!dashboardScript.includes('operationalInstagramBreakdown('),
   'browser-inline script must not call the Worker-only operationalInstagramBreakdown import');
-const renderBegin=dashboardScript.indexOf('function render(data){');
+const renderBegin=dashboardScript.indexOf('function recordingPlaysBlock(data){');
 const renderEnd=dashboardScript.indexOf('const DISCOVERY_KEY=',renderBegin);
 assert.ok(renderBegin>=0&&renderEnd>renderBegin,'unable to locate generated browser render()');
 const domNodes=new Map();
@@ -529,11 +529,13 @@ for(const range of ['24h','7d','30d','all']){
     combined:{current,previous:current,trend:[{
       bucket:'2026-11-11T11:00:00Z',visits:6,pageviews:6,instagram:1,facebook:2
     }]},
+    recordingPlays:{available:true,observedFrom:'2026-11-11T00:00:00Z',windowEnd:'2026-11-12T00:00:00Z',rows:[{id:'citizen-alarm',top:1,room:2,plays:3}]},
     compareMode:range==='all'?'none':'previous-period'
   };
   assert.doesNotThrow(()=>vm.runInContext('render(__payload)',renderSandbox),
     'actual generated browser render() must work for '+range+' without imported module globals');
   const htmlOut=domNodes.get('content').innerHTML;
+  assert.match(htmlOut.split('id="recording-plays"')[1]?.split('</section>')[0]??'', /Citizen Alarm.*>1<.*>2<.*>3</, range+' must render recording count separately from PV');
   assert.ok(htmlOut.includes('TOTAL + HOST BREAKDOWN')&&htmlOut.includes('TRAFFIC MIX'),
     range+' must display dashboard KPI and traffic panels');
   const box=htmlOut.split('id="attribution-audit"')[1]?.split('</section>')[0];

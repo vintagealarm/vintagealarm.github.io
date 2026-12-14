@@ -15,6 +15,12 @@ LEGACY_REQUEST_HOST = "orima1995-create.github.io"
 #   npx wrangler secret put DASHBOARD_PASSWORD
 
 
+# Per-location coarse gate for anonymous audio events; strict global budget is in SQLite.
+[[ratelimits]]
+name = "RECORDING_PLAY_GATE"
+namespace_id = "614121408"
+simple = { limit = 48, period = 60 }
+
 [[durable_objects.bindings]]
 name = "ARRIVAL_PROBE_STORE"
 class_name = "ArrivalProbeStore"
