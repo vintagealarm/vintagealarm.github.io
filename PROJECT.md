@@ -44,6 +44,8 @@ VINTAGE ALARMに関する**各ユーザーメッセージ**を処理するとき
 - **研究判断の証拠画像** → `AGENTS.md` の案内から `research/IMAGE_EVIDENCE_CUSTODY_CONTRACT.md` を必要時に読む。
 - SNS / Instagram Insightsでは `measurement/.internal/.virtual/social/ROUTER.md` の **CANONICAL WRITE CONTRACT** を正とする。
 
+<a name="va-council"></a>
+
 ## 1. 「焼いて」/ Council は絶対に独自解釈しない
 
 `焼いて` / `焼こう` / `Council` / Council選択中の番号 `1〜7` を検出したら、**会話から意味を発明せず**、必ず次を正本として扱う。
@@ -78,6 +80,8 @@ VINTAGE ALARMに関する**各ユーザーメッセージ**を処理するとき
 - 1〜6ではV2の意味・番号を維持しつつ、重大な共有未検証前提が結論を実質的に変え得て、かつCouncil内で未攻撃の場合だけsilent Jester hookが乱入できる。通常は黙る。
 - **通常のChatGPT内CouncilはGitHub `main` の上記正本を取得すれば実行できる。** MCP / Cloudflare Worker / OpenAI APIは外部実行surfaceであり、ユーザーがその外部runtimeの検証・運用を明示した場合だけ対象にする。未接続・secret不足・API credits等を、通常のCouncil実行やGitHub実装完了のblockerにしない。
 
+<a name="va-routes"></a>
+
 ## 2. 分野別ルーティング
 
 - 本文 / WATCH / HISTORY / OWNER'S NOTES / 翻訳 → `SITE_RULES.md`
@@ -92,7 +96,7 @@ VINTAGE ALARMに関する**各ユーザーメッセージ**を処理するとき
 - 過去SNS / Analytics実験 → `measurement/experiment-log.md`
 - 英語入口 → `strategy/english-entry.md`
 - ドイツ語入口 → `strategy/german-entry.md`
-- Council / 焼いて → `council-worker/V3.md` + `council-worker/README.md` + `council-worker/src/v3.ts` + `council-worker/src/index.ts`
+- Council / 焼いて → [§1 起動・参照先](#va-council)
 - **個人時計台帳 / コレクション台帳 / 所持時計 / 取得日・取得経緯・取得額 / OH・OVH・修理歴 / 現在地・現在状態 / 売却・保有意志 → cross-repo `orima1995-create/watchdiary-ios` のCURRENT Issue群を先に読む**
 
 ### 個人時計台帳 — cross-repo正本

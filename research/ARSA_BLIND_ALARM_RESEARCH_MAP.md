@@ -7,6 +7,8 @@
 - 新証拠が出たらまずLEDGERへ記録し、**優先順位・仮説状態・タスク状態が変わる場合だけこのMAPを更新する**
 - 会話やMemoryから現在状態を補完しない。毎回GitHub `main` のLEDGER + MAPを確認する
 
+> **2026-12-14 訂正（旧記録・§14を含む）**：「Enicar 1964」は無銘のローザンヌ個体。Enicar製は形状に基づくHorlbeckの見解。[本編訂正 #292](https://github.com/vintagealarm/vintagealarm.github.io/pull/292)
+
 ## CURRENT — hands / lived operation evidence, 2026-10-24
 
 **CANDIDATE RECOVERY — 2026-10-24:** Ledger `Candidate recovery: AS1475 period technical communication and original survivor photographs` に、Ebauches1955 AS1475技術資料の実読ページ、既知forum原画像10枚とSHA-256、Watch Libraryの検索範囲を登録。4頁版viewer p.3の針取付け／軸方向自由度は共通platform資料で、ARSAの触読保持仕様ではない。2019白ARSA裏蓋は52820明瞭、別の金色比較品も同番号に見え、個体識別子・ケース供給元とする根拠は未回収。AFoB Enicarという画像名をメーカー刻印と扱わない。AFB公開collectionはサービス停止。1963no.20 viewer106は本文未判読のleadとして残す。**核心OPENを維持し、一般論の新発見扱い・番号だけの個体同定をしない。**
@@ -35,7 +37,7 @@
 
 ## CURRENT — specimen / relist / negotiation
 
-- **WATCH publication: USER_APPROVED / JA・EN・DE RELEASE.** 2026-10-19の明示指示「公開してよいです」により、通常WATCHの共通frontmatterは `published: true`。日本語RESEARCHは公開継続、EN / DE RESEARCHは撤回状態を維持する。
+- **WATCH publication: JA・EN・DE** 2026-10-19の承認「公開してよいです」は[通常WATCH](../src/content/watches/arsa-blind-alarm.md)が対象。[別録](ARSA_APPENDIX_PAGE_SPEC.md)は本編に連動。[独立RESEARCH](../src/data/research-settings.json)は日本語も非公開。
 - **Relist continuity: SELLER_CONFIRMED / USER_CONFIRMED INTERPRETATION.** Ledger `2026-10-02 — seller reply after relist` の範囲で同じ個体の単純再出品を維持する。
 - **ID_MAPPING_HOLD:** 比較対象 `387444467772` と購入品 `206595337301` の対応は未立証。継続性の確認と、この2番号の同定は別判断。
 - **Geography: USER_REPORTED.** エジプトはユーザー申告。セラー住所・都市の独立確認ではない。
@@ -164,7 +166,7 @@ ARSAをAS1475史へ戻して終える。
 - EnicarにもAS1475 Blind Alarm（約1957）
 - BEAT / Friedli-FrèresにもAS1475 Blind Alarm、ただし開閉操作は6時
 - A. SchildにAS1475 Blind Alarm prototype
-- HorlbeckのEnicar 1964特別個体でも、触って時刻とアラーム時刻を読む設計を確認
+- 1964年ローザンヌ博向けの無銘個体は時刻とアラーム時刻を触読できる設計（Horlbeck pp.222–223、Enicar製と推定）
 - **一次広告を優先（2026-10-23登録）:** Davoine **1945 p.577 / viewer595**、**1947 p.565 / viewer593**でARSAの盲人用懐中時計・腕時計を明記。DIJUの「1950年代初頭にblind / Braille watchを開発」は資料記載として保持するが、盲人用時計事業全体の開始年には使わない。特定の新製品系統を指すかは未解決。DIJUの**1973年製造品目「montres pour aveugles」**は別に保持。出典・解釈限界はLedger同日Public-source research ingress
 - AFBの一般向け時計流通は1926年に引き継がれ、1972年にはbrailled pocket / wrist watchを30種類扱っていた。これは1943–1963年の戦盲軍人向けgift programとは別系統として扱う
 - auction-catalog survivorとして、**afB De Luxe Alarm / AS 1930 / ca.1970 / 33 mm**が確認できる。ただし製造者は未同定で、ARSA連続系列とは扱わない
@@ -197,7 +199,7 @@ AFBの1943–45年戦盲軍人向けprogramについては、AFB自身の制度�
   - `設定した時刻になれば、`
   - `今度は耳の出番。`
 - **NOTE FINAL / USER-origin**: 現行 `src/content/watches/arsa-blind-alarm.md` の7行稿を維持する。
-- **Public FINAL status**: 上記Catch / Lead / NOTEをcanonical sourceへ反映する。日本語RESEARCH routeは同じsourceを読む。ARSA通常WATCHは2026-10-19のユーザー明示指示によりJA / EN / DEで `published: true`。
+- **Public FINAL status**: 上記Catch / Lead / NOTEの正本は[通常WATCH](../src/content/watches/arsa-blind-alarm.md)。公開範囲は冒頭の「WATCH publication」を参照。
 - **Ancestry**: Catch / Leadは2026-10-03 12:52 JSTにユーザー原文としてWORKINGへ固定。NOTEは2026-10-06 09:16 JSTにユーザー確定稿へ更新。2026-10-07 09:08 JST、ユーザーが監査結果を「全採用」とし、Catch / Subの公開反映を明示したためFINALへ昇格。
 - **Reality rule**: 到着後の触覚操作・音・ケース確認は個体事実の追加検証として継続するが、今回のCatch / Lead / NOTEのFINAL化を再び自動で保留へ戻す条件にはしない。新証拠で本文事実が変わる場合だけ通常のreversal gateを通す。
 
@@ -320,7 +322,9 @@ Deep Dive ③を比較へ進める前に、ARSAの「なぜこの形なのか」
 - **Enicar / AS1475 — SOURCE-CONFIRMED**
   - ca.1957のBlind AlarmをBeitlで確認。stainless / gold-plated variants
   - 4時crownのbuttonでcoverを開き、seconds handなし
-  - Horlbeckの1964 Lausanne specialではclockwork crownとalarm crown自体も触覚的に混同しにくく設計
+
+- **1964 Lausanne special / 無銘 — HorlbeckによるEnicar帰属**
+  - clockwork crownとalarm crown自体も触覚的に混同しにくく設計
   - exact hand coding: minute ≈1.6 mm、hour ≈2.9 mm、alarm ≈0.7 mm + tip four ridges
   - 3 / 6 / 9 markersを特に大きくする
   - current time + set alarm timeのread-backを明示
@@ -365,7 +369,7 @@ Deep Dive ③を比較へ進める前に、ARSAの「なぜこの形なのか」
    - よってcommon caliberからcommon complete case / universal case supplierへ飛躍しない
 
 3. **hand codingは固定industry codeではなくdesign grammar。**
-   - Enicar 1964 specialは幅 + ridgesまで明示
+   - 無銘の1964 Lausanne specialは幅 + ridgesまで明示
    - ARSAはread-back機能を明示するがexact tactile codeは未記載
    - BEATはtactile handsを確認できるが個別coding未記載
    - 「時針=この模様」等の全社共通規則は未確認

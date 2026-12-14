@@ -250,9 +250,9 @@ Status:
 ---
 
 
-## ARSA Blind Alarm — Instagram-only asset (WATCH not published)
+## ARSA Blind Alarm — Instagram / X
 
-Canonical research: `research/ARSA_BLIND_ALARM_RESEARCH_MAP.md`, `research/ARSA_BLIND_ALARM_LEDGER.md`; `src/content/watches/arsa-blind-alarm.md` remains `published: false`.
+Research: [Map](../../../../research/ARSA_BLIND_ALARM_RESEARCH_MAP.md) / [Ledger](../../../../research/ARSA_BLIND_ALARM_LEDGER.md). The [published WATCH](../../../../src/content/watches/arsa-blind-alarm.md) does not authorize new social use.
 
 | ID | Angle / asset | IG state | Other social | Media | Verify | Role | Source |
 |---|---|---|---|---|---|---|---|
@@ -268,7 +268,7 @@ Canonical research: `research/ARSA_BLIND_ALARM_RESEARCH_MAP.md`, `research/ARSA_
 | Basis Alarm (BFG90) | PENDING_USER_REVIEW |
 | Westclox Watchlarm W5 | PENDING_USER_REVIEW |
 | Citizen Alarm | PENDING_USER_REVIEW |
-| ARSA Blind Alarm (non-published WATCH) | POSTED_ASSET_ONLY — ARS-01 used in IG-ARS-001; no other assets auto-approved |
+| ARSA Blind Alarm | POSTED_ASSET_ONLY — ARS-01 used in IG-ARS-001; no other assets auto-approved |
 | Modern De Luxe (non-published WATCH) | POSTED_ASSET_ONLY — `MDL-01` used in `IG-MDL-001`; future assets not yet reviewed |
 
 AIだけで PENDING_USER_REVIEW → USER_CONFIRMED へ変更しない。
