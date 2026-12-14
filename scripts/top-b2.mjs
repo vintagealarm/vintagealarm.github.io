@@ -44,6 +44,8 @@ export function checkTopB2({home, english, german, sitemap, enabled}, failures) 
     }
     exhibits.forEach(([name, kind, audio], i) => {
       const card = cards[i].split('</article>')[0];
+      const expected = i === 0 ? 'pierce-wecker' : 'citizen-alarm';
+      if (!card.includes(`href="${route}how-they-ring/#listen-${expected}"`)) fail(`${name} missing its localized recording link`);
       for (const marker of [name, kind, audio, `>${play}</span>`, `data-stop="${stop}"`, `>${notes[i]}</p>`]) {
         if (!card.includes(marker)) fail(`${name} missing ${marker}`);
       }

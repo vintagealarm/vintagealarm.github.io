@@ -30,7 +30,6 @@ export const howTheyRingLocalizations = {
     audioPending: 'AUDIO / 音源',
     recordingLine: 'iPhone 16 / 約20 cm / audio file unprocessed',
     recordingNote: '※録音音量は実環境での絶対的な音量を示すものではありません。',
-    signalNote: '録音には機械の作動音が入ります。',
     recordingLabel: (label: string) => label
   },
   en: {
@@ -60,7 +59,6 @@ export const howTheyRingLocalizations = {
     detailsAria: (brand: string, model: string) => `Open details for ${brand} ${model}`,
     specimenAlt: (brand: string, model: string) => `${brand} ${model} specimen`,
     audioPending: 'AUDIO / pending',
-    signalNote: 'You can hear the mechanism in this recording.',
     recordingLine: 'iPhone 16 / approx. 20 cm / audio file unprocessed',
     recordingNote: 'Recorded volume does not represent absolute loudness in a real environment.',
     recordingLabel: (label: string) =>
@@ -97,7 +95,6 @@ export const howTheyRingLocalizations = {
     detailsAria: (brand: string, model: string) => `Details zu ${brand} ${model} öffnen`,
     specimenAlt: (brand: string, model: string) => `Gezeigtes Exemplar: ${brand} ${model}`,
     audioPending: 'AUDIO / ausstehend',
-    signalNote: 'In der Aufnahme ist die Mechanik zu hören.',
     recordingLine: 'iPhone 16 / ca. 20 cm / Audiodatei unbearbeitet',
     recordingNote: 'Die Aufnahme-Lautstärke zeigt nicht die absolute Lautstärke in einer realen Umgebung.',
     recordingLabel: (label: string) =>

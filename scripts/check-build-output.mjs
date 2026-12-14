@@ -543,9 +543,20 @@ if (howTheyRingRelease.productionPublished) {
     ['DE', germanHowTheyRingHtml, 'SIGNAL / Nur Vibration (Leisemodus)', 'SIGNAL / OHNE TON', 'In der Aufnahme ist die Mechanik zu hören.'],
   ]) {
     const pierce = html.split('data-watch-slug="pierce-duofon"')[1]?.split('</article>')[0] ?? '';
-    if (!pierce.includes(label) || !pierce.includes(note) || pierce.includes(old) ||
+    if (!pierce.includes(label) || pierce.includes(note) || pierce.includes('signal-note') || pierce.includes(old) ||
         !pierce.includes('/audio/alarms/duofon-silent.m4a') || !pierce.includes('/audio/alarms/duofon-waker.m4a')) {
       failures.push(`HOW THEY RING ${name}: Pierce SIGNAL wording or source drift`);
+    }
+  }
+  const recordingTargets = ['cyma-time-o-vox', 'pierce-wecker', 'pierce-signal', 'wittnauer-10wa',
+    'citizen-alarm', 'basis-alarm', 'westclox-watchlarm', 'arsa-blind-alarm'];
+  for (const [langPrefix, html] of [['/', soundProdHtml], ['/en/', englishHowTheyRingHtml], ['/de/', germanHowTheyRingHtml]]) {
+    for (const id of recordingTargets) {
+      if ((html.match(new RegExp(`\\bid="listen-${id}"`, 'g')) || []).length !== 1 ||
+          !html.includes(`data-recording-target="${id}"`) ||
+          !html.includes(`href="${langPrefix}how-they-ring/#listen-${id}"`)) {
+        failures.push(`HOW THEY RING ${langPrefix}: missing unique share target for ${id}`);
+      }
     }
   }
   for (const stale of ['鳴らし方で見る、', '音と鳴らし方で時計を見る']) {

@@ -1,5 +1,6 @@
 ---
 import type { HowTheyRingLocale } from '../data/how-they-ring-localizations';
+import { recordingRoute, topRecordingIdFor } from '../lib/recording-links.mjs';
 
 interface Props {
   locale: HowTheyRingLocale;
@@ -42,6 +43,7 @@ const copy = {
     all: 'Alle Aufnahmen anhören'
   }
 }[locale];
+const openRecording = { ja: 'この時計を開く', en: 'Open this recording', de: 'Aufnahme öffnen' }[locale];
 const pair = [
   {
     id: 'pierce', name: 'PIERCE DUOFON', kind: 'GONG', recording: 'Pierce Duofon WECKER',
@@ -78,6 +80,7 @@ const pair = [
           </button>
           <p class="ring-note" id={`${id}-note`}>{copy[id]}</p>
           <audio id={id} preload="none" src={base + audio}></audio>
+          <a class="ring-recording-link" href={recordingRoute(soundHref, topRecordingIdFor(id))}>{openRecording} <span aria-hidden="true">→</span></a>
           <p class="ring-error" hidden role="status">{copy.error}</p>
         </div>
       </article>
@@ -144,6 +147,7 @@ const pair = [
   .ring-link{display:flex;align-items:center;justify-content:space-between;width:max-content;max-width:100%;gap:12px;min-height:44px;margin:8px 0 0 auto;font:400 13px/1.5 var(--jp);color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}
   .ring-note{margin:6px 0 0;color:var(--soft);font:400 12px/1.5 var(--jp);text-wrap:balance;overflow-wrap:anywhere}
   .ring-note:lang(ja){word-break:auto-phrase}
+  .ring-recording-link{display:inline-block;margin-top:4px;color:var(--soft);font:400 12px/1.5 var(--jp);text-underline-offset:.2em;overflow-wrap:anywhere}
   .ring-error{margin:4px 0 0;font:400 11px/1.5 var(--sans);color:var(--accent)}
   @media(max-width:760px){.home-ring{padding:20px 0 12px}
   .ring-intro{font-size:12px;margin-bottom:12px}
