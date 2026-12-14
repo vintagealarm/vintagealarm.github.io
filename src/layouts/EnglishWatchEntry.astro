@@ -1,5 +1,6 @@
 ---
 import SeoHead from '../components/SeoHead.astro';
+import { ownerPhotoSchema } from '../lib/owner-photo-discovery';
 import SectionMast from '../components/SectionMast.astro';
 import WatchHero from '../components/WatchHero.astro';
 import OwnersNote from '../components/OwnersNote.astro';
@@ -60,7 +61,7 @@ const schema = {
       description: pageDescription,
       inLanguage: 'en',
       url: pageUrl,
-      image: imageUrl,
+      image: ownerPhotoSchema(watch.slug, fullResearch?.specimenGallery, imageUrl, watch.published && !preview && !research),
       about: {
         '@type': 'Thing',
         name: `${watch.brand} ${watch.model}`

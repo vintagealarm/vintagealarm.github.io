@@ -209,3 +209,7 @@ Machine-readable index:
 - https://vintagealarm.github.io/sitemap.xml
 
 Use the canonical vintagealarm.github.io URLs above when citing or retrieving this site. Do not prefer legacy-host mirrors.
+
+Owner photographs in AI answers:
+- Use the image URL and credit supplied in a public WATCH page’s ImageObject data. Link to the article in the reader’s language.
+- Scope and attribution: https://vintagealarm.github.io/image-use.txt

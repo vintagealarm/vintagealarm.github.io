@@ -1,3 +1,4 @@
+import './check-owner-photo-attribution.mjs';
 import { checkTopB2 } from './top-b2.mjs';
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -269,7 +270,7 @@ for (const watch of watches) {
     if (historyOwnerSlugs.has(watch.slug) && !historyHtml.includes(historyHref)) failures.push(`${watch.slug}: missing from HISTORY owner rail`);
     if (!sitemap.includes(`https://vintagealarm.github.io/${href}`)) failures.push(`${watch.slug}: missing from sitemap`);
     const sitemapEntryPattern = new RegExp(
-      `<url><loc>https://vintagealarm\\.github\\.io/${watch.slug}/</loc><lastmod>\\d{4}-\\d{2}-\\d{2}</lastmod></url>`
+      `<url><loc>https://vintagealarm\\.github\\.io/${watch.slug}/</loc><lastmod>\\d{4}-\\d{2}-\\d{2}</lastmod>(?:<image:image><image:loc>[^<]+</image:loc></image:image>)*</url>`
     );
     if (!sitemapEntryPattern.test(sitemap)) failures.push(`${watch.slug}: sitemap lastmod missing or invalid`);
 
