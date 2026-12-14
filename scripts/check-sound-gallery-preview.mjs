@@ -250,7 +250,8 @@ try {
     if (initial.length !== expectedCounts.gong) {
       failures.push(`${width}px: GONG initial state is wrong: ${JSON.stringify(initial)}`);
     }
-    if (width <= 430) {
+    const checkMobileRows = async () => {
+      if (width > 430) return;
       const rows = await page.locator('[data-specimen]:not([hidden])').evaluateAll((cards) => cards.map((card) => {
         const box = (selector) => {
           const rect = card.querySelector(selector).getBoundingClientRect();
@@ -260,17 +261,17 @@ try {
         return { card: { left: rect.left, right: rect.right }, media: box('.specimen-media'), meta: box('.specimen-meta'), audio: box('.audio-slots') };
       }));
       rows.forEach(({ card, media, meta, audio }, index) => {
-        if (media.right >= meta.left || Math.abs(media.top - meta.top) > 2 ||
+        if (media.right >= meta.left || Math.abs((media.top + media.bottom) - (meta.top + audio.bottom)) > 4 ||
             audio.left < meta.left - 1 || audio.left < media.right ||
             audio.top < meta.bottom - 1 || audio.right > card.right + 1) {
           failures.push(`${width}px: specimen ${index + 1} mobile media/name/audio layout is wrong`);
         }
       });
-    }
-
+    };
 
     for (const category of ['caseback', 'gong']) {
       await page.locator(`button[data-category="${category}"]`).click();
+      await checkMobileRows();
       const visible = await visibleSpecimens(page);
       const visibleCategories = await page.locator('[data-specimen]:not([hidden])').evaluateAll((cards) =>
         cards.map((card) => card.dataset.category)

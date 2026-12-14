@@ -805,11 +805,27 @@ const specimens = orderedSlugs
           align-items: start;
         }
 
+        .specimen-media {
+          align-self: center;
+          aspect-ratio: auto;
+          background: transparent;
+          text-align: center;
+        }
+
+        .specimen-media img {
+          display: block;
+          height: auto;
+          aspect-ratio: 1;
+          object-position: center;
+        }
+
         .specimen-media::after {
-          right: 4px;
-          bottom: 4px;
-          padding: 2px 4px;
-          font-size: 6.5px;
+          position: static;
+          display: block;
+          padding: 5px 0 0;
+          background: transparent;
+          font-size: 7px;
+          letter-spacing: .04em;
         }
 
         .specimen-copy { display: block; }
