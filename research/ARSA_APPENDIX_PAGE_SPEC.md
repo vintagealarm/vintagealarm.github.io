@@ -1,11 +1,14 @@
-# ARSA 別録「指で読む腕時計」｜日本語版
+# ARSA 別録「指で読む腕時計」｜日本語・英語・ドイツ語
 
-2026-12-14 08:56 JST、確認版の本番実装を承認。対象は日本語版の別録と本編04からの導線。英語・ドイツ語版、独立RESEARCH、他の研究試作は含めない。
+2026-12-14 08:56 JST、確認版の本番実装を承認。対象は日本語版の別録と本編04からの導線。この時点では英語・ドイツ語版を含めない。
+
+2026-12-14 10:29 JST、確認稿の英語・ドイツ語版を公開承認。日英独とも同じWATCHの公開設定に従う。独立RESEARCHや他の試作は引き続き対象外。
 
 ## 公開と導線
 
 - 日本語版 [ARSA Blind Alarm](../src/content/watches/arsa-blind-alarm.md) の DEEP DIVE 04「同じ目的への、別々の答え」内で、別録「指で読む腕時計」を別タブに開く。別録の題名の下と末尾から本編に戻る。本編の既存本文は変えない。
-- 公開パスは `/arsa-blind-alarm/tactile-dials/`。独立ページを日本語WATCHの `published` に連動させる。本編と別録を別URLで記録し、自己canonicalとサイトマップに載せる。独立RESEARCHは引き続き非公開。
+- 公開先は [日本語](/arsa-blind-alarm/tactile-dials/)、[英語](/en/arsa-blind-alarm/tactile-dials/)、[ドイツ語](/de/arsa-blind-alarm/tactile-dials/)。各言語の本編04に導線を置き、別録の上下から同言語の本編に戻る。別録の言語切替は別録同士を結ぶ。
+- 3言語の別録は日本語WATCHの公開設定に連動する。言語ごとの自己canonical、相互のhreflang（日英独・x-defaultは日本語）、サイトマップ・llms.txtに記録する。日本語本文は英独公開で改稿しない。
 - [画面](../src/pages/arsa-blind-alarm/%5Bappendix%5D.astro)と[専用スタイル](../src/styles/arsa-tactile-dials.css)。所蔵写真は本編と同じ IMG_3117-1、IMG_3118、IMG_3120 のみ。比較は独自の目盛・針・機構の図。第三者の写真、書籍の図版、確認用ファイル、作者の編集画面は掲載しない。
 
 ## 確認版から守る内容

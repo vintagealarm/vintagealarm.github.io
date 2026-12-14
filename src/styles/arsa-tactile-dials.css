@@ -502,3 +502,15 @@
 .arsa-tactile #ta-hand-shift .retention-history p { max-width: 49em; font: 400 16px/1.85 var(--serif); text-wrap: pretty; }
 .arsa-tactile #ta-hand-shift .retention-history p+p { margin-top: .8em; }
 .arsa-tactile #ta-hands .alarm-tip-section { margin-bottom: 20px; }
+
+/* Preserve both language links as usable touch targets on the appendix mast. */
+@media (max-width: 480px) {
+  .arsa-appendix .proto-mast .section-mast-right > span { display: none; }
+  .arsa-appendix .proto-mast .section-language-links { flex-shrink: 0; }
+  .arsa-appendix .proto-mast .section-language-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+    padding-inline: 4px;
+  }
+}

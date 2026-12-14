@@ -19,7 +19,9 @@ const required = {
   '/history/smartwatch/': ['CreativeWork', 'BreadcrumbList']
 };
 for (const watch of watchStates.filter((item) => item.published)) {
-  if (watch.slug === 'arsa-blind-alarm') required['/arsa-blind-alarm/tactile-dials/'] = ['Article', 'BreadcrumbList'];
+  if (watch.slug === 'arsa-blind-alarm') {
+    for (const prefix of ['', '/en', '/de']) required[prefix + '/arsa-blind-alarm/tactile-dials/'] = ['Article', 'BreadcrumbList'];
+  }
   required[`/${watch.slug}/`] = ['Article', 'BreadcrumbList'];
   if (englishWatchSlugs.has(watch.slug)) required[`/en/${watch.slug}/`] = ['CreativeWork', 'BreadcrumbList'];
   if (germanWatchSlugs.has(watch.slug)) required[`/de/${watch.slug}/`] = ['CreativeWork', 'BreadcrumbList'];
@@ -36,6 +38,14 @@ const homeAlternates = new Map([
   ['x-default', '/']
 ]);
 const homeRoutes = new Set(homeAlternates.values());
+const appendixPath = '/arsa-blind-alarm/tactile-dials/';
+const appendixAlternates = new Map([
+  ['ja', appendixPath],
+  ['en', '/en' + appendixPath],
+  ['de', '/de' + appendixPath],
+  ['x-default', appendixPath]
+]);
+const appendixRoutes = new Set(appendixAlternates.values());
 
 const errors = [], seen = new Set();
 const titles = new Map(), descriptions = new Map();
@@ -66,16 +76,17 @@ for (const file of files().filter(f => f.endsWith('.html'))) {
   };
   const canonical = canonicalNodes[0] ? attr(canonicalNodes[0], 'href') : '';
   if (canonicalNodes.length !== 1 || canonical !== origin + page) fail(`canonical must be ${origin + page}`);
-  if (homeRoutes.has(page)) {
+  const expectedAlternates = homeRoutes.has(page) ? homeAlternates : appendixRoutes.has(page) ? appendixAlternates : null;
+  if (expectedAlternates) {
     const matches = nodes.filter(n => n.tagName === 'link' &&
       attr(n, 'rel')?.split(/\s+/).includes('alternate') && attr(n, 'hreflang') !== undefined);
-    for (const [code, path] of homeAlternates) {
+    for (const [code, path] of expectedAlternates) {
       const links = matches.filter(n => attr(n, 'hreflang') === code);
       if (links.length !== 1 || links[0].parentNode?.tagName !== 'head' || attr(links[0], 'href') !== origin + path) {
-        fail(`home hreflang ${code} must appear once in <head> and point to ${origin + path}`);
+        fail(`hreflang ${code} must appear once in <head> and point to ${origin + path}`);
       }
     }
-    if (matches.some(n => !homeAlternates.has(attr(n, 'hreflang')))) fail('unexpected home hreflang');
+    if (matches.some(n => !expectedAlternates.has(attr(n, 'hreflang')))) fail('unexpected hreflang');
   }
   const titleNodes = nodes.filter(n => n.tagName === 'title');
   const title = titleNodes[0] ? content(titleNodes[0]).trim() : '';

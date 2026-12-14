@@ -31,7 +31,9 @@ const routes = [
   'how-they-ring/',
   'sources/',
   'cyma-time-o-vox/chronometre/',
-  ...(publishedWatchRoutes.includes('arsa-blind-alarm/') ? ['arsa-blind-alarm/tactile-dials/'] : []),
+  ...(publishedWatchRoutes.includes('arsa-blind-alarm/')
+    ? ['', 'en/', 'de/'].map(prefix => prefix + 'arsa-blind-alarm/tactile-dials/')
+    : []),
   ...researchRoutes,
   ...publishedWatchRoutes,
   'en/',
@@ -96,6 +98,16 @@ try {
       }
       if (result.brokenImages.length) {
         failures.push(`${width}px ${route || '/'}: broken images: ${result.brokenImages.join(', ')}`);
+      }
+
+      if (route.endsWith('arsa-blind-alarm/tactile-dials/') && width <= 390) {
+        const languageLinks = await page.locator('.section-language-link').evaluateAll((links) => links.map(link => {
+          const { x, y, width, height } = link.getBoundingClientRect();
+          return height >= 24 && width > 0 && link.contains(document.elementFromPoint(x + width / 2, y + height / 2));
+        }));
+        if (languageLinks.length !== 2 || !languageLinks.every(Boolean)) {
+          failures.push(width + 'px ' + route + ': appendix language links are clipped or obscured');
+        }
       }
 
       if (homeRoutes.includes(route) && await page.locator('.home-ring').count()) {

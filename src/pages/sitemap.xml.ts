@@ -1,5 +1,6 @@
 import { execFileSync } from 'node:child_process';
 import { getCollection } from 'astro:content';
+import { arsaAppendixEditions } from '../data/arsa-appendix';
 import { englishWatchEntries } from '../data/en-watch-entry';
 import { germanWatchEntriesWithCyma } from '../data/cyma-localizations';
 import cymaChronometreResearch from '../data/cyma-chronometre-research.json';
@@ -47,10 +48,11 @@ export async function GET() {
       loc: `${root}${locale === 'ja' ? '' : `${locale}/`}research/${slug}/`,
       lastmod: getGitLastmod(`src/content/watches/${slug}.md`)
     }))) : []),
-    ...(published.some(({ data }) => data.slug === 'arsa-blind-alarm') ? [{
-      loc: `${root}arsa-blind-alarm/tactile-dials/`,
-      lastmod: getGitLastmod('src/pages/arsa-blind-alarm/[appendix].astro')
-    }] : []),
+    ...(published.some(({ data }) => data.slug === 'arsa-blind-alarm')
+      ? arsaAppendixEditions.map(({ path }) => ({
+        loc: root + path.slice(1),
+        lastmod: getGitLastmod('src/pages' + path.replace('tactile-dials/', '[appendix].astro'))
+      })) : []),
     ...(cymaChronometreResearch.published ? [
       {
         loc: `${root}cyma-time-o-vox/chronometre/`,
