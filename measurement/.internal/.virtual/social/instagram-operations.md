@@ -2514,3 +2514,19 @@ Listen to the actual recordings on HOW THEY RING — link in bio.
 - **Audience:** 18–34 = 69.9%; India 29.0%, Turkey 10.8%, France 6.3%, US 4.9%, Italy 3.7%; male 99.3%. Report notes similar prior ARSA demographics; not a verified audience overlap.
 - **Discovery / funnel:** Reels tab 73.7% + Explore 17.2% = 90.9%; profile accesses / views = 7 / 1318 = approximately 0.53%. Canonical path Reel → profile → English HOW THEY RING → WATCH / OWNER'S NOTE / research. Actual VA referrals and bio-link clicks not reconciled.
 - **Interpretation / next test:** Favorable return-post observation despite reported deceleration; further real-mechanism content is a test candidate, not a new adopted strategy. No causal algorithm claim or policy change.
+
+## 2026-12-14 10:59 JST — X / ARSA Blind Alarm and tactile-dial appendix launch-day observation
+
+- **Evidence:** User confirmed posting and supplied two X UI screenshots, `IMG_3686.webp` and `IMG_3687.webp`, device clock 10:59 JST, dated 2026-12-14 by the visible post timestamp and user context. The latter shows a post dated **2026-12-14 09:20 JST** with an ARSA OWNER'S NOTE image (operation guide and NOTE visible). Elapsed **1h39m**. Post permalink, post ID, posting account handle and full main-post caption not visible; not independently retrieved. Do not substitute the site's URL for the X permalink.
+- **Observed on the 09:20 post (IMG_3687):** 516 displays/views (X public counter, not unique viewers), 10 likes, 1 reply, 1 bookmark; repost count not displayed, share count unknown. Visible reply text: “Very nice!” (UI relative age 1 hour; exact reply time unknown). No link clicks, audience demographics, impressions-to-visit attribution or VA entry visits established.
+- **Visible additional ARSA post copy (IMG_3686; exact post ID, publication time and counters unknown; supplied together, but exact thread relationship not visible):**
+
+> ちなみに所持個体はこうなっていたからずっと調べている🤔
+> 各社めっちゃ頑張って問題解決してると考えると,,,,
+> 汎用乗っけたこの子だとまあ耐性ないのかもしれないなあと😂
+> なお、販売者は知らんっとのこと。
+> まあマイナーすぎてそうだわな。
+
+- **Visible media:** IMG_3686 shows an open-front ARSA on the wrist with a finger at the dial/hands. Still screenshot only; motion, contact force and whether the hand moves cannot be independently measured from it. IMG_3687 shows the existing OWNER'S NOTE layout. ARS-01 opening/touching angle has explicit partial X use; keep Instagram state unchanged. Do not infer reuse of the same original video, full OWNER'S NOTE post caption or complete thread.
+- **Context:** Public Japanese appendix [指で読む腕時計](https://vintagealarm.github.io/arsa-blind-alarm/tactile-dials/) launched 2026-12-14; related [ARSA WATCH](https://vintagealarm.github.io/arsa-blind-alarm/). User's hypothesis about generic movement / tactile resistance and seller's reported lack of knowledge are not established technical facts; research evidence and limits recorded in ARSA ledger. No assumption that the post contains a clickable appendix URL or that the reaction resulted in site visits.
+- **Status:** OBSERVED / no strategy change. Snapshot only, no comparison at matched age. Screenshot originals were inspected in temporary conversation runtime; no raw screenshot uploaded to the public repo, durable private image custody not verified.
