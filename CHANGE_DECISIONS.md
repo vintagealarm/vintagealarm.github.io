@@ -2924,5 +2924,5 @@
 - **旧状態・棄却**：「6本」の固定記述と、RESEARCH索引にも旧非公開設定が適用されるように読める記述を改めた。過去の判断本文の削除・書き換えは行わない。
 - **影響範囲**：外部AI向け案内と内部状態・判断の記録のみ。公開記事の仕様、音源、公開設定、画面、画像は変更しない。
 - **検証状態**：日英独の本番を直接取得し、各7機種・8録音を確認。シチズンの現行SPECは日英独とも19石・同一ケース番号の資料に基づく約34mm。変更後はリンクと公開案内を再確認する。
-- **関連**：[HOW THEY RING](https://vintagealarm.github.io/how-they-ring/)、[RESEARCH](https://vintagealarm.github.io/research/)、[シチズンの仕様訂正](#citizen-alarm-current-spec-correction)。
+- **関連**：[HOW THEY RING](https://vintagealarm.github.io/how-they-ring/)、[RESEARCH](https://vintagealarm.github.io/research/)、[シチズンの仕様訂正](#citizen-alarm-current-spec-correction)、旧RESEARCHの検査用参照を残す追補 `ea46e638`。
 - **日時根拠**：作業時計 2026-12-14T14:27:35Z → 2026-12-14 23:27 JST。
