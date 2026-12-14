@@ -22,7 +22,7 @@
 - **旧状態・棄却**：英独は非公開の確認稿のみだった。独立RESEARCHを公開する案、第三者の写真転載、別録の日本語本文の書き換えは対象外。
 - **影響範囲**：ARSA別録3言語と本編04のリンク、公開インデックスとルート名、回帰検査のみ。他のWATCH・RESEARCH設定・計測ロジックは変更しない。
 - **検証状態**：英独の本文を承認済みAstro原稿と照合。公開用のメタデータと導線以外の本文は保持し、3言語の公開ファイル、リンク、出典17件、図、画面幅を検査。実際の配信はCIと配信後の公開URL検査で確認する。
-- **関連**：[別録仕様](research/ARSA_APPENDIX_PAGE_SPEC.md)、[日本語版公開 #291](https://github.com/vintagealarm/vintagealarm.github.io/pull/291)、[本編の帰属訂正 #292](https://github.com/vintagealarm/vintagealarm.github.io/pull/292)。
+- **関連**：[別録仕様](research/ARSA_APPENDIX_PAGE_SPEC.md)、[日本語版公開 #291](https://github.com/vintagealarm/vintagealarm.github.io/pull/291)、[本編の帰属訂正 #292](https://github.com/vintagealarm/vintagealarm.github.io/pull/292)。 公開状態の索引は既存案件の文字数上限内に短縮（`4ba86f73`）。
 - **日時根拠**：ユーザー承認 2026-12-14 10:29 JST、差分作業時刻 2026-12-14T01:32:02Z → 2026-12-14 10:32 JST。
 
 ### 2026-12-14 09:46 JST — ローザンヌ個体のEnicar帰属を本編3言語で訂正
