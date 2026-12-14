@@ -2583,3 +2583,10 @@ Listen to the actual recordings on HOW THEY RING — link in bio.
 - User reports gradual follower growth; no earlier comparable X profile count established in the SNS operations ledger. Do not calculate X growth rate without a prior dated observation.
 - Account-wide follower counts are not VA-specific followers, unique site readers, or evidence that VA caused the growth. Keep separate from Instagram's dedicated VA account (164 followers at 12:51).
 - Retain only VA-relevant aggregate counts and referral context; do not upload personal profile screenshot or duplicate personal bio/identity details. No new strategy or post-level attribution.
+
+## 2026-12-14 13:05 JST — X personal-account profile baseline
+
+- Origin: USER_SCREENSHOT, `IMG_3689.webp` (709×1536, 69,696 bytes; SHA-256 `2a9a7348bb1d866c5fafff08264a0be437e42e74ac7b1332cb85be873f7e6052`). Device clock 13:05; date from same-day conversation. Screenshot inspected; no raw image uploaded and durable custody unverified.
+- Owner explicitly distinguishes this as a **personal X account**, not a dedicated VA account. Observed **447 followers / 446 following**; profile link visibly points to `https://vintagealarm.github.io/x/`. UI shows joined March 2023 and not verified. Record only VA-relevant profile metrics and route, not unrelated personal profile copy.
+- Owner reports gradual growth; no earlier numeric X profile baseline found in current operations or experiment logs. This is a dated baseline, not a quantified growth rate.
+- Separate from the dedicated Instagram account's same-day 12:51 observation (164 followers). Do not add followers as unique audience, attribute all personal followers to VA, or infer site visits from follower counts. No strategy or publication change.
