@@ -2329,11 +2329,11 @@ const KEY_PAGES=[
   {name:"Cyma Time-O-Vox",path:"/cyma-time-o-vox/"}
 ];
 
-function getDiscoverySnapshots(){
+function getDiscoverySnapshots(fallback=[]){
   try{
     const parsed=JSON.parse(localStorage.getItem(DISCOVERY_KEY)||"[]");
-    return Array.isArray(parsed)?parsed:[];
-  }catch{return[]}
+    return Array.isArray(parsed)?parsed:fallback;
+  }catch{return fallback}
 }
 function saveDiscoverySnapshots(items){
   localStorage.setItem(DISCOVERY_KEY,JSON.stringify(items.slice(-20)));
@@ -2421,32 +2421,56 @@ function snapshotSummary(files,kind){
   const position=impressions?weightedPos/impressions:0;
   return {clicks,impressions,ctr,position,estimated:!dateFile};
 }
-function latestSnapshots(kind){
-  return getDiscoverySnapshots().filter(x=>x.kind===kind).sort((a,b)=>String(b.importedAt).localeCompare(String(a.importedAt)));
+// The importer fills absent columns with zero. Keep the stored data and export
+// contract intact; use the source headers to distinguish unavailable metrics.
+function discoveryHas(file,key){
+  return file?.headers?.some(h=>detectMetric(h)===key);
 }
-function discoveryDiagnosis(latest,previous,indexedCount){
-  if(indexedCount<KEY_PAGES.length)return {label:"INDEX CHECK",detail:"主要ページのIndex確認が未完了。まず上流を確認。"};
-  if(!latest)return {label:"NO DATA",detail:"Search ConsoleのCSVを読み込むと診断開始。"};
-  if(latest.summary.impressions===0)return {label:"NO VISIBILITY YET",detail:"Index確認済みでもImpressionsが0。露出発生待ちか需要/検索面を確認。"};
-  if(!previous)return {label:"BASELINE",detail:"初回スナップショット。次回Exportから変化判定。"};
-  const impPrev=previous.summary.impressions||0;
-  const impDelta=impPrev?(latest.summary.impressions-impPrev)/impPrev:null;
-  const ctrPrev=previous.summary.ctr||0;
-  const ctrDelta=ctrPrev?(latest.summary.ctr-ctrPrev)/ctrPrev:null;
-  const posBad=previous.summary.position>0&&latest.summary.position>previous.summary.position+2;
-  if(impDelta!==null&&impDelta<-.2&&posBad)return {label:"VISIBILITY / RANKING SUSPECTED",detail:"Impressions低下＋平均掲載順位悪化。Page / Queryへ掘る。"};
-  if(impDelta!==null&&impDelta>.1&&ctrDelta!==null&&ctrDelta<-.2)return {label:"SNIPPET / INTENT SUSPECTED",detail:"露出増に対してCTR低下。Query / Page / title・descriptionを確認。"};
-  return {label:"OBSERVE",detail:"強い異常パターンはまだなし。"};
+function discoveryMetric(file,row,key){
+  const value=row?.[key];
+  if(!discoveryHas(file,key)||!Number.isFinite(value))return "未確認";
+  if(key==="ctr")return discoveryHas(file,"impressions")&&row.impressions>0?value.toFixed(1)+"%":"未確認";
+  if(key==="position")return value>=1?value.toFixed(1):"未確認";
+  return n(value);
+}
+function discoveryDateFile(snapshot){
+  const dates=snapshot?.files?.filter(f=>f.dimension==="date");
+  return dates?.length===1&&dates[0].rows?.length?dates[0]:null;
+}
+function discoveryTotal(snapshot,key,unreadable=false){
+  if(!snapshot)return unreadable?"未確認":"未取込";
+  const file=discoveryDateFile(snapshot);
+  if(key==="ctr"&&!discoveryHas(file,"clicks"))return "未確認";
+  if(key==="position"){
+    if(!discoveryHas(file,"impressions")||!discoveryHas(file,"position"))return "未確認";
+    const observed=file.rows.filter(row=>row.impressions>0);
+    if(!observed.length||observed.some(row=>!Number.isFinite(row.position)||row.position<1))return "未確認";
+    const impressions=observed.reduce((sum,row)=>sum+row.impressions,0);
+    const weighted=observed.reduce((sum,row)=>sum+row.position*row.impressions,0);
+    return (weighted/impressions).toFixed(1);
+  }
+  return discoveryMetric(file,snapshot.summary,key);
+}
+// Snapshots do not record the search type or filters. Import order alone
+// cannot establish equivalent periods, so omit cross-snapshot diagnoses.
+function discoveryDiagnosis(latest,indexedCount,unreadable){
+  if(unreadable)return {label:"未確認",detail:"保存したCSVの履歴を読み取れません。"};
+  if(!latest)return {label:"未取込",detail:"Search Consoleの通常検索CSVを選択してください。"};
+  if(discoveryTotal(latest,"impressions")==="未確認")return {label:"未確認",detail:"集計には表示回数の列がある日付別CSVが1件必要です。"};
+  if(indexedCount<KEY_PAGES.length)return {label:"INDEX CHECK",detail:"主要ページのインデックス登録状況を確認してください。"};
+  if(latest.summary.impressions===0)return {label:"表示回数 0",detail:"今回の日付別CSVでの値です。"};
+  return {label:"OBSERVE",detail:"表示回数とクリック数をページ別・検索語別に確認してください。"};
 }
 function discoveryTrend(snapshot){
-  const file=snapshot?.files?.find(f=>f.dimension==="date");
+  const file=discoveryDateFile(snapshot);
   if(!file?.rows?.length)return '<div class="muted">日付CSVを同時に読み込むと時系列が出ます。</div>';
   const points=file.rows
     .map(r=>({bucket:r.key,impressions:r.impressions,clicks:r.clicks}))
     .sort((a,b)=>bucketTime(a.bucket)-bucketTime(b.bucket));
-  const series=snapshot.kind==="seo"
+  const series=(snapshot.kind==="seo"
     ?[{key:"impressions",label:"Impressions",color:COLORS.Search},{key:"clicks",label:"Clicks",color:COLORS.visits}]
-    :[{key:"impressions",label:"Google AI impressions",color:COLORS.AI}];
+    :[{key:"impressions",label:"Google AI impressions",color:COLORS.AI}]).filter(s=>discoveryHas(file,s.key));
+  if(!series.length)return '<div class="muted">時系列に使える列がありません。</div>';
   const prevStart=window.__vaWindowStart,prevEnd=window.__vaWindowEnd;
   window.__vaWindowStart=points[0]?.bucket;window.__vaWindowEnd=points[points.length-1]?.bucket;
   const out=lineChart(points,series,[]);
@@ -2455,50 +2479,64 @@ function discoveryTrend(snapshot){
 }
 function discoveryTopRows(snapshot){
   if(!snapshot)return "";
-  const priority=["page","query","country","device","appearance"];
-  const file=priority.map(d=>snapshot.files.find(f=>f.dimension===d)).find(Boolean);
-  if(!file)return "";
-  const rows=[...file.rows].sort((a,b)=>b.impressions-a.impressions).slice(0,10);
-  return '<section class="card index-table"><div class="section-head"><div class="section-title">DRILLDOWN / '+esc(file.dimension.toUpperCase())+'</div><span>'+esc(file.name)+'</span></div><table><thead><tr><th>'+esc(file.dimension.toUpperCase())+'</th><th class="num">IMP</th>'+(snapshot.kind==="seo"?'<th class="num">CLICK</th><th class="num">CTR</th><th class="num">POS</th>':'')+'</tr></thead><tbody>'+
-    rows.map(r=>'<tr><td>'+esc(r.key)+'</td><td class="num">'+n(r.impressions)+'</td>'+(snapshot.kind==="seo"?'<td class="num">'+n(r.clicks)+'</td><td class="num">'+r.ctr.toFixed(1)+'%</td><td class="num">'+(r.position?r.position.toFixed(1):"—")+'</td>':'')+'</tr>').join("")+
-    '</tbody></table></section>';
+  const files=snapshot.files.filter(f=>f.dimension==="page"||f.dimension==="query");
+  if(!files.length){
+    const fallback=["country","device","appearance"].map(d=>snapshot.files.find(f=>f.dimension===d)).find(Boolean);
+    if(!fallback)return "";
+    files.push(fallback);
+  }
+  const note=files.some(f=>f.dimension==="page")&&files.some(f=>f.dimension==="query")
+    ? '<div class="discovery-status">ページと検索語は別集計です。同じ順位でも、どの検索語でどのページが表示されたかは分かりません。</div>':"";
+  return note+files.map(file=>{
+    const rows=[...file.rows].sort((a,b)=>b.impressions-a.impressions).slice(0,10);
+    const metrics=snapshot.kind==="seo"?["impressions","clicks","ctr","position"]:["impressions"];
+    const name=esc(file.dimension.toUpperCase());
+    return '<section class="card index-table"><div class="section-head"><div class="section-title">DRILLDOWN / '+name+'</div><span>'+(snapshot.kind==="seo"?"SEO":"GOOGLE AI")+' · '+esc(file.name)+' · '+rows.length+' / '+file.rows.length+' 行</span></div>'+
+      '<table><thead><tr><th>'+name+'</th><th class="num">IMP</th>'+(snapshot.kind==="seo"?'<th class="num">CLICK</th><th class="num">CTR</th><th class="num">POS</th>':'')+'</tr></thead><tbody>'+
+      rows.map(r=>'<tr><td>'+esc(r.key)+'</td>'+metrics.map(k=>'<td class="num">'+discoveryMetric(file,r,k)+'</td>').join("")+'</tr>').join("")+
+      '</tbody></table></section>';
+  }).join("");
 }
 function renderDiscoveryInbox(){
   const mount=document.getElementById("discovery");
   const wasOpen=Boolean(mount.querySelector("details.discovery-shell")?.open);
-  const seo=latestSnapshots("seo");
-  const geo=latestSnapshots("geo");
-  const latestSeo=seo[0]||null,prevSeo=seo[1]||null,latestGeo=geo[0]||null,prevGeo=geo[1]||null;
+  const snapshots=getDiscoverySnapshots(null);
+  const unreadable=!snapshots||snapshots.some(s=>!s||!Array.isArray(s.files)||s.files.some(f=>
+    !Array.isArray(f?.headers)||!Array.isArray(f?.rows)||f.rows.some(r=>!r||typeof r!=="object")));
+  const history=(unreadable?[]:snapshots).sort((a,b)=>String(b.importedAt).localeCompare(String(a.importedAt)));
+  const latestSeo=history.find(x=>x.kind==="seo");
+  const latestGeo=history.find(x=>x.kind==="geo");
+  const hasPrior=history.length>Number(Boolean(latestSeo))+Number(Boolean(latestGeo));
   const indexState=getIndexStatus();
   const indexedCount=KEY_PAGES.filter(p=>indexState[p.path]?.status==="indexed").length;
-  const diagnosis=discoveryDiagnosis(latestSeo,prevSeo,indexedCount);
-  const seoSummary=latestSeo?.summary||{impressions:0,clicks:0,ctr:0,position:0};
-  const geoSummary=latestGeo?.summary||{impressions:0};
+  const diagnosis=discoveryDiagnosis(latestSeo,indexedCount,unreadable);
+  const kpi=(label,snapshot,key)=>'<section class="card seo-kpi"><div class="label">'+label+'</div><div class="value">'+
+    discoveryTotal(snapshot,key,unreadable)+'</div><div class="delta">日付別CSV'+(key==="position"?"・表示回数で加重":"")+'</div></section>';
   const indexRows=KEY_PAGES.map(p=>{
     const state=indexState[p.path]||{status:"unknown",checkedAt:""};
     return '<tr><td><strong>'+esc(p.name)+'</strong><span class="path">'+esc(p.path)+'</span></td><td><select class="index-select" data-index-path="'+esc(p.path)+'"><option value="unknown" '+(state.status==="unknown"?"selected":"")+'>未確認</option><option value="indexed" '+(state.status==="indexed"?"selected":"")+'>INDEXED</option><option value="not_indexed" '+(state.status==="not_indexed"?"selected":"")+'>NOT INDEXED</option></select></td><td>'+esc(state.checkedAt||"—")+'</td></tr>';
   }).join("");
-  const history=[...getDiscoverySnapshots()].sort((a,b)=>String(b.importedAt).localeCompare(String(a.importedAt))).slice(0,6);
-  const historyHtml=history.map(x=>'<div class="snapshot-item"><span><strong>'+(x.kind==="seo"?"SEO":"GOOGLE AI")+'</strong> · '+new Date(x.importedAt).toLocaleString("ja-JP")+' · '+x.files.length+' files</span><span>IMP '+n(x.summary.impressions)+(x.kind==="seo"?' / CLICK '+n(x.summary.clicks):'')+'</span></div>').join("");
+  const historyHtml=history.slice(0,6).map(x=>'<div class="snapshot-item"><span><strong>'+(x.kind==="seo"?"SEO":"GOOGLE AI")+'</strong> · '+new Date(x.importedAt).toLocaleString("ja-JP")+' · '+x.files.length+' files</span><span>IMP '+discoveryTotal(x,"impressions")+(x.kind==="seo"?' / CLICK '+discoveryTotal(x,"clicks"):'')+'</span></div>').join("");
   mount.innerHTML=
     '<details class="discovery-shell" '+(wasOpen?'open':'')+'><summary><span>DISCOVERY / SEO &amp; GEO TOOLS</span><span class="drawer-meta">INDEX '+indexedCount+'/'+KEY_PAGES.length+' · '+esc(diagnosis.label)+'</span></summary><div class="discovery"><div class="grid">'+
       '<section class="card inbox"><div class="section-head"><div class="section-title">DISCOVERY INBOX / ZERO-COST</div><span>Search Console CSVをローカル保存</span></div>'+
         '<div class="inbox-controls"><select id="discoveryKind"><option value="seo">通常SEO</option><option value="geo">Google生成AI</option></select><input id="discoveryFiles" type="file" accept=".csv,text/csv" multiple><button id="importDiscovery" type="button">IMPORT</button></div>'+
         '<div class="drop-note">Search Consoleで「エクスポート → CSV」。CSVが複数ならまとめて選択。API・Google Cloud・課金経路は使わない。データはこのブラウザのlocalStorageだけに保存。</div>'+
+        (hasPrior?'<div class="drop-note">検索タイプ・絞り込み条件を検証できないため、前回比は保留しています。</div>':'')+
       '</section>'+
       '<section class="card seo-kpi"><div class="label">INDEX STATUS</div><div class="value">'+indexedCount+'/'+KEY_PAGES.length+'</div><div class="delta">手動URL検査の記録</div></section>'+
-      '<section class="card seo-kpi"><div class="label">SEO IMPRESSIONS</div><div class="value">'+n(seoSummary.impressions)+'</div>'+(prevSeo?delta(seoSummary.impressions,prevSeo.summary.impressions):'<div class="delta">baseline待ち</div>')+'</section>'+
-      '<section class="card seo-kpi"><div class="label">SEO CLICKS</div><div class="value">'+n(seoSummary.clicks)+'</div>'+(prevSeo?delta(seoSummary.clicks,prevSeo.summary.clicks):'<div class="delta">baseline待ち</div>')+'</section>'+
-      '<section class="card seo-kpi"><div class="label">SEO CTR</div><div class="value">'+Number(seoSummary.ctr||0).toFixed(1)+'%</div><div class="delta">date CSV基準</div></section>'+
-      '<section class="card seo-kpi"><div class="label">AVG POSITION</div><div class="value">'+(seoSummary.position?Number(seoSummary.position).toFixed(1):"—")+'</div><div class="delta">date CSVのimp加重</div></section>'+
-      '<section class="card seo-kpi"><div class="label">GOOGLE AI IMP</div><div class="value">'+n(geoSummary.impressions)+'</div>'+(prevGeo?delta(geoSummary.impressions,prevGeo.summary.impressions):'<div class="delta">baseline待ち</div>')+'</section>'+
+      kpi("SEO IMPRESSIONS",latestSeo,"impressions")+
+      kpi("SEO CLICKS",latestSeo,"clicks")+
+      kpi("SEO CTR",latestSeo,"ctr")+
+      kpi("AVG POSITION",latestSeo,"position")+
+      kpi("GOOGLE AI IMP",latestGeo,"impressions")+
       '<section class="card health diagnostic"><div class="label">DISCOVERY HEALTH</div><div class="value" style="font-size:22px">'+esc(diagnosis.label)+'</div><div class="delta">'+esc(diagnosis.detail)+'</div></section>'+
       '<section class="card chart-card"><div class="section-head"><div class="section-title">SEO VISIBILITY TREND</div><span>imported CSV</span></div>'+discoveryTrend(latestSeo)+'</section>'+
       (latestGeo?'<section class="card chart-card"><div class="section-head"><div class="section-title">GOOGLE AI VISIBILITY TREND</div><span>imported CSV</span></div>'+discoveryTrend(latestGeo)+'</section>':'')+
       discoveryTopRows(latestSeo)+
       discoveryTopRows(latestGeo)+
       '<section class="card index-table"><div class="section-head"><div class="section-title">INDEX STATUS / MANUAL</div><span>Search Console URL検査の結果だけ記録</span></div><table><thead><tr><th>PAGE</th><th>STATUS</th><th>CHECKED</th></tr></thead><tbody>'+indexRows+'</tbody></table></section>'+
-      '<section class="card inbox"><div class="section-head"><div class="section-title">IMPORT HISTORY</div><button id="clearDiscovery" type="button">CLEAR</button></div><div class="snapshot-list">'+(historyHtml||'<div class="muted">まだImportなし。</div>')+'</div></section>'+
+      '<section class="card inbox"><div class="section-head"><div class="section-title">IMPORT HISTORY</div><button id="clearDiscovery" type="button">CLEAR</button></div><div class="snapshot-list">'+(historyHtml||'<div class="muted">'+(unreadable?'履歴を読み取れません。':'未取込')+'</div>')+'</div></section>'+
     '</div></div></details>';
   bindDiscoveryInbox();
 }

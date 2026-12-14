@@ -77,6 +77,76 @@ assert.equal(urlDiscovery.seo.latest.summary.impressions, 12);
 assert.equal(urlDiscovery.seo.latest.files, undefined);
 assert.equal(urlDiscovery.automaticRetrieval, false);
 
+// Exercise CSV rendering in the actual generated page, not a duplicate formatter.
+const inbox = () => element('discovery').innerHTML;
+const metric = label => inbox().split('>'+label+'</div><div class="value">')[1]?.split('</div>')[0];
+const rerender = () => sandbox.renderDiscoveryInbox();
+assert.equal(metric('GOOGLE AI IMP'), '未取込');
+assert.equal(metric('SEO CLICKS'), '0', 'preserve an imported zero');
+assert.equal(metric('AVG POSITION'), '未確認', 'an absent column is not zero');
+values.delete('vaDiscoverySnapshotsV1');
+rerender();
+for (const label of ['SEO IMPRESSIONS','SEO CLICKS','SEO CTR','AVG POSITION']) {
+  assert.equal(metric(label), '未取込', label+' needs a snapshot');
+}
+storage.setItem = (key, value) => values.set(key, value);
+element('discoveryKind').value = 'seo';
+element('discoveryFiles').files = [
+  ['dates.csv','Date,Impressions\n2026-11-01,17\n2026-11-02,4'],
+  ['pages.csv','Top pages,Clicks,Impressions,CTR,Position\nhttps://example.org/clock/,0,14,0%,7'],
+  ['queries.csv','上位のクエリ,表示回数\nぜんまいの<音>,9']
+].map(([name, csv]) => ({ name, text: async () => csv }));
+await listeners.get('importDiscovery:click')();
+assert.equal(metric('SEO IMPRESSIONS'), '21');
+assert.equal(metric('SEO CLICKS'), '未確認');
+assert.equal(metric('SEO CTR'), '未確認');
+assert.match(inbox(), /DRILLDOWN \/ PAGE.*example\.org\/clock/);
+assert.match(inbox(), /DRILLDOWN \/ QUERY.*ぜんまいの&lt;音&gt;/);
+assert.ok(inbox().includes('別集計'), 'page and query tables must not imply a join');
+assert.ok(inbox().includes('>0.0%</td>'), 'a measured zero CTR stays visible');
+assert.ok(inbox().includes('ぜんまいの&lt;音&gt;</td><td class="num">9</td><td class="num">未確認</td>'));
+assert.ok(!inbox().includes('CLICK 0'), 'history must not backfill a missing column');
+const key = 'vaDiscoverySnapshotsV1';
+const [imported] = JSON.parse(values.get(key));
+const pageOnly = { ...imported, files: imported.files.slice(1,2), summary: { ...imported.summary, estimated: true } };
+values.set(key, JSON.stringify([pageOnly]));
+rerender();
+assert.equal(metric('SEO IMPRESSIONS'), '未確認', 'page rows are not whole-site totals');
+values.set(key, JSON.stringify([seo, imported]));
+rerender();
+assert.ok(inbox().includes('前回比は保留'), 'unverified scopes cannot be compared by import time');
+assert.ok(!inbox().includes('75.0%'), '12 vs 21 impressions are different periods');
+assert.deepEqual(JSON.parse(values.get(key)), [seo, imported], 'display may not rewrite stored snapshots');
+values.set(key, '{invalid');
+rerender();
+assert.equal(metric('SEO IMPRESSIONS'), '未確認', 'unreadable storage is not an empty history');
+
+values.set(key, JSON.stringify([null]));
+rerender();
+assert.equal(metric('SEO IMPRESSIONS'), '未確認', 'invalid records are not a valid import');
+values.set(key, JSON.stringify([seo,{ ...seo, importedAt:'2026-11-11T00:00:00Z' }]));
+rerender();
+assert.ok(inbox().includes('前回比は保留'), 'same dates without filters still do not establish comparable scope');
+assert.ok(!inbox().includes('0.0%'), 'no missing CTR or unverified previous comparison');
+
+// Google's CSV can encode a missing position as 0. No displayed result
+// with impressions has position 0; keep no-impression days out of the mean.
+const positionFixture = (firstDayImpressions) => ({
+  ...imported,
+  files: [{
+    dimension: "date", headers:["Date","Clicks","Impressions","CTR","Position"],
+    rows:[{key:"2026-11-01",clicks:0,impressions:firstDayImpressions,ctr:0,position:0},
+      {key:"2026-11-02",clicks:0,impressions:100,ctr:0,position:4}]
+  }],
+  summary:{...imported.summary,impressions:100+firstDayImpressions,clicks:0,ctr:0,position:400/(100+firstDayImpressions)}
+});
+values.set(key,JSON.stringify([positionFixture(100)]));
+rerender();
+assert.equal(metric('AVG POSITION'),'未確認', 'zero is not a valid position for a day with impressions');
+values.set(key,JSON.stringify([positionFixture(0)]));
+rerender();
+assert.equal(metric('AVG POSITION'),'4.0', 'zero-impression days do not make a valid mean unavailable');
+
 // A static HTTP 200 must never count as delivery verification at issuance.
 const originalBaseFetch = baseWorker.fetch;
 const originalFetch = globalThis.fetch;

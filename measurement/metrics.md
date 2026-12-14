@@ -482,3 +482,8 @@ User requirement: **do not make the user generate/paste AI COPY / AI URL for eve
 - Operational social attribution: **USER_CONFIRMED** `Instagram運用集計 = raw Instagram + raw Facebook`. Report `channels.instagramOperational`; retain `channels.instagramRaw` and `channels.facebookRaw`. VA2 AI URL adds `instagramOperational`, and signed export includes `operationalInstagram`. FB referrer is not independently proof of Instagram app/user actions, and never overwrite the raw origin. Do not report `IG=0; FB=2` as Instagram campaign zero when operational total is 2.
 - 公開集計は全訪問と全分類を照合。移行・内部を別に集計し、IG運用と生IG・FBは二重計上しない。上位20ページは登録済み公開URLに限定。期間統合後の行上限も部分集計に含める。
 - Confidence: an Actions run with completed success is a concrete server-side result; a scheduled configuration without any successful run is **not** a completed automation.
+
+### Search Console CSVの管理画面表示
+
+- 通常検索とGoogle生成AIは別集計。各指標の合計は日付別CSVが1件ある場合に表示する。未取込は「未取込」、読込不能・対象列なし・合計の根拠不足は「未確認」。CSVに記録された件数の0は残す。 表示回数がある行で順位が1未満・欠落・非数値なら加重平均は「未確認」。表示回数0の行は平均に含めない。[Googleの出力仕様](https://support.google.com/webmasters/answer/12919797?hl=ja)により、出力時点で0に変換された欠測値は区別できない。
+- ページと検索語のCSVは別々に最大10行ずつ表示する。各表の順位から対応関係を作らない。検索タイプ・絞り込み条件が保存されていないため、取込順だけの前回比と増減診断は保留する。計測・保存・共有の形式は変えない。
