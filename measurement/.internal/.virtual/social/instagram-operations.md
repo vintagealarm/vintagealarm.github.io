@@ -2575,3 +2575,11 @@ Listen to the actual recordings on HOW THEY RING — link in bio.
 - Compared with 2026-10-10 00:31 JST profile snapshot (10 posts / 96 followers / 71 following, dashboard approx 34,000): **+7 net posts, +68 net followers (+70.8%), +48 net following**. Elapsed 65 days 12h20m by displayed device times. Current rolling 30-day views 2,299 vs prior rounded 34,000 (approx -93.2%); different rolling windows, no inference about the exact reason, gross follower additions, retention or distribution algorithm.
 - Compared with 2026-09-27 21:21 JST baseline (2 posts / 10 followers / 38 following), net follower count increased by 154 (16.4× baseline). Do not equate following count changes with follower acquisition.
 - No new publication copy, individual Insights, profile clicks, website arrivals or current post IDs supplied. No strategy change or new assignment. Account/grid observation follows existing 2026-10-10 operations-log precedent.
+
+## 2026-12-14 13:05 JST — Personal X profile / VA referral context
+
+- Origin: user-provided X profile screenshot, device clock 13:05; date 2026-12-14 JST from conversation context.
+- **Personal account, not a dedicated VA account:** 447 followers / 446 following. Profile displays the public VA referral URL `https://vintagealarm.github.io/x/`.
+- User reports gradual follower growth; no earlier comparable X profile count established in the SNS operations ledger. Do not calculate X growth rate without a prior dated observation.
+- Account-wide follower counts are not VA-specific followers, unique site readers, or evidence that VA caused the growth. Keep separate from Instagram's dedicated VA account (164 followers at 12:51).
+- Retain only VA-relevant aggregate counts and referral context; do not upload personal profile screenshot or duplicate personal bio/identity details. No new strategy or post-level attribution.
