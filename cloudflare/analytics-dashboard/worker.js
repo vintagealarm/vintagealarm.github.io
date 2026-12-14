@@ -1068,7 +1068,7 @@ query VintageAlarmAnalytics(
 }
 `;
 
-  return cloudflareGraphQL(env, query, {
+  const data = await cloudflareGraphQL(env, query, {
     accountTag: env.CF_ACCOUNT_ID,
     filter: {
       AND: [
@@ -1081,6 +1081,15 @@ query VintageAlarmAnalytics(
       ],
     },
   });
+  // A successful response without the requested account/sections is not
+  // a measured zero. Catch it before mergePeriodData can fill it with zeros.
+  const accounts = data?.viewer?.accounts;
+  const sections = ["total", "pages", "channels", "referers", "flowSummary", "flows", "entries", "countries", "devices"];
+  if (!Array.isArray(accounts) || accounts.length !== 1 ||
+      !sections.every((key) => Array.isArray(accounts[0]?.[key]))) {
+    throw new Error("Cloudflare upstream period data unavailable (missing account or result sections).");
+  }
+  return data;
 }
 
 async function fetchTrend(env, host, start, end, windowSpec) {
@@ -1744,6 +1753,7 @@ details.drawer{grid-column:1/-1;padding:0}details.drawer>summary,details.discove
 .bar-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--line);font-size:10px}
 .bar-wrap{grid-column:1/-1;height:3px;background:#e5ded2;margin-top:-3px}
 .bar{height:100%;background:var(--green)}
+.zero-routes:not(.drawer){border-top:1px solid var(--line);margin-top:8px;padding-top:7px}.zero-routes:not(.drawer)>summary{color:var(--muted);cursor:pointer;font-size:11px;padding:4px 0}.zero-routes:not(.drawer)>summary:focus-visible{outline:2px solid var(--green);outline-offset:3px}
 #discovery{margin-top:10px}.discovery{padding:0 14px 14px}.discovery .grid{margin-top:0}.discovery-shell{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}.discovery-status{grid-column:1/-1}.index-table{grid-column:1/-1}.health{grid-column:span 4}.seo-kpi{grid-column:span 2}.seo-kpi .value{font-family:Georgia,"Times New Roman",serif;font-size:24px;margin-top:6px}.inbox{grid-column:1/-1}.inbox-controls{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:7px;align-items:center}.inbox-controls select,.inbox-controls input,.inbox-controls button,.index-select{border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--ink);padding:7px;font:inherit;font-size:10px}.snapshot-list{display:grid;gap:6px;margin-top:8px}.snapshot-item{display:flex;justify-content:space-between;gap:12px;padding-top:6px;border-top:1px solid var(--line);font-size:10px}.drop-note{font-size:9px;color:var(--muted);line-height:1.55;margin-top:7px}.diagnostic{border-left:3px solid var(--accent)}.error{border:1px solid var(--accent);border-radius:10px;padding:12px;color:var(--accent);background:#fff8f5;white-space:pre-wrap}
 .sns-row{padding:12px 0;border-top:1px solid var(--line)}.sns-heading{display:flex;justify-content:space-between;gap:10px;font-size:13px;margin-bottom:8px}.sns-heading span{font-variant-numeric:tabular-nums}.sns-track{display:flex;height:18px;background:var(--soft);border-radius:4px;overflow:hidden}.sns-track span{height:100%}.sns-breakdown{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;margin-top:7px}.sns-note{font-size:12px;line-height:1.6;color:var(--muted);margin:8px 0}.sns-heading strong{min-width:0}.sns-heading span{flex-shrink:0}@media(max-width:390px){.sns-heading{flex-wrap:wrap}.sns-breakdown{gap:6px 10px}}
 footer{margin-top:16px;color:var(--muted);font-size:9px;line-height:1.6}
@@ -2179,6 +2189,43 @@ function render(data){
   const entryFlowDetails=detailFlows.filter(x=>x.visits>0 && x.channel!=="Internal Navigation" && x.channel!=="Host Migration");
   const internalFlowDetails=detailFlows.filter(x=>x.channel==="Internal Navigation"&&x.sourceCleanPath!==x.destinationPath);
   const migrationFlowDetails=detailFlows.filter(x=>x.channel==="Host Migration");
+
+  // Presentation only: require valid totals, the right complete section and
+  // unsampled reconciliation of BOTH metrics before hiding any zero.
+  const nonnegativeInt = value => Number.isSafeInteger(value) && value >= 0;
+  const validCounters = row => nonnegativeInt(row?.visits) && nonnegativeInt(row?.pageviews);
+  const reliableRows = (items, key) => Array.isArray(items) && items.every(validCounters)
+    && c.completeness?.[key] === true && c.sampling?.[key] === 1 && c.sampling?.total === 1
+    && c.integrity?.status === "PASS" && c.sampleInterval === 1 && c.quality === "UNSAMPLED"
+    && data.availability?.rangeClipped === false && validCounters(c)
+    && items.reduce((sum,row)=>sum+row.visits,0) === c.visits
+    && items.reduce((sum,row)=>sum+row.pageviews,0) === c.pageviews;
+  const hasFlow = row => row.visits > 0 || row.pageviews > 0;
+  const exactChannels = reliableRows(c.channels,"channels");
+  const zeroChannels = exactChannels ? c.channels.filter(row=>!hasFlow(row)) : [];
+  const visibleChannels = exactChannels ? c.channels.filter(hasFlow) : c.channels;
+  const channelBlock =
+    '<section id="channel-pv" class="card channels"><div class="section-head"><div class="section-title">CHANNELS / PV</div></div>'+
+    (exactChannels ? '' : '<p class="path" data-channel-zero-unverified>0表示は観測分のみ。経路なしとは確定できません。</p>')+
+    '<div data-active-channels>'+rows(visibleChannels,visibleChannels.length)+'</div>'+
+    (zeroChannels.length ? '<details class="zero-routes" data-zero-channels><summary>記録のない経路 '+n(zeroChannels.length)+'件</summary>'+
+      '<div class="path">この期間はPV・訪問ともに0。</div>'+rows(zeroChannels,zeroChannels.length)+'</details>' : '')+'</section>';
+  const rawStructuralFlows = c.flowSummary ?? c.flows;
+  const flowKey = Array.isArray(c.flowSummary) ? "flowSummary" : "flows";
+  const exactFlows = reliableRows(rawStructuralFlows,flowKey);
+  const flowBlock = (id,title,description,items) => {
+    const active = exactFlows ? items.filter(hasFlow) : items;
+    if (active.length) return '<section class="card flow"><div class="section-head"><div class="section-title">'+title+
+      '</div><span>'+description+'</span></div>'+flowVisual(active)+'</section>';
+    if (exactFlows) return '<details class="card drawer zero-routes" data-zero-flow="'+id+'"><summary><span>'+title+
+      '</span><span class="drawer-meta">記録なし</span></summary><div class="drawer-content"><div class="path">'+
+      description+'。この期間に該当する記録はありません。</div></div></details>';
+    const unavailable = !Array.isArray(rawStructuralFlows) || c.completeness?.[flowKey] == null;
+    return '<section class="card flow"><div class="section-head"><div class="section-title">'+title+
+      '</div><span>'+description+'</span></div><div class="path" data-flow-status="'+(unavailable?'unavailable':'incomplete')+'">'+
+      (unavailable?'経路データを取得できませんでした。':'表示できる記録なし。完全な非抽出集計ではないため、0件とは確定できません。')+'</div></section>';
+  };
+
   const campaigns=getCampaigns();
   const newTrend=data.trend||[];
   const trend=data.combined?.trend||newTrend;
@@ -2294,13 +2341,13 @@ function render(data){
     '<section class="card primary-chart"><div class="section-head"><div class="section-title">TOTAL ACQUISITION TREND</div><span>新旧合算・流入元別</span></div>'+lineChart(reportingTrend,acquisitionSeries,campaigns,true)+'</section>'+
     '<section class="card summary-chart"><div class="section-head"><div class="section-title">ENTRY PAGES</div><span>入口回数</span></div>'+entryBars(c.pages)+'</section>'+
     '<section class="card flow"><div class="section-head"><div class="section-title">SNS → SITE ENTRY</div><span>判別できたSNS流入の着地先</span></div>'+snsEntryChart(reportingSnsEntries)+'</section>'+
-    '<section class="card flow"><div class="section-head"><div class="section-title">SITE FLOW</div><span>同一ホスト内の内部遷移</span></div>'+flowVisual(internalFlows)+'</section>'+
-    (migrationFlows.length?'<section class="card flow"><div class="section-head"><div class="section-title">HOST MIGRATION FLOW</div><span>旧ホスト ↔ 新ホスト。SITE FLOWから分離</span></div>'+flowVisual(migrationFlows)+'</section>':'')+
+    flowBlock("internal","SITE FLOW","同一ホスト内のページ間遷移",internalFlows)+
+    flowBlock("migration","HOST MIGRATION FLOW","旧ホスト ↔ 新ホスト。SITE FLOWから分離",migrationFlows)+
     '<details class="card drawer campaign"><summary><span>CAMPAIGN FUNNEL</span><span class="drawer-meta">投稿ログはこのブラウザだけに保存</span></summary><div class="drawer-content">'+campaignPanel(entryFlows,internalFlows)+'</div></details>'+
     '<section class="card pages"><div class="section-head"><div class="section-title">PAGES</div><span>'+n(c.pages.length)+' paths</span></div><table><thead><tr><th>PAGE</th><th class="num">PV</th><th class="num">ENTRY VISITS</th></tr></thead><tbody>'+
       c.pages.slice(0,20).map(x=>'<tr><td><strong>'+esc(x.name)+'</strong>'+(!x.mapped?'<span class="flag">UNMAPPED</span>':'')+'<span class="path">'+esc(x.path)+'</span></td><td class="num">'+n(x.pageviews)+'</td><td class="num">'+n(x.visits)+'</td></tr>').join("")+
     '</tbody></table></section>'+
-    '<section class="card channels"><div class="section-head"><div class="section-title">CHANNELS / PV</div></div>'+rows(c.channels,c.channels.length)+'</section>'+
+    channelBlock+
     '<details class="card drawer raw"><summary><span>LEGACY HOST DETAILS</span><span class="drawer-meta">'+esc(legacy.host||HOST_MIGRATION.oldHost)+' · 別計測</span></summary><div class="drawer-content detail-grid">'+
       '<section class="card pages"><div class="section-head"><div class="section-title">OLD HOST PAGES</div><span>'+n(lc.pages.length)+' paths</span></div><table><thead><tr><th>PAGE</th><th class="num">PV</th><th class="num">ENTRY VISITS</th></tr></thead><tbody>'+lc.pages.slice(0,20).map(x=>'<tr><td><strong>'+esc(x.name)+'</strong><span class="path">'+esc(x.path)+'</span></td><td class="num">'+n(x.pageviews)+'</td><td class="num">'+n(x.visits)+'</td></tr>').join("")+'</tbody></table></section>'+
       '<section class="card channels"><div class="section-head"><div class="section-title">OLD HOST CHANNELS / PV</div></div>'+rows(lc.channels,10)+'</section>'+
