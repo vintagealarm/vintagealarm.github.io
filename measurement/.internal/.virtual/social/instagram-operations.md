@@ -2584,3 +2584,10 @@ Listen to the actual recordings on HOW THEY RING — link in bio.
 - Account-wide follower counts are not VA-specific followers, unique site readers, or evidence that VA caused the growth. Keep separate from Instagram's dedicated VA account (164 followers at 12:51).
 - Retain only VA-relevant aggregate counts and referral context; do not upload personal profile screenshot or duplicate personal bio/identity details. No new strategy or post-level attribution.
 - Evidence file: `IMG_3689.webp` (709×1536, 69,696 bytes; SHA-256 `2a9a7348bb1d866c5fafff08264a0be437e42e74ac7b1332cb85be873f7e6052`). Screenshot bytes verified in conversation runtime; durable custody unverified.
+
+## 2026-12-14 13:08 JST — ARSA X follow-up / Seiko tactile-watch reply
+
+- Origin: USER_SCREENSHOT, IMG_3690.webp, 709×1536, 63,548 bytes, SHA-256 `9e3cc8dc24cde85dc6b20edc4c989db05bd6d999f86ded8e4d8a3b0138598666`. Device clock 13:08 JST; reply dated 2026-12-14. Screenshot bytes inspected in conversation runtime; durable custody unverified, no raw image uploaded.
+- Visible parent shows the owner's ARSA wrist video and a quoted 07:20 Seiko-patent post, consistent with the 09:20 research-motivation post X-ARS-20261214-0920 (parent permalink and full timestamp not visible). Parent counters displayed: **26 likes, 2 replies, 2 reposts**; parent displays and bookmark count not shown. Relative to earlier 10:59 snapshot of the 09:20 post, likes +16 and replies +1 if same parent; no updated impression count.
+- New visible English reply, 12:40 JST: “A braille watch, seems Seiko has one.” Reply itself displays 4 views. The reply recognizes the tactile-watch category and mentions Seiko; nationality, collector status, intent to read VA and site arrival are unknown. No reply from owner or link click confirmed yet.
+- Related English appendix: https://vintagealarm.github.io/en/arsa-blind-alarm/tactile-dials/ . No strategy change or posting action.
