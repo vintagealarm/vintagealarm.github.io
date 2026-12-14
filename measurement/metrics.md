@@ -148,6 +148,8 @@ Cloudflare Web AnalyticsのVisitsは、外部サイトまたはDirectから始�
 
 `Direct / Unknown` は、入口行で利用可能なreferrer hostが記録されていない分類とする。直打ち・ブックマークだけを意味せず、参照元を取得できなかった流入を含み得るため、`Direct` 単独へ縮めて確定表示しない。
 
+- 管理画面の「参照元不明の入口」は同じ期間の新旧ホスト合算。着地先の上位8件と残りは同一集計行から求め、内訳合計と分類数を明示する。部分集計・推計を区別し、差は流入元に振り分けない。
+
 `Internal Navigation` は **request hostとreferrer hostが同じ場合だけ** とする。正規ホスト `vintagealarm.github.io` と旧ホスト `orima1995-create.github.io` の間をまたぐreferrerは `Host Migration` として分離し、SITE FLOWや内部回遊数へ加えない。host移行導線は別表・`migrationFlows`で観測する。
 
 ページ表の`ENTRY VISITS`は、そのページが外部流入またはDirectの入口になった回数として読む。
@@ -478,4 +480,5 @@ User requirement: **do not make the user generate/paste AI COPY / AI URL for eve
 - Public scope: **GitHub Actions logs in this public repository are readable by others**. The automated report intentionally emits only aggregate Visits/PV, channel-category counts, top page paths, time buckets and quality flags. It omits raw referrer URLs, country, device, arrival-probe rows, IP, cookie, User-Agent, credentials, SEO/GEO localStorage and per-user events. Raw protected Analytics remains Basic Auth only; GitHub actions access remains read-only. This is not a private channel.
 - Important: the GitHub Actions collector calls Cloudflare GraphQL directly without the deployed Worker's SQLite Durable Object binding. Its 30D/ALL observations can remain sampled and are **not the exact daily-archive-adjusted dashboard output**. Report marks `longRangeArchive=NOT_ACCESSIBLE_IN_GITHUB_ACTIONS`. This difference must be disclosed, not quietly presented as parity. The prior user-issued AI URL remains available for optional higher-fidelity snapshots, not a routine prerequisite.
 - Operational social attribution: **USER_CONFIRMED** `Instagram運用集計 = raw Instagram + raw Facebook`. Report `channels.instagramOperational`; retain `channels.instagramRaw` and `channels.facebookRaw`. VA2 AI URL adds `instagramOperational`, and signed export includes `operationalInstagram`. FB referrer is not independently proof of Instagram app/user actions, and never overwrite the raw origin. Do not report `IG=0; FB=2` as Instagram campaign zero when operational total is 2.
+- 公開集計は全訪問と全分類を照合。移行・内部を別に集計し、IG運用と生IG・FBは二重計上しない。上位20ページは登録済み公開URLに限定。期間統合後の行上限も部分集計に含める。
 - Confidence: an Actions run with completed success is a concrete server-side result; a scheduled configuration without any successful run is **not** a completed automation.
