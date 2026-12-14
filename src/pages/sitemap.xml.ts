@@ -36,6 +36,7 @@ export async function GET() {
     { loc: `${root}de/history/` },
     { loc: `${root}en/sources/` },
     { loc: `${root}de/sources/` },
+    ...['', 'en/', 'de/'].map(prefix => ({ loc: `${root}${prefix}research/` })),
     { loc: `${root}owners-notes/` },
     { loc: `${root}en/owners-notes/` },
     { loc: `${root}de/owners-notes/` },

@@ -1,4 +1,5 @@
 import './check-owner-photo-attribution.mjs';
+import './check-research-index.mjs';
 import { checkTopB2 } from './top-b2.mjs';
 import { recordingIdFor } from '../src/lib/recording-links.mjs';
 import fs from 'node:fs';

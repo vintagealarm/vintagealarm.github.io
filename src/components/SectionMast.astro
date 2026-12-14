@@ -36,6 +36,7 @@ const homeHref = isEnglish ? `${base}en/` : isGerman ? `${base}de/` : base;
           <>
             <a href={`${base}en/`}>English</a>
             <a href={`${base}en/history/`}>History</a>
+            <a href={`${base}en/history/#milestones`}>Milestones</a>
             <a href={`${base}en/owners-notes/`}>Owner's Notes</a>
             {howTheyRingPublished && <a href={`${base}en/how-they-ring/`}>HOW THEY RING</a>}
             {researchSettings.published && researchSettings.locales.includes("en") && <a href={`${base}en/history/#research`}>RESEARCH</a>}
@@ -45,6 +46,7 @@ const homeHref = isEnglish ? `${base}en/` : isGerman ? `${base}de/` : base;
           <>
             <a href={`${base}de/`}>Deutsch</a>
             <a href={`${base}de/history/`}>Geschichte</a>
+            <a href={`${base}de/history/#milestones`}>Meilensteine</a>
             <a href={`${base}de/owners-notes/`}>Owner's Notes</a>
             {howTheyRingPublished && <a href={`${base}de/how-they-ring/`}>HOW THEY RING</a>}
             {researchSettings.published && researchSettings.locales.includes("de") && <a href={`${base}de/history/#research`}>RESEARCH</a>}
@@ -60,6 +62,7 @@ const homeHref = isEnglish ? `${base}en/` : isGerman ? `${base}de/` : base;
             {researchPublished && <a href={`${base}history/#research`}>調査個体</a>}
           </>
         )}
+        <a href={homeHref + "research/"}>{isEnglish || isGerman ? "RESEARCH" : "別録"}</a>
       </nav>
     </details>
     <a class="mast-link" href={homeHref}>VINTAGE ALARM</a>

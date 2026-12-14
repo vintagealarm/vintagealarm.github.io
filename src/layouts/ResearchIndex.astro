@@ -1,0 +1,167 @@
+---
+import SeoHead from '../components/SeoHead.astro';
+import OwnerFonts from '../components/OwnerFonts.astro';
+import SectionMast from '../components/SectionMast.astro';
+import { editions, studies } from '../data/research-index';
+import '../styles/site.css';
+import '../styles/home-v2.css';
+
+interface Props { lang: keyof typeof editions }
+const { lang } = Astro.props;
+const copy = editions[lang];
+const path = copy.prefix + 'research/';
+const title = lang === 'ja' ? 'RESEARCH｜別録｜VINTAGE ALARM' : 'RESEARCH | ' + copy.subtitle + ' | VINTAGE ALARM';
+const languages = Object.entries(editions).map(([hreflang, { prefix, label }]) =>
+  ({ hreflang, label, href: prefix + 'research/' }));
+const alternates = [...languages, { hreflang: 'x-default', href: '/research/' }];
+const schema = {
+  '@context': 'https://schema.org', '@type': 'CollectionPage',
+  name: title, description: copy.description, inLanguage: lang, url: new URL(path, Astro.site).href,
+  hasPart: studies.map(item => ({
+    '@type': 'WebPage', url: new URL(copy.prefix + item.watch + item.chapter, Astro.site).href
+  }))
+};
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f7f8f4" />
+    <OwnerFonts />
+    <SeoHead title={title} description={copy.description} path={path} locale={copy.locale}
+      image={studies[0].photo} schema={schema} alternates={alternates} />
+  </head>
+  <body class="home-v2 research-index">
+    <SectionMast rightLabel="RESEARCH" lang={lang} languageLinks={languages.filter(link => link.hreflang !== lang)} />
+    <main class="shell">
+      <header class="intro"><h1>RESEARCH</h1><span>{copy.subtitle}</span></header>
+      <div class="spread">
+        {studies.map((item, i) => {
+          const story = item[lang];
+          const main = copy.prefix + item.watch;
+          const study = main + item.chapter;
+          return (
+            <article class={item.id} aria-labelledby={item.id + '-title'}>
+              <div class="plate">
+                <span class="serial">{String(i + 1).padStart(2, '0')}</span>
+                <span class="name" id={item.id + '-name'}>{item.name}</span>
+              </div>
+              <figure>
+                <label class="toggle">
+                  <input class="zoom" type="checkbox" aria-labelledby={item.id + '-name ' + item.id + '-zoom'} />
+                  <span class="photo"><img src={item.photo} alt={story.alt} /></span>
+                  <span class="topic">
+                    <span>{story.subject}</span>
+                    <span class="mag" id={item.id + '-zoom'}>
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="10" cy="10" r="7.8" /><path d="M16 16L22 22 M6 10h8" /><path class="plus" d="M10 6v8" />
+                      </svg>
+                      <span class="in">{story.zoom}</span><span class="wide">{copy.reset}</span>
+                    </span>
+                  </span>
+                </label>
+              </figure>
+              <h2 class="feature-title" id={item.id + '-title'}><a href={study}>{story.title}</a></h2>
+              <p class="dek">{story.lead.map(phrase => <span>{phrase}</span>)}</p>
+              <div class="action">
+                <a class="primary" href={study} aria-label={copy.read + ': ' + item.name}>
+                  {copy.read}<svg viewBox="0 0 26 14" aria-hidden="true"><path d="M0 7H24 M18 1L24 7L18 13" /></svg>
+                </a>
+                <a class="secondary" href={main} aria-label={copy.watch + ': ' + item.name}>
+                  {copy.watch} <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+      <footer><span>{copy.photos} © VINTAGE ALARM</span><a href={copy.prefix + 'sources/'}>{copy.sources} →</a></footer>
+    </main>
+  </body>
+</html>
+
+<style>
+  .research-index{--serif:Georgia,"Times New Roman",serif}
+  .research-index:lang(en),.research-index:lang(de){--jp:var(--serif)}
+  .research-index :global(.section-language-link){display:grid;place-items:center;min-height:30px;min-width:25px}
+  .research-index :global(.section-mast){gap:8px}
+  @media(max-width:430px){
+    .research-index :global(.section-mast-right > span){display:none}
+  }
+  main a{color:inherit;text-decoration:none}
+  .zoom:focus-visible~.photo{outline:2px solid var(--accent);outline-offset:4px}
+  main a:hover,.toggle:hover .mag{color:var(--accent)}
+  h1,h2,p,figure{margin:0}
+  .plate,.action,footer,.feature-title,.mag,.topic,.intro{display:flex;align-items:center}
+  .plate,.action,footer,.intro,.topic{justify-content:space-between}
+  .intro{gap:16px;border-bottom:1px solid var(--rule);padding:31px 0 24px;align-items:baseline}
+  h1{font:400 clamp(48px,6vw,76px)/1 var(--serif);letter-spacing:-.03em}
+  .intro span{font:500 clamp(15px,1.6vw,18px)/1.5 var(--jp);letter-spacing:.20em}
+  .spread{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:54px;padding:25px 0 34px}
+  article{display:flex;flex-direction:column;min-width:0;position:relative}
+  article+article:before{content:"";position:absolute;top:0;bottom:0;left:-27px;border-left:1px solid var(--rule)}
+  .plate{margin-bottom:13px;gap:10px}
+  .plate .serial{border-top:2px solid var(--accent);padding-top:5px;font:400 23px/1 var(--serif);color:var(--accent)}
+  .plate .name{font:500 12px/1.4 var(--sans);letter-spacing:.115em;text-align:right}
+  .toggle{display:block;position:relative;cursor:zoom-in;-webkit-tap-highlight-color:transparent}
+  .zoom{position:absolute;top:1px;left:1px;opacity:0;width:1px;height:1px;margin:0}
+  .photo{display:block;position:relative;overflow:hidden;aspect-ratio:1.49;background:#e7eae2}
+  .photo img{position:absolute;top:50%;left:50%;width:100%;height:auto;display:block;transform:translate(-50%,-50%) scale(1);transform-origin:center;transition:transform .38s ease-in-out}
+  .arsa .photo img{top:54%}
+  .cyma .zoom:checked~.photo img{transform:translate(-50%,-50%) scale(2.75) translate(-.8%,5%)}
+  .arsa .zoom:checked~.photo img{transform:translate(-50%,-50%) scale(2.5) translate(2.25%,25%)}
+  .topic{gap:10px;min-height:43px;line-height:1.4;font-size:12px;color:var(--soft)}
+  .mag{min-height:44px;gap:5px;font-size:13px;line-height:1.4;color:var(--ink);text-align:right}
+  .mag svg{width:17px;height:17px;stroke:currentColor;fill:none;stroke-width:1.55}
+  .zoom:not(:checked)~.topic .wide,.zoom:checked~.topic .in,.zoom:checked~.topic .plus{display:none}
+  .zoom:checked~.photo,.zoom:checked~.topic{cursor:zoom-out}
+  .feature-title{margin:11px 0 10px;font:500 clamp(19px,2.05vw,27px)/1.55 var(--jp);letter-spacing:-.035em;line-break:strict;text-wrap:balance}
+  .feature-title a{text-decoration:none}
+  .dek{font:400 clamp(15px,1.3vw,16px)/1.95 var(--jp);color:#384034;text-wrap:balance;margin-bottom:22px}
+  :global(html[lang=ja]) .dek span{display:inline-block}
+  .action{gap:8px;border-top:1px solid var(--rule);margin-top:auto;padding-top:8px}
+  .action a{display:flex;align-items:center;min-height:44px;gap:9px}
+  .action .primary{font-weight:600;font-size:16px;color:var(--accent)}
+  .primary svg{width:26px;height:14px;stroke:currentColor;fill:none;stroke-width:1.5;transition:transform .2s}
+  .primary:hover svg{transform:translateX(4px)}
+  .action .secondary{font-size:13px;color:var(--soft);gap:6px}
+  .action a:hover{text-decoration:underline;text-underline-offset:.3em}
+  footer{border-top:1px solid var(--rule);padding:14px 0 22px;color:var(--soft);font-size:11px;letter-spacing:.05em;gap:12px}
+  footer a{font-size:13px;min-height:44px;display:flex;align-items:center}
+  @media(max-width:900px){
+    .spread{gap:38px}
+    article+article:before{left:-19px}
+    .feature-title{font-size:clamp(18px,2.34vw,21px)}
+    .dek{font-size:15px}
+  }
+  @media(max-width:730px){
+    main.shell{max-width:500px}
+    .intro{padding:24px 0 19px}
+    h1{font-size:clamp(38px,11vw,50px)}
+    .intro span{font-size:15px}
+    .spread{grid-template-columns:minmax(0,1fr);gap:23px;padding:20px 0 19px}
+    article+article{border-top:1px solid var(--rule);padding-top:23px}
+    article+article:before{display:none}
+    .plate{margin-bottom:11px}
+    .plate .serial{font-size:21px}
+    .plate .name{font-size:11px}
+    .topic{font-size:11px}
+    .mag{font-size:12px}
+    .feature-title{margin:9px 0 8px;font-size:clamp(19px,5.57vw,24px)}
+    .dek{font-size:15px;line-height:1.86;margin-bottom:16px}
+    .action{padding-top:2px}
+    .action .primary{font-size:15px}
+    .action .secondary{font-size:13px}
+    footer{padding-top:6px;font-size:10px;letter-spacing:.03em}
+    footer a{font-size:12px}
+  }
+  @media(max-width:350px){
+    .feature-title{font-size:18.5px}
+    .topic{font-size:10.5px}
+    .dek{font-size:14.5px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{transition:none!important}
+  }
+</style>

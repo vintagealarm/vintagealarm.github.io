@@ -1,16 +1,12 @@
 ---
 import SectionMast from './SectionMast.astro';
 import HomeListening from './HomeListening.astro';
-import researchSettings from '../data/research-settings.json';
 import howTheyRingSettings from '../data/how-they-ring-settings.json';
 
 type Locale = 'ja' | 'en' | 'de';
 const { locale = 'ja' } = Astro.props as { locale?: Locale };
 const base = import.meta.env.BASE_URL;
-const researchPublished = researchSettings.published && researchSettings.locales.includes(locale);
 const showSoundOnTop = howTheyRingSettings.productionPublished && howTheyRingSettings.showOnTop;
-const contentCount = `01—${String(3 + Number(showSoundOnTop) + Number(researchPublished)).padStart(2, '0')}`;
-const researchIndexNo = showSoundOnTop ? '05' : '04';
 
 const localized = {
   ja: {
@@ -18,39 +14,45 @@ const localized = {
     sub: 'スマホも電池も使わず、決めた時刻を腕の上で知らせる。',
     navAria: 'VINTAGE ALARM メインコンテンツ',
     history: 'なぜ腕時計は鳴るようになった？',
-    milestones: '歴史の節目になったアラーム腕時計',
     owners: '実物を巻いて、鳴らして、確かめる。',
     sound: '実機の音を聴いて、鳴らし方を見る。',
-    research: '気になっているもの、調査中の個体'
+    sources: '記事で参照した時計の専門書。',
+    research: '実機と資料から、さらに深く。'
   },
   en: {
     lead: 'When notifications still ran on gears.',
     sub: 'No smartphone, no battery — a set time announced on the wrist.',
     navAria: 'VINTAGE ALARM main contents',
     history: 'Why did wristwatches start to ring?',
-    milestones: 'Alarm wristwatches that marked turning points in history',
     owners: 'Wind them, ring them, check the real watches.',
     sound: 'Hear the real watches and see how they make sound.',
-    research: 'Questions and specimens still under investigation'
+    sources: 'The books behind the articles.',
+    research: 'A closer look at the watches and the records.'
   },
   de: {
     lead: 'Als Benachrichtigungen noch mit Zahnrädern liefen.',
     sub: 'Ohne Smartphone und Batterie — die festgelegte Zeit direkt am Handgelenk melden.',
     navAria: 'VINTAGE ALARM Hauptinhalte',
     history: 'Warum begannen Armbanduhren zu klingeln?',
-    milestones: 'Wecker-Armbanduhren an Wendepunkten der Geschichte',
     owners: 'Aufziehen, klingeln lassen, am echten Exemplar prüfen.',
     sound: 'Die echten Uhren hören und sehen, wie sie ihren Klang erzeugen.',
-    research: 'Fragen und Exemplare, die noch untersucht werden'
+    sources: 'Die Fachbücher zu den Beiträgen.',
+    research: 'Uhren und Quellen unter der Lupe.'
   }
 } as const;
 
 const copy = localized[locale];
 const prefix = locale === 'ja' ? '' : `${locale}/`;
-const historyHref = `${base}${prefix}history/`;
-const ownersHref = locale === 'ja' ? `${base}owners-notes/` : `${base}${prefix}owners-notes/`;
-const soundHref = `${base}${prefix}how-they-ring/`;
-const researchHref = `${base}${prefix}history/#research`;
+const root = base + prefix;
+const soundHref = root + 'how-they-ring/';
+const contents = [
+  { href: root + 'history/', title: 'HISTORY', lead: copy.history },
+  { href: root + 'owners-notes/', title: "OWNER'S NOTES", lead: copy.owners },
+  ...(showSoundOnTop ? [{ href: soundHref, title: 'HOW THEY RING', lead: copy.sound }] : []),
+  { href: root + 'sources/', title: 'SOURCES', lead: copy.sources },
+  { href: root + 'research/', title: 'RESEARCH', lead: copy.research }
+];
+const number = (n: number) => String(n).padStart(2, '0');
 const languageLinks = locale === 'ja'
   ? [
       { href: `${base}en/`, label: 'EN', hreflang: 'en' },
@@ -85,36 +87,14 @@ const languageLinks = locale === 'ja'
   {showSoundOnTop && <HomeListening locale={locale} soundHref={soundHref} />}
 
   <nav class="shell home-index" aria-label={copy.navAria}>
-    <div class="home-index-head" aria-hidden="true"><span>CONTENTS</span><span>{contentCount}</span></div>
-    <a href={historyHref}>
-      <span class="home-index-no">01</span>
-      <div class="home-index-copy"><strong>HISTORY</strong><small>{copy.history}</small></div>
-      <span class="home-index-arrow" aria-hidden="true">→</span>
-    </a>
-    <a href={`${historyHref}#milestones`}>
-      <span class="home-index-no">02</span>
-      <div class="home-index-copy"><strong>MILESTONES</strong><small>{copy.milestones}</small></div>
-      <span class="home-index-arrow" aria-hidden="true">→</span>
-    </a>
-    <a href={ownersHref}>
-      <span class="home-index-no">03</span>
-      <div class="home-index-copy"><strong>OWNER'S NOTES</strong><small>{copy.owners}</small></div>
-      <span class="home-index-arrow" aria-hidden="true">→</span>
-    </a>
-    {showSoundOnTop && (
-      <a href={soundHref}>
-        <span class="home-index-no">04</span>
-        <div class="home-index-copy"><strong>HOW THEY RING</strong><small>{copy.sound}</small></div>
+    <div class="home-index-head" aria-hidden="true"><span>CONTENTS</span><span>01—{number(contents.length)}</span></div>
+    {contents.map((item, i) => (
+      <a href={item.href}>
+        <span class="home-index-no">{number(i + 1)}</span>
+        <div class="home-index-copy"><strong>{item.title}</strong><small>{item.lead}</small></div>
         <span class="home-index-arrow" aria-hidden="true">→</span>
       </a>
-    )}
-    {researchPublished && (
-      <a href={researchHref}>
-        <span class="home-index-no">{researchIndexNo}</span>
-        <div class="home-index-copy"><strong>RESEARCH</strong><small>{copy.research}</small></div>
-        <span class="home-index-arrow" aria-hidden="true">→</span>
-      </a>
-    )}
+    ))}
   </nav>
 </main>
 <footer class="home-credit">

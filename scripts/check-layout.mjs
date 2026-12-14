@@ -34,6 +34,7 @@ const routes = [
   ...(publishedWatchRoutes.includes('arsa-blind-alarm/')
     ? ['', 'en/', 'de/'].map(prefix => prefix + 'arsa-blind-alarm/tactile-dials/')
     : []),
+  ...['', 'en/', 'de/'].map(prefix => prefix + 'research/'),
   ...researchRoutes,
   ...publishedWatchRoutes,
   'en/',
