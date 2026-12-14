@@ -1,5 +1,6 @@
 import './check-owner-photo-attribution.mjs';
 import { checkTopB2 } from './top-b2.mjs';
+import { recordingIdFor } from '../src/lib/recording-links.mjs';
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
@@ -9,6 +10,11 @@ const root = process.cwd();
 const dist = path.join(root, 'dist');
 const watches = readWatchPublicationState();
 const failures = [];
+// Reverse the CMS order: the public ID must follow the recording, never its position.
+const reversedPierceRecordings = [
+  { uuid: '7ee4f3e8-7035-4031-8477-c69db0c974a7', publicId: 'pierce-signal', audio: 'duofon-silent.m4a' },
+  { uuid: '17b16950-6826-473f-8ba0-e5e891fb1bbd', publicId: 'pierce-wecker', audio: 'duofon-waker.m4a' },
+];
 // The user-supplied Basis OWNER'S NOTE PNGs are byte-for-byte preserved.
 for (const [lang, route, expectedSha] of [
   ['ja', 'basis-alarm/index.html', '83af7468829b34f2b965b558eede6a6b01342038069fdeb3fdf42fbabe5c69be'],
@@ -548,9 +554,21 @@ if (howTheyRingRelease.productionPublished) {
       failures.push(`HOW THEY RING ${name}: Pierce SIGNAL wording or source drift`);
     }
   }
+  for (const { uuid, publicId } of reversedPierceRecordings) {
+    if (recordingIdFor('pierce-duofon', uuid) !== publicId) {
+      failures.push(`HOW THEY RING: Pierce recording UUID misroutes ${publicId}`);
+    }
+  }
   const recordingTargets = ['cyma-time-o-vox', 'pierce-wecker', 'pierce-signal', 'wittnauer-10wa',
     'citizen-alarm', 'basis-alarm', 'westclox-watchlarm', 'arsa-blind-alarm'];
   for (const [langPrefix, html] of [['/', soundProdHtml], ['/en/', englishHowTheyRingHtml], ['/de/', germanHowTheyRingHtml]]) {
+    for (const { publicId, audio } of reversedPierceRecordings) {
+      const target = html.split(`id="listen-${publicId}"`)[1]?.split('</div>')[0] ?? '';
+      const mode = publicId === 'pierce-wecker' ? 'WECKER' : 'SIGNAL';
+      if (!target.includes(`<p>${mode} / `) || !target.includes(`src="/audio/alarms/${audio}"`)) {
+        failures.push(`HOW THEY RING ${langPrefix}: Pierce share target ${publicId} does not match its mode and recording`);
+      }
+    }
     for (const id of recordingTargets) {
       if ((html.match(new RegExp(`\\bid="listen-${id}"`, 'g')) || []).length !== 1 ||
           !html.includes(`data-recording-target="${id}"`) ||

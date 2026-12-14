@@ -974,8 +974,8 @@ const specimens = orderedSlugs
 
                 <div class="audio-slots">
                   {watch.recordings.length ? (
-                    watch.recordings.map((recording, index) => {
-                      const id = recording.src?.trim() ? recordingIdFor(watch.slug, index) : undefined;
+                    watch.recordings.map((recording) => {
+                      const id = recording.src?.trim() ? recordingIdFor(watch.slug, recording.id) : undefined;
                       return (
                       <div id={id ? `listen-${id}` : undefined} data-recording-target={id} tabindex={id ? '-1' : undefined}>
                         <p>{copy.recordingLabel(recording.label)}</p>
