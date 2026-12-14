@@ -16,6 +16,12 @@ VINTAGE ALARM does **not** treat external outreach as SEO sales or reciprocal-li
 
 Detailed policy: `strategy/external-reference-outreach.md`
 
+## AI assistance and editorial responsibility
+
+AI can help find and compare sources, organize evidence, draft and translate text, and check the site. AI output is not a source. The owner decides which claims and materials to publish and authorizes spending, external contact, and changes to access. AI can carry out approved work without taking over those decisions.
+
+The public record includes the site's editorial purpose, [guidance for external AI](https://vintagealarm.github.io/llms.txt), sources, corrections, and commit counts and update dates. Private correspondence, raw analytics, unpublished drafts, internal prompts, and work logs are not intended for publication. These rules govern what belongs in public; they do not imply that older repository history has been cleared.
+
 ## Editorial durability
 
 VINTAGE ALARM favors a small number of durable, source-traceable WATCH pages over database-scale content growth. Multilingual factual revisions, targeted SPEC exceptions, reproduced-primary-source labeling, correction intake, AI/SEO guardrails, uneven article depth, and long-term evidence-media preservation are governed by:
