@@ -1,3 +1,4 @@
+import { recordingDashboard } from "./recording-play.mjs";
 import { cymaResearchPreviewResponse } from "./cyma-research-preview.js";
 import { buildDiscoveryShare, discoveryAveragePosition } from "./discovery-share.js";
 import { operationalInstagramBreakdown, reconcileVisitChannels, summarizeUnknownLandings } from "./agent-analytics-report.js";
@@ -27,6 +28,8 @@ export default {
 
     const auth = requireBasicAuth(request, env);
     if (auth) return auth;
+
+    if (url.pathname === "/api/recording-plays") return recordingDashboard(request, env, resolveAnalyticsRange);
 
     if (url.pathname === "/research/cyma-chronometre" || url.pathname === "/research/cyma-chronometre/") {
       return cymaResearchPreviewResponse();
@@ -1761,6 +1764,7 @@ footer{margin-top:16px;color:var(--muted);font-size:9px;line-height:1.6}
 @media(max-width:980px){.kpi,.seo-kpi{grid-column:span 4}.health{grid-column:span 4}.primary-chart,.summary-chart{grid-column:span 6}.inbox-controls{grid-template-columns:1fr}.campaign-form{grid-template-columns:1fr 1fr}.campaign-grid{grid-template-columns:repeat(3,1fr)}}@media(max-width:760px){main{width:min(100% - 20px,1240px);padding-top:18px}header{align-items:flex-start;flex-direction:column}.actions{justify-content:flex-start}.host-grid{grid-template-columns:1fr}.kpi,.seo-kpi,.health{grid-column:span 6}.pages,.channels,.referrers,.half,.chart-half,.primary-chart,.summary-chart{grid-column:1/-1}.donut-grid{grid-template-columns:100px minmax(0,1fr)}.campaign-grid{grid-template-columns:repeat(2,1fr)}.campaign-form{grid-template-columns:1fr}.flow-viz-row{grid-template-columns:1fr auto 1fr}.flow-viz-row .flow-track,.flow-viz-row .flow-count{grid-column:1/-1}.status{flex-direction:column}.detail-grid>.card{grid-column:1/-1}}@media(max-width:390px){main{width:calc(100% - 14px)}.actions{gap:4px}.actions button{padding:6px 8px}.seo-kpi,.health{grid-column:1/-1}details.drawer>summary,details.discovery-shell>summary{align-items:flex-start;flex-direction:column}.drawer-meta{line-height:1.5}}
 .campaign-form{grid-template-columns:repeat(3,minmax(0,1fr))}.campaign-form label{min-width:0;font-size:11px}.campaign-form label input{display:block;width:100%;box-sizing:border-box;margin-top:4px}.campaign-item span{min-width:0;overflow-wrap:anywhere}#campaignCompare{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin:12px 0}#campaignCompare select{max-width:100%;padding:6px}#campaignCompare label{min-width:0;max-width:100%}#campaignResult{font-size:12px;line-height:1.5;overflow-wrap:anywhere}#campaignResult th,#campaignResult td{padding:7px 4px;white-space:normal}@media(max-width:760px){.campaign-form{grid-template-columns:minmax(0,1fr)}}
 .range-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin:0 0 14px}.range-tools label{font-size:10px;letter-spacing:.08em;color:var(--soft)}.range-tools input,.range-tools select,.range-tools button{display:block;margin-top:4px;padding:7px 9px;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit}.range-tools button{cursor:pointer}.bucket-status{font-size:10px;font-weight:700;letter-spacing:.06em}.bucket-status.estimate{color:#8d2c23}.bucket-status.partial{color:#9a7b4f}.bucket-compare{grid-column:1/-1}.bucket-compare td,.bucket-compare th{white-space:nowrap}.bucket-compare .period-cell{white-space:normal;min-width:92px}@media(max-width:760px){.range-tools{display:grid;grid-template-columns:1fr 1fr}.range-tools .bucket-control{grid-column:1/-1}.bucket-compare{overflow:auto}.bucket-compare table{min-width:760px}}
+#recording-plays{margin-top:10px;font-size:12px;line-height:1.6}#recording-plays p{margin:7px 0}#recording-plays summary{cursor:pointer;padding:9px 0}#recording-plays th{font-size:11px;overflow-wrap:anywhere}#recording-plays .num{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -1795,6 +1799,10 @@ footer{margin-top:16px;color:var(--muted);font-size:9px;line-height:1.6}
   </label>
 </div>
 <div id="content"></div>
+<section id="recording-plays" class="card" aria-labelledby="recording-title">
+  <div id="recording-title" class="section-title">音源別に記録された再生回数</div>
+  <div id="recording-results" aria-live="polite"></div>
+</section>
 <div id="discovery"></div>
 <footer>Cloudflare Web Analytics / RUM。Page views と Visits は別定義。ページ表の ENTRY VISITS は、そのページが外部流入・直接流入の入口になった回数。内部遷移は0になり得る。検索露出は Search Console と分離して扱う。</footer>
 </main>
@@ -2646,6 +2654,49 @@ function bindDiscoveryInbox(){
 
 ${discoveryAveragePosition.toString()}
 ${buildDiscoveryShare.toString()}
+function recordingPlaysBlock(data) {
+  if(data.status==='disabled') return '<p>未計測（集計停止中）</p>';
+  if(data.status==='unmeasured') return '<p>未計測。この期間は集計の対象外です。</p>';
+  const missing='<p>再生データを取得できませんでした。</p>';
+  if(!['measured','partial'].includes(data.status)||!Number.isSafeInteger(data.total)||!data.rows?.length) return missing;
+  const names={
+    'cyma-time-o-vox':'CYMA Time-O-Vox','pierce-wecker':'Pierce Duofon · WECKER',
+    'pierce-signal':'Pierce Duofon · SIGNAL','wittnauer-10wa':'Wittnauer 10WA',
+    'citizen-alarm':'Citizen Alarm','basis-alarm':'Basis Alarm',
+    'westclox-watchlarm':'Westclox Watchlarm','arsa-blind-alarm':'ARSA Blind Alarm'
+  };
+  const stamp=value=>new Date(value).toLocaleString('ja-JP',{timeZone:'Asia/Tokyo',dateStyle:'short',timeStyle:'short'});
+  const rows=data.rows.filter(row=>Object.hasOwn(names,row.id));
+  const sourceRows=rows.map(row=>{
+    const top=row.id==='pierce-wecker'||row.id==='citizen-alarm'?n(row.top):'–';
+    return '<tr><th scope="row">'+names[row.id]+'</th><td class="num">'+top+'</td><td class="num">'+n(row.room)+'</td><td class="num">'+n(row.plays)+'</td></tr>';
+  }).join('');
+  const languageRows=rows.map(row=>'<tr><th scope="row">'+names[row.id]+'</th><td class="num">'+n(row.locales.ja)+'</td><td class="num">'+n(row.locales.en)+'</td><td class="num">'+n(row.locales.de)+'</td></tr>').join('');
+  return '<p><strong>'+n(data.total)+'回</strong>　'+esc(stamp(data.windowStart))+' ～ '+esc(stamp(data.windowEnd))+' JST（分単位）</p>'+
+    (data.status==='partial'?'<p>集計開始前は未計測。開始後の分だけを表示しています。</p>':'')+
+    '<table aria-label="掲載場所別の再生回数"><thead><tr><th scope="col">音源</th><th scope="col" class="num">TOP</th><th scope="col" class="num">試聴室</th><th scope="col" class="num">計</th></tr></thead><tbody>'+sourceRows+'</tbody></table>'+
+    '<details><summary>ページの言語別に見る</summary><table aria-label="言語別の再生回数"><thead><tr><th scope="col">音源</th><th scope="col" class="num">日本語</th><th scope="col" class="num">英語</th><th scope="col" class="num">ドイツ語</th></tr></thead><tbody>'+languageRows+'</tbody></table></details>'+
+    '<p>再生位置が計0.4秒進むと1回。一時停止からの再開は含みません。「–」はTOPにない音源です。</p>'+
+    '<p>人数や最後まで聴いた回数ではありません。0回は記録がないという意味です。計測のオフ、通信エラー、受付上限で届かなかった再生は含みません。</p>';
+}
+
+let recordingRequest;
+async function loadRecordingPlays(query) {
+  const target=document.getElementById('recording-results');
+  if(!target || typeof AbortController!=="function") return;
+  recordingRequest?.abort();
+  const controller=recordingRequest=new AbortController();
+  target.textContent='再生データを読み込み中…';
+  try {
+    const response=await fetch('/api/recording-plays?'+query,{cache:'no-store',signal:controller.signal,redirect:'error'});
+    const data=await response.json();
+    if(!response.ok||data.range!==new URLSearchParams(query).get('range')) throw new Error();
+    if(controller===recordingRequest) target.innerHTML=recordingPlaysBlock(data);
+  } catch {
+    if(controller===recordingRequest) target.innerHTML=recordingPlaysBlock({status:'unavailable'});
+  }
+}
+
 function analyticsQuery(){
   const params=new URLSearchParams();
   params.set("range",windowKey);
@@ -2664,11 +2715,16 @@ function initCustomDates(){
   document.getElementById("customStart").value=start;
   document.getElementById("customEnd").value=end;
 }
+let analyticsSequence=0;
 async function load(){
+  const seq=++analyticsSequence;
+  const query=analyticsQuery().toString();
+  void loadRecordingPlays(query);
   document.getElementById("content").innerHTML='<div class="card">Loading Cloudflare Web Analytics…</div>';
   try{
-    const res=await fetch('/api/analytics?'+analyticsQuery().toString(),{cache:"no-store"});
+    const res=await fetch('/api/analytics?'+query,{cache:"no-store"});
     const data=await res.json();
+    if(seq!==analyticsSequence) return;
     if(!res.ok||data.error)throw new Error(data.error||('HTTP '+res.status));
     if(data.dashboardUiVersion&&data.dashboardUiVersion!==DASHBOARD_UI_VERSION){
       window.location.reload();
@@ -2676,6 +2732,7 @@ async function load(){
     }
     render(data);
   }catch(err){
+    if(seq!==analyticsSequence) return;
     document.getElementById("content").innerHTML='<div class="error">'+esc(err.message)+'</div>';
   }
 }

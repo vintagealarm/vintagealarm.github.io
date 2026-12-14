@@ -2883,3 +2883,12 @@
 - **関連**：[ARSA研究台帳](research/ARSA_BLIND_ALARM_LEDGER.md)、[別録仕様](research/ARSA_APPENDIX_PAGE_SPEC.md)、[米国特許](https://patents.google.com/patent/US12429828B2/en)、[シチズン技術解説](https://www.design.citizenwatch-global.com/en/article/items/20240330-83)。
 - **日時根拠**：修正作業中の時刻取得 2026-12-14T13:31:27+09:00。
 
+### 2026-12-14 21:11 JST — 日英独の音源別再生を管理画面で確認する仕組み
+
+- **変更**：音源別に記録された再生回数をTOP・試聴室別に集計し、ページの言語別の内訳を表示する。初期設定はオフ。
+- **理由**：どちらの掲載場所で、どの録音が再生されたかを区別する。Pierceの2音源も別々に集計する。
+- **旧状態・棄却**：ページの閲覧数、再生ボタンの操作、音声ファイルの取得数から再生回数は推定しない。開始前は0回ではなく未計測とする。
+- **影響範囲**：TOP・試聴室の再生検出、計測の受付、認証後の専用集計。音源・並び・再生操作を維持し、通常の共有データには含めない。
+- **検証状態**：隔離環境の再生判定・認証・集計・期間切替と、Edgeで日英独の実音源を確認。iPhone実機と本番の保存・制限設定は未確認。公開・計測開始は別判断。
+- **関連**：[再生の定義と有効化条件](cloudflare/analytics-dashboard/README.md)、[再生検出](src/lib/recording-play.mjs)、[集計処理](cloudflare/analytics-dashboard/recording-play.mjs)。
+- **日時根拠**：検証端末の時計 2026-12-14T12:11:37Z → 2026-12-14 21:11 JST。

@@ -1,3 +1,4 @@
+import { cleanRecordingPlayStore, DO_NAME, recordingPlayIngest, RECORDING_PLAY_PATH, recordingPlayStoreRequest } from "./recording-play.mjs";
 import profileWorker from "./profile-worker.js";
 import baseWorker, { captureDailyArchiveSnapshot } from "./worker.js";
 import { isUnsampledArchiveSnapshot, ARCHIVE_DAY_MS } from "./analytics-archive.js";
@@ -54,6 +55,8 @@ export class ArrivalProbeStore {
   constructor(ctx, env) {
     this.ctx = ctx;
     this.env = env;
+    this.recordings = ctx.id?.name === DO_NAME;
+    if (this.recordings) return;
     this.sql = ctx.storage.sql;
     this.sql.exec(`
       CREATE TABLE IF NOT EXISTS arrivals (
@@ -73,7 +76,12 @@ export class ArrivalProbeStore {
     `);
   }
 
+  async alarm() {
+    if (this.recordings) await cleanRecordingPlayStore(this.ctx.storage);
+  }
+
   async fetch(request) {
+    if (this.recordings) return recordingPlayStoreRequest(request, this.ctx.storage, this.env);
     const url = new URL(request.url);
 
     if (url.pathname === "/health" && request.method === "HEAD") {
@@ -785,6 +793,7 @@ export default {
   },
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if (url.pathname === RECORDING_PLAY_PATH) return recordingPlayIngest(request, env);
     if (url.pathname === ARRIVAL_PROBE_PATH) {
       return arrivalProbeResponse(request, env);
     }
