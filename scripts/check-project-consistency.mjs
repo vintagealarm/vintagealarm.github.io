@@ -236,6 +236,20 @@ for (const path of [
   if (!councilPointer.includes(path)) fail(`PROJECT_STATE Council pointer is missing ${path}`);
 }
 
+// Check the actual startup examples, not just the separate CURRENT pointer in §6.
+const startup = state.split(/^## 10\. STARTUP ROUTING\r?$/m)[1]?.split(/^## /m)[0] ?? '';
+const routes = project.split(/^## 2\. /m)[1]?.split(/^## /m)[0] ?? '';
+for (const [name, section] of [['va-council', 1], ['va-routes', 2]]) {
+  const anchor = `<a name="${name}"></a>`;
+  requireSingleOccurrence(project, anchor, 'PROJECT routing anchor');
+  requireText(project.replaceAll('\r\n', '\n'), `${anchor}\n\n## ${section}. `, 'PROJECT anchor target');
+  requireSingleOccurrence(startup, `](PROJECT.md#${name})`, 'PROJECT_STATE §10 route');
+}
+requireSingleOccurrence(routes, '](#va-council)', 'PROJECT §2 Council route');
+requireText(startup.split('\n').find(line => line.startsWith('- 焼いて / Council →')) ?? '',
+  '](PROJECT.md#va-council)', 'PROJECT_STATE §10 Council destination');
+if (startup.includes('council-worker/')) fail('PROJECT_STATE §10 must refer to PROJECT §1, not restate Council files');
+
 const jaFigureMatch = ring.match(/ja:\s*\{[\s\S]*?figureLabel:\s*\{\s*'01':\s*'([^']+)'[\s\S]*?'03':\s*'([^']+)'/);
 if (!jaFigureMatch) {
   fail('could not parse JA HOW THEY RING figure labels');

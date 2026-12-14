@@ -1,6 +1,6 @@
 # VINTAGE ALARM — CURRENT PROJECT STATE
 
-更新日: 2026-12-13
+更新日: 2026-12-14
 
 この文書は、VINTAGE ALARMで作業を再開するときに最初に読む「現在位置の索引」です。
 
@@ -232,13 +232,13 @@ VINTAGE ALARMは、機械式アラーム腕時計の歴史・実機・音・一�
 5. 必要な実測ログ / Web / 資料を読む
 6. 実装・検証へ進む
 
-例:
+例（分野別の入口は [PROJECT.md §2](PROJECT.md#va-routes)）：
 
 - WATCH本文修正 → `SITE_RULES.md` + 対象WATCH
 - UI / 画像 / mobile修正 → `DESIGN_ENGINEERING.md` + 関係する `SITE_RULES.md` + 対象component
 - SEO / AIO → `strategy/seo-aio.md` + 必要な `measurement/*`
 - Analytics → `measurement/metrics.md` + 対象worker / dashboard
 - 翻訳 → `SITE_RULES.md` + 該当言語strategy + 日本語正本
-- 焼いて / Council → `council-worker/README.md` + `council-worker/src/index.ts`
+- 焼いて / Council → [PROJECT.md §1](PROJECT.md#va-council)
 
 対象が絞れているのに、理由なくリポジトリ全走査や全ルール再読をしない。

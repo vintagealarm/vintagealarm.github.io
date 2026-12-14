@@ -33,6 +33,21 @@ function mutate(file, fn, check) {
 const changeFixture=(fn,check)=>mutate(fixturePath,(text)=>{const x=JSON.parse(text);fn(x);return JSON.stringify(x);},check);
 try {
  run(['check'],true,`${lockedCount} locked cases`);
+ // Verify what the prompt actually receives, not just anchor presence somewhere in the file.
+ const socialEvidence=(id,file)=>caseEvidence(f,f.cases.find(item=>item.id===id))
+   .filter(e=>e.path==='measurement/.internal/.virtual/social/'+file).map(e=>e.text);
+ const pierce=socialEvidence('SOCIAL-X-LANGUAGE-001','instagram-published-copy.md');
+ assert.equal(pierce.length,1,'Pierce caption must not include the earlier Reel');
+ assert.ok(pierce[0].startsWith('### Mechanism follow-up — Published caption — screenshot verified 2026-10-05'));
+ assert.ok(pierce[0].includes('Look at the alarm mechanism in the upper left. 👀'));
+ assert.equal(pierce[0].split('#PierceDuofon #PierceWatch #AlarmWatch').length-1,1);
+ count++;
+ const cyma=socialEvidence('COUNCIL-JESTER-CYMA-002','instagram-operations.md').join('\n');
+ assert.ok(cyma.includes('37.6 seconds of UI capture'));
+ assert.ok(cyma.includes('いずれも元動画でアラームを鳴らしている。'));
+ assert.ok(cyma.includes('この訂正は未確認の映像音声を検証済みに格上げしない。'));
+ assert.ok(!cyma.includes('今回のcontent IDへ束ねる。'));
+ count++;
  changeFixture((x)=>x.cases.pop(),()=>run(['check'],false,'must match exactly'));
  changeFixture((x)=>x.cases.at(-1).status='DRAFT',()=>run(['check'],false,'must match exactly'));
  changeFixture((x)=>x.cases.at(-1).replay=null,()=>run(['check'],false,'missing replay block'));
