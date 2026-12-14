@@ -1,5 +1,6 @@
 import './check-owner-photo-attribution.mjs';
 import { checkTopB2 } from './top-b2.mjs';
+import { recordingIdFor } from '../src/lib/recording-links.mjs';
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
 import path from 'node:path';
@@ -9,6 +10,11 @@ const root = process.cwd();
 const dist = path.join(root, 'dist');
 const watches = readWatchPublicationState();
 const failures = [];
+// Reverse the CMS order: the public ID must follow the recording, never its position.
+const reversedPierceRecordings = [
+  { uuid: '7ee4f3e8-7035-4031-8477-c69db0c974a7', publicId: 'pierce-signal', audio: 'duofon-silent.m4a' },
+  { uuid: '17b16950-6826-473f-8ba0-e5e891fb1bbd', publicId: 'pierce-wecker', audio: 'duofon-waker.m4a' },
+];
 // The user-supplied Basis OWNER'S NOTE PNGs are byte-for-byte preserved.
 for (const [lang, route, expectedSha] of [
   ['ja', 'basis-alarm/index.html', '83af7468829b34f2b965b558eede6a6b01342038069fdeb3fdf42fbabe5c69be'],
@@ -543,9 +549,34 @@ if (howTheyRingRelease.productionPublished) {
     ['DE', germanHowTheyRingHtml, 'SIGNAL / Nur Vibration (Leisemodus)', 'SIGNAL / OHNE TON', 'In der Aufnahme ist die Mechanik zu hören.'],
   ]) {
     const pierce = html.split('data-watch-slug="pierce-duofon"')[1]?.split('</article>')[0] ?? '';
-    if (!pierce.includes(label) || !pierce.includes(note) || pierce.includes(old) ||
+    if (!pierce.includes(label) || pierce.includes(note) || pierce.includes('signal-note') || pierce.includes(old) ||
         !pierce.includes('/audio/alarms/duofon-silent.m4a') || !pierce.includes('/audio/alarms/duofon-waker.m4a')) {
       failures.push(`HOW THEY RING ${name}: Pierce SIGNAL wording or source drift`);
+    }
+  }
+  for (const { uuid, publicId } of reversedPierceRecordings) {
+    if (recordingIdFor('pierce-duofon', uuid) !== publicId) {
+      failures.push(`HOW THEY RING: Pierce recording UUID misroutes ${publicId}`);
+    }
+  }
+  const recordingTargets = ['cyma-time-o-vox', 'pierce-wecker', 'pierce-signal', 'wittnauer-10wa',
+    'citizen-alarm', 'basis-alarm', 'westclox-watchlarm', 'arsa-blind-alarm'];
+  for (const [langPrefix, html] of [['/', soundProdHtml], ['/en/', englishHowTheyRingHtml], ['/de/', germanHowTheyRingHtml]]) {
+    for (const { publicId, audio } of reversedPierceRecordings) {
+      const target = html.split(`id="listen-${publicId}"`)[1]?.split('</div>')[0] ?? '';
+      const mode = publicId === 'pierce-wecker' ? 'WECKER' : 'SIGNAL';
+      const actualMode = target.match(/<p(?:\s[^>]*)?>\s*(WECKER|SIGNAL)\s*\//)?.[1];
+      const actualAudio = target.match(/<audio\b[^>]*\ssrc="([^"]+)"/)?.[1];
+      if (actualMode !== mode || actualAudio !== `/audio/alarms/${audio}`) {
+        failures.push(`HOW THEY RING ${langPrefix}: Pierce share target ${publicId} does not match its mode and recording`);
+      }
+    }
+    for (const id of recordingTargets) {
+      if ((html.match(new RegExp(`\\bid="listen-${id}"`, 'g')) || []).length !== 1 ||
+          !html.includes(`data-recording-target="${id}"`) ||
+          !html.includes(`href="${langPrefix}how-they-ring/#listen-${id}"`)) {
+        failures.push(`HOW THEY RING ${langPrefix}: missing unique share target for ${id}`);
+      }
     }
   }
   for (const stale of ['鳴らし方で見る、', '音と鳴らし方で時計を見る']) {

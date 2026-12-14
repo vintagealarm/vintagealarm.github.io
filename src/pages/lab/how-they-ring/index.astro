@@ -5,12 +5,18 @@ import { englishWatchEntries } from '../../../data/en-watch-entry';
 import { germanWatchEntriesWithCyma } from '../../../data/cyma-localizations';
 import { howTheyRingLocalizations, type HowTheyRingLocale } from '../../../data/how-they-ring-localizations';
 import SeoHead from '../../../components/SeoHead.astro';
+import { recordingIdFor, recordingRoute } from '../../../lib/recording-links.mjs';
 import SectionMast from '../../../components/SectionMast.astro';
 import '../../../styles/site.css';
 
 const base = import.meta.env.BASE_URL;
 const { production = false, locale = 'ja' } = Astro.props as { production?: boolean; locale?: HowTheyRingLocale };
 const copy = howTheyRingLocalizations[locale];
+const shareCopy = {
+  ja: { link: 'この音のリンク', copied: 'リンクをコピーしました' },
+  en: { link: 'Link to this recording', copied: 'Link copied' },
+  de: { link: 'Link zur Aufnahme', copied: 'Link kopiert' },
+}[locale];
 const productionSchema = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
@@ -599,6 +605,8 @@ const specimens = orderedSlugs
       }
 
       .audio-slots audio { display: block; max-width: 100%; }
+      .recording-permalink { display:inline-block; font-size:12px; line-height:1.55; margin-top:3px; color:inherit; text-underline-offset:.2em; overflow-wrap:anywhere; }
+      [data-recording-target]:focus-visible { outline:2px solid currentColor; outline-offset:4px; }
       .audio-slots p { margin: 0 0 6px; color: var(--lab-soft); font-size: 11px; }
 
       .audio-pending {
@@ -966,12 +974,11 @@ const specimens = orderedSlugs
 
                 <div class="audio-slots">
                   {watch.recordings.length ? (
-                    watch.recordings.map((recording) => (
-                      <div>
+                    watch.recordings.map((recording) => {
+                      const id = recording.src?.trim() ? recordingIdFor(watch.slug, recording.id) : undefined;
+                      return (
+                      <div id={id ? `listen-${id}` : undefined} data-recording-target={id} tabindex={id ? '-1' : undefined}>
                         <p>{copy.recordingLabel(recording.label)}</p>
-                        {watch.slug === 'pierce-duofon' && recording.label === 'SIGNAL / 振動のみ（静音）' && (
-                          <small class="signal-note">{copy.signalNote}</small>
-                        )}
                         {recording.src?.trim() ? (
                           <audio controls preload="none" src={`${base}${recording.src.replace(/^\//, '')}`}></audio>
                         ) : (
@@ -979,8 +986,13 @@ const specimens = orderedSlugs
                             <span>{copy.audioPending}</span>
                           </button>
                         )}
+                        {production && id && (
+                          <a class="recording-permalink" data-recording-share data-copied={shareCopy.copied}
+                            href={recordingRoute(base + copy.path, id)}><span aria-live="polite">{shareCopy.link}</span> <span aria-hidden="true">↗</span></a>
+                        )}
                       </div>
-                    ))
+                      );
+                    })
                   ) : (
                     <button class="audio-pending" type="button" disabled>
                       <span>{copy.audioPending}</span>
@@ -1023,8 +1035,61 @@ const specimens = orderedSlugs
           });
         };
 
+        const currentRecording = () => {
+          if (!/^#listen-[a-z0-9-]+$/.test(location.hash)) return null;
+          const section = document.getElementById(location.hash.slice(1));
+          return section?.hasAttribute('data-recording-target') ? section : null;
+        };
+
+        const revealRecording = () => {
+          const section = currentRecording();
+          const card = section?.closest('[data-specimen]');
+          if (!card || !categoryButtons.some(button => button.dataset.category === card.dataset.category)) return;
+          selectCategory(card.dataset.category);
+          requestAnimationFrame(() => {
+            if (currentRecording() !== section) return;
+            section.focus({ preventScroll: true });
+            section.scrollIntoView({ block: 'center' });
+          });
+        };
         categoryButtons.forEach((button) => {
-          button.addEventListener('click', () => selectCategory(button.dataset.category));
+          button.addEventListener('click', () => {
+            if (currentRecording()) history.replaceState(null, '', location.pathname + location.search);
+            selectCategory(button.dataset.category);
+          });
+        });
+        window.addEventListener('hashchange', revealRecording);
+        revealRecording();
+
+        document.querySelectorAll('[data-recording-share]').forEach((link) => {
+          const label = link.querySelector('[aria-live]');
+          const original = label.textContent;
+          let copiedTimer;
+          link.addEventListener('click', async (event) => {
+            if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            const share = typeof navigator.share === 'function';
+            const copy = typeof navigator.clipboard?.writeText === 'function';
+            if (!share && !copy) return;
+            event.preventDefault();
+            if (share) {
+              try {
+                await navigator.share({ url: link.href });
+                return;
+              } catch (error) {
+                if (error?.name === 'AbortError') return;
+              }
+            }
+            if (copy) {
+              try {
+                await navigator.clipboard.writeText(link.href);
+                clearTimeout(copiedTimer);
+                label.textContent = link.dataset.copied;
+                copiedTimer = setTimeout(() => { label.textContent = original; }, 2500);
+                return;
+              } catch { /* The real link remains available. */ }
+            }
+            location.assign(link.href);
+          });
         });
       })();
     </script>
