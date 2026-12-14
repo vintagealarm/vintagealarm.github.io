@@ -204,40 +204,46 @@ const germanHowTheyRingHtml = fs.existsSync(path.join(dist, 'de/how-they-ring/in
 const sitemap = fs.existsSync(path.join(dist, 'sitemap.xml'))
   ? fs.readFileSync(path.join(dist, 'sitemap.xml'), 'utf8')
   : '';
-// Japanese-only ARSA appendix: this is a child of the WATCH, not the RESEARCH release.
-const appendixRoute = 'arsa-blind-alarm/tactile-dials/';
-const appendixUrl = 'https://vintagealarm.github.io/' + appendixRoute;
-const appendixFile = path.join(dist, appendixRoute, 'index.html');
-if (arsaPublished !== fs.existsSync(appendixFile) || arsaPublished !== sitemap.includes(appendixUrl)) {
-  failures.push('ARSA appendix: output / sitemap out of sync with parent WATCH');
-}
-for (const lang of ['en', 'de']) {
-  if (fs.existsSync(path.join(dist, lang, appendixRoute, 'index.html')) || sitemap.includes('/' + lang + '/' + appendixRoute)) {
-    failures.push('ARSA appendix: unapproved locale ' + lang);
+// The ARSA appendix follows the WATCH release in all three languages, not independent RESEARCH.
+const appendixWatchPaths = { ja: 'arsa-blind-alarm/', en: 'en/arsa-blind-alarm/', de: 'de/arsa-blind-alarm/' };
+const appendixOrigin = 'https://vintagealarm.github.io/';
+const appendixIndex = fs.readFileSync(path.join(root, 'public/llms.txt'), 'utf8');
+const appendixMechanisms = { ja: 'Ferguson,シャイン,Bradley,セイコーウオッチ', en: 'Ferguson,Shine,Bradley,Seiko Watch', de: 'Ferguson,Shine,Bradley,Seiko Watch' };
+for (const [lang, watchRoute] of Object.entries(appendixWatchPaths)) {
+  const appendixRoute = watchRoute + 'tactile-dials/';
+  const appendixUrl = appendixOrigin + appendixRoute;
+  const appendixFile = path.join(dist, appendixRoute, 'index.html');
+  const hasAppendix = fs.existsSync(appendixFile);
+  if (arsaPublished !== hasAppendix ||
+      arsaPublished !== sitemap.includes('<loc>' + appendixUrl + '</loc>') ||
+      arsaPublished !== appendixIndex.includes(appendixUrl)) {
+    failures.push('ARSA appendix ' + lang + ': output, sitemap or llms.txt out of sync with WATCH');
   }
-}
-if (arsaPublished && fs.existsSync(appendixFile)) {
+  if (!arsaPublished || !hasAppendix) continue;
   const appendix = fs.readFileSync(appendixFile, 'utf8');
-  const parent = fs.readFileSync(path.join(dist, 'arsa-blind-alarm/index.html'), 'utf8');
-  const chapter = parent.split('同じ目的への、別々の答え').pop().split('</details>')[0];
-  if (!chapter.includes('href="' + appendixUrl + '"') || !chapter.includes('target="_blank"')) {
-    failures.push('ARSA appendix: missing link in Japanese DEEP DIVE 04');
+  const parent = fs.readFileSync(path.join(dist, watchRoute, 'index.html'), 'utf8');
+  const chapter = parent.match(/<summary\b[^>]*>\s*<span class="number"[^>]*>04<\/span>[\s\S]*?<\/details>/)?.[0] ?? '';
+  const outgoing = '<a class="deep-link" href="' + (lang === 'ja' ? appendixUrl : '/' + appendixRoute) + '" target="_blank" rel="noopener"';
+  if (!chapter.includes(outgoing) || parent.split(outgoing).length !== 2) {
+    failures.push('ARSA appendix ' + lang + ': missing or duplicate WATCH chapter 04 link');
   }
-  if ((appendix.match(/class="arsa-back" href="\/arsa-blind-alarm\/"/g) || []).length !== 2) {
-    failures.push('ARSA appendix: missing return link');
+  if (appendix.split('class="arsa-back" href="/' + watchRoute + '"').length !== 3 ||
+      !appendix.includes('<html lang="' + lang + '">') ||
+      !appendix.includes('href="' + appendixUrl + '" rel="canonical"') && !appendix.includes('rel="canonical" href="' + appendixUrl + '"')) {
+    failures.push('ARSA appendix ' + lang + ': return links, language or canonical missing');
   }
   const refs = [...appendix.matchAll(/id="ta-ref(\d+)"/g)].map(match => match[1]);
   if (refs.join() !== '1,2,3,4,5,6,7,8,9,10,11,19,25,26,32,33,35' ||
       refs.some(id => !appendix.includes('href="#ta-ref' + id + '"'))) {
-    failures.push('ARSA appendix: missing source or citation');
+    failures.push('ARSA appendix ' + lang + ': missing source or citation');
   }
   const positions = [...appendix.matchAll(/data-spot="(\d+)"/g)].map(match => match[1]);
   const mechanisms = [...appendix.matchAll(/class="f-title">([^<]+)/g)].map(match => match[1].trim());
-  if (positions.join() !== '12,3,6,9' || mechanisms.join() !== 'Ferguson,シャイン,Bradley,セイコーウオッチ') {
-    failures.push('ARSA appendix: missing static position or mechanism');
+  if (positions.join() !== '12,3,6,9' || mechanisms.join() !== appendixMechanisms[lang]) {
+    failures.push('ARSA appendix ' + lang + ': missing static position or mechanism');
   }
   if (/data-owner-id=|file:\/\/|\/review-media\/|data:image\/|ta-ref34\b/.test(appendix)) {
-    failures.push('ARSA appendix: private asset, editor marker or withdrawn source');
+    failures.push('ARSA appendix ' + lang + ': private asset, editor marker or withdrawn source');
   }
 }
 

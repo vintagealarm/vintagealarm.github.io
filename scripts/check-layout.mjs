@@ -31,7 +31,9 @@ const routes = [
   'how-they-ring/',
   'sources/',
   'cyma-time-o-vox/chronometre/',
-  ...(publishedWatchRoutes.includes('arsa-blind-alarm/') ? ['arsa-blind-alarm/tactile-dials/'] : []),
+  ...(publishedWatchRoutes.includes('arsa-blind-alarm/')
+    ? ['', 'en/', 'de/'].map(prefix => prefix + 'arsa-blind-alarm/tactile-dials/')
+    : []),
   ...researchRoutes,
   ...publishedWatchRoutes,
   'en/',
@@ -96,6 +98,52 @@ try {
       }
       if (result.brokenImages.length) {
         failures.push(`${width}px ${route || '/'}: broken images: ${result.brokenImages.join(', ')}`);
+      }
+
+      if (route.endsWith('arsa-blind-alarm/tactile-dials/') && width <= 390) {
+        const languageLinks = await page.locator('.section-language-link').evaluateAll((links) => links.map(link => {
+          const { x, y, width, height } = link.getBoundingClientRect();
+          return height >= 24 && width > 0 && link.contains(document.elementFromPoint(x + width / 2, y + height / 2));
+        }));
+        if (languageLinks.length !== 2 || !languageLinks.every(Boolean)) {
+          failures.push(width + 'px ' + route + ': appendix language links are clipped or obscured');
+        }
+      }
+
+
+      if (route.endsWith('arsa-blind-alarm/tactile-dials/')) {
+        const frame = await page.locator('.proto-owner-index > .shell').evaluate((shell) => {
+          const bounds = shell.getBoundingClientRect();
+          const cover = document.querySelector('.proto-owner-hero').getBoundingClientRect();
+          const style = getComputedStyle(shell);
+          const rows = new Map();
+          const cells = [...shell.querySelectorAll(':scope > a')];
+          const fits = cells.every(cell => {
+            const box = cell.getBoundingClientRect();
+            const top = Math.round(box.top);
+            rows.set(top, [...(rows.get(top) ?? []), box.width]);
+            const label = document.createRange();
+            label.selectNodeContents(cell.querySelector('strong'));
+            return box.height >= 44 && box.left >= bounds.left && box.right <= bounds.right &&
+              [...label.getClientRects()].every(rect => rect.left >= box.left - 1 && rect.right <= box.right + 1);
+          });
+          return {
+            fits, width: bounds.width, rows: [...rows.values()],
+            aligned: Math.abs(bounds.left - cover.left) < 1 && Math.abs(bounds.right - cover.right) < 1,
+            closed: [style.borderTopWidth, style.borderRightWidth, style.borderBottomWidth, style.borderLeftWidth]
+              .every(value => value === '1px'),
+            divided: style.rowGap === '1px' && style.columnGap === '1px' && cells.every(cell => {
+              const fill = getComputedStyle(cell).backgroundColor;
+              return fill !== 'rgba(0, 0, 0, 0)' && fill !== style.backgroundColor;
+            })
+          };
+        });
+        const mobile = width <= 760;
+        if (!(frame.fits && frame.aligned && frame.closed && frame.divided &&
+            frame.rows.map(row => row.length).join() === (mobile ? '2,2,1' : '5') &&
+            (!mobile || Math.abs(frame.rows[2][0] - frame.width + 2) <= 1))) {
+          failures.push(width + 'px ' + route + ': appendix contents grid is clipped or open');
+        }
       }
 
       if (homeRoutes.includes(route) && await page.locator('.home-ring').count()) {

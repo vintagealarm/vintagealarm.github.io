@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import { arsaAppendixAlternates, arsaAppendixLanguageLinks } from '../../data/arsa-appendix';
 import SectionMast from '../../components/SectionMast.astro';
 import SeoHead from '../../components/SeoHead.astro';
 import OwnerFonts from '../../components/OwnerFonts.astro';
@@ -58,10 +59,10 @@ const schema = [
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <OwnerFonts />
-    <SeoHead title={heading + '｜ARSA別録｜VINTAGE ALARM'} {description} {path} image={cover} type="article" {schema} />
+    <SeoHead title={heading + '｜ARSA別録｜VINTAGE ALARM'} {description} {path} image={cover} type="article" {schema} alternates={arsaAppendixAlternates} />
   </head>
   <body class="cyma-proto cyma-proto--owners owners-v15 arsa-appendix">
-    <div class="proto-mast"><SectionMast rightLabel="ARSA / BLIND ALARM" /></div>
+    <div class="proto-mast"><SectionMast rightLabel="ARSA / BLIND ALARM" languageLinks={arsaAppendixLanguageLinks('ja')} /></div>
     <main class="proto-owner">
       <header class="proto-owner-hero shell">
         <div class="proto-owner-title">

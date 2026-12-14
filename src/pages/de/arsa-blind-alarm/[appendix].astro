@@ -1,0 +1,457 @@
+---
+import { getCollection } from 'astro:content';
+import { arsaAppendixAlternates, arsaAppendixLanguageLinks } from '../../../data/arsa-appendix';
+import SectionMast from '../../../components/SectionMast.astro';
+import SeoHead from '../../../components/SeoHead.astro';
+import OwnerFonts from '../../../components/OwnerFonts.astro';
+import '../../../styles/site.css';
+import '../../../styles/owners-v15.css';
+import '../../../styles/cyma-chronometre-prototypes.css';
+import '../../../styles/arsa-tactile-dials.css';
+
+// This German appendix follows the public WATCH, not the independent RESEARCH feature.
+export async function getStaticPaths() {
+  const watches = await getCollection('watches');
+  return watches.some(({ data }) => data.slug === 'arsa-blind-alarm' && data.published)
+    ? [{ params: { appendix: 'tactile-dials' } }]
+    : [];
+}
+
+const parentPath = '/de/arsa-blind-alarm/';
+const path = parentPath + 'tactile-dials/';
+const heading = 'Die Zeit mit den Fingerspitzen lesen';
+const description = 'Die ARSA Blind Alarm im Vergleich mit taktilen Armbanduhren von Citizen und Seiko. Fotos und Zeichnungen zur Markierung bei 12 Uhr, zur Unterscheidung der drei Zeiger und zum Verstellen der Zeiger beim Ablesen mit dem Finger.';
+const cover = '/images/IMG_3117-1.jpeg';
+const dial = '/images/IMG_3120.jpeg';
+const absolute = (url: string) => new URL(url, Astro.site).href;
+const chapters = [
+  ['01', 'Die Markierung bei 12 Uhr', '#ta-dial-marks'],
+  ['02', 'Drei Zeiger', '#ta-hands'],
+  ['03', 'Senkrechte Reihe und Dreieck', '#ta-limits'],
+  ['04', 'Wenn sich die Zeiger verstellen', '#ta-hand-shift'],
+  ['', 'Quellen', '#ta-sources']
+];
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: heading,
+    description,
+    inLanguage: 'de',
+    mainEntityOfPage: absolute(path),
+    isPartOf: { '@type': 'Article', url: absolute(parentPath), name: 'ARSA Blind Alarm' },
+    image: [cover, dial, '/images/IMG_3118.jpeg'].map(absolute)
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'VINTAGE ALARM', item: absolute('/de/') },
+      { '@type': 'ListItem', position: 2, name: 'ARSA Blind Alarm', item: absolute(parentPath) },
+      { '@type': 'ListItem', position: 3, name: heading, item: absolute(path) }
+    ]
+  }
+];
+---
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <OwnerFonts />
+    <SeoHead locale="de_DE" title={heading + ' | Anhang zur ARSA Blind Alarm | VINTAGE ALARM'} {description} {path} image={cover} type="article" {schema} alternates={arsaAppendixAlternates} />
+  </head>
+  <body class="cyma-proto cyma-proto--owners owners-v15 arsa-appendix">
+    <div class="proto-mast"><SectionMast lang="de" rightLabel="ARSA / BLIND ALARM" languageLinks={arsaAppendixLanguageLinks('de')} /></div>
+    <main class="proto-owner">
+      <header class="proto-owner-hero shell">
+        <div class="proto-owner-title">
+          <p class="proto-kicker">ARSA BLIND ALARM / TAKTILE ARMBANDUHREN</p>
+          <h1>{heading}</h1>
+          <a class="arsa-back" href={parentPath}>← Zum Hauptartikel über die ARSA Blind Alarm</a>
+        </div>
+        <figure class="proto-owner-watch">
+          <img src={cover} alt="Die ARSA Blind Alarm aus der Sammlung von vorn." fetchpriority="high" />
+          <figcaption>ARSA BLIND ALARM</figcaption>
+        </figure>
+      </header>
+      <nav class="proto-owner-index" aria-label="Inhalt des Anhangs">
+        <div class="shell">
+          {chapters.map(([number, label, href]) => (
+            <a href={href}><span>{number}</span><strong>{label}</strong></a>
+          ))}
+        </div>
+      </nav>
+      <section class="arsa-tactile" id="tactile-comparison" aria-label="Taktile Armbanduhren im Vergleich"><svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs>
+      <g id="ta-mark-dot"><circle r="3.5" class="ink-dot"></circle><path d="M-2 -1.2Q0 -2.9 2 -1.2" class="ink-inner"></path></g>
+      <g id="ta-mark-pair"><use href="#ta-mark-dot" y="-5.4"></use><use href="#ta-mark-dot" y="5.4"></use></g>
+      <g id="ta-mark-triangle"><use href="#ta-mark-dot" x="-5.3" y="-5"></use><use href="#ta-mark-dot" x="5.3" y="-5"></use><use href="#ta-mark-dot" y="5"></use></g>
+      <g id="ta-mark-bar"><rect x="-3.8" y="-10.5" width="7.6" height="21" rx="1.1" class="ink-stroke"></rect><path d="M-1.65 -7.2v14.4" class="ink-inner"></path></g>
+      </defs></svg>
+      <section class="arsa-section" id="ta-dial-marks" aria-labelledby="ta-dial-marks-heading">
+       <div class="section-head"><span class="section-id">01</span><h3 id="ta-dial-marks-heading">Die Markierung bei 12 Uhr</h3></div>
+       <div class="prose"><p>Bei der ARSA und der ersten Citizen Shine markieren jeweils drei Punkte die 12. Bei dieser ARSA stehen sie senkrecht untereinander, bei der Shine von 1960 bilden sie ein Dreieck.<a class="inline-ref" href="#ta-ref1">[1]</a><a class="inline-ref" href="#ta-ref2">[2]</a></p>
+      <p>Die Seiko von 1966 hat bei 12, 3, 6 und 9 Uhr stabförmige Markierungen, dazwischen runde Punkte.<a class="inline-ref" href="#ta-ref3">[3]</a></p></div>
+      <div class="trio" aria-label="Foto der ARSA aus der Sammlung und Zeichnungen der Stundenmarkierungen von Citizen und Seiko zum Vergleich">
+      <figure class="arsa owned-card">
+      <span class="kind">Sammlungsstück</span><div class="view"><img alt="Zifferblatt der ARSA Blind Alarm. Bei 12 Uhr stehen drei Punkte untereinander, bei 3 und 9 Uhr je zwei nebeneinander, bei 6 Uhr zwei untereinander." src={dial} fetchpriority="high" /></div>
+      <figcaption><div class="brandhead">ARSA</div><span class="model">Blind Alarm</span><span class="era">Mit Alarm</span><a href="#ta-ref1" class="photo-link" aria-label="ARSA, Quelle 1">Foto [1]</a></figcaption></figure>
+      <figure class="citizen diagram-card">
+          <span class="kind is-diagram">Zeichnung</span><div class="view diagram-view"><svg viewBox="0 0 240 240" class="dial-schematic" role="img" aria-label="Stundenmarkierungen der Citizen. Drei Punkte im Dreieck bei 12 Uhr, je zwei nebeneinander bei 3 und 9 Uhr, zwei untereinander bei 6 Uhr.">
+          <circle cx="120" cy="120" r="103" class="ink-guide"></circle>
+          <circle cx="120" cy="120" r="90" class="ink-light"></circle>
+          <circle cx="120" cy="120" r="76" class="ink-light"></circle>
+          <path d="M120 30v180M30 120h180" class="ink-light"></path>
+          <path d="M109 120h22M120 109v22" class="ink-guide"></path>
+          <circle cx="120" cy="120" r="3" class="ink-center"></circle>
+          <text class="dial-number" x="120" y="83">12</text><text class="dial-number" x="151" y="125">3</text><text class="dial-number" x="120" y="165">6</text><text class="dial-number" x="89" y="125">9</text>
+          <path transform="rotate(30 120 120)" d="M120 36v6" class="ink-guide" opacity=".53"></path><path transform="rotate(60 120 120)" d="M120 36v6" class="ink-guide" opacity=".53"></path><path transform="rotate(120 120 120)" d="M120 36v6" class="ink-guide" opacity=".53"></path><path transform="rotate(150 120 120)" d="M120 36v6" class="ink-guide" opacity=".53"></path><path transform="rotate(210 120 120)" d="M120 36v6" class="ink-guide" opacity=".53"></path><path transform="rotate(240 120 120)" d="M120 36v6" class="ink-guide" opacity=".53"></path><path transform="rotate(300 120 120)" d="M120 36v6" class="ink-guide" opacity=".53"></path><path transform="rotate(330 120 120)" d="M120 36v6" class="ink-guide" opacity=".53"></path>
+          <g data-mark-hour="12" data-current="false" transform="rotate(0 120 120)"><circle class="compare-ring" cx="120" cy="53" r="15"></circle><use href="#ta-mark-triangle" x="120" y="53"></use></g><g data-mark-hour="3" data-current="false" transform="rotate(90 120 120)"><circle class="compare-ring" cx="120" cy="53" r="15"></circle><use href="#ta-mark-pair" x="120" y="53"></use></g><g data-mark-hour="6" data-current="false" transform="rotate(180 120 120)"><circle class="compare-ring" cx="120" cy="53" r="15"></circle><use href="#ta-mark-pair" x="120" y="53"></use></g><g data-mark-hour="9" data-current="false" transform="rotate(270 120 120)"><circle class="compare-ring" cx="120" cy="53" r="15"></circle><use href="#ta-mark-pair" x="120" y="53"></use></g>
+          </svg></div>
+          <figcaption><div class="brandhead">CITIZEN</div><span class="model">Shine</span><span class="era">1960 · Uhrzeit</span><a href="#ta-ref2" class="photo-link" aria-label="Citizen, Quelle 2">Hersteller [2]</a></figcaption></figure>
+      <figure class="seiko diagram-card">
+          <span class="kind is-diagram">Zeichnung</span><div class="view diagram-view"><svg viewBox="0 0 240 240" class="dial-schematic" role="img" aria-label="Stundenmarkierungen der Seiko. Senkrechte Stäbe bei 12 und 6 Uhr, waagerechte bei 3 und 9 Uhr. Dazwischen sind runde Punkte zu sehen.">
+          <circle cx="120" cy="120" r="103" class="ink-guide"></circle>
+          <circle cx="120" cy="120" r="90" class="ink-light"></circle>
+          <circle cx="120" cy="120" r="76" class="ink-light"></circle>
+          <path d="M120 30v180M30 120h180" class="ink-light"></path>
+          <path d="M109 120h22M120 109v22" class="ink-guide"></path>
+          <circle cx="120" cy="120" r="3" class="ink-center"></circle>
+          <text class="dial-number" x="120" y="83">12</text><text class="dial-number" x="151" y="125">3</text><text class="dial-number" x="120" y="165">6</text><text class="dial-number" x="89" y="125">9</text>
+          <g transform="rotate(30 120 120)"><use href="#ta-mark-dot" x="120" y="52" scale="0.7"></use></g><g transform="rotate(60 120 120)"><use href="#ta-mark-dot" x="120" y="52" scale="0.7"></use></g><g transform="rotate(120 120 120)"><use href="#ta-mark-dot" x="120" y="52" scale="0.7"></use></g><g transform="rotate(150 120 120)"><use href="#ta-mark-dot" x="120" y="52" scale="0.7"></use></g><g transform="rotate(210 120 120)"><use href="#ta-mark-dot" x="120" y="52" scale="0.7"></use></g><g transform="rotate(240 120 120)"><use href="#ta-mark-dot" x="120" y="52" scale="0.7"></use></g><g transform="rotate(300 120 120)"><use href="#ta-mark-dot" x="120" y="52" scale="0.7"></use></g><g transform="rotate(330 120 120)"><use href="#ta-mark-dot" x="120" y="52" scale="0.7"></use></g>
+          <g data-mark-hour="12" data-current="false" transform="rotate(0 120 120)"><circle class="compare-ring" cx="120" cy="53" r="15"></circle><use href="#ta-mark-bar" x="120" y="53"></use></g><g data-mark-hour="3" data-current="false" transform="rotate(90 120 120)"><circle class="compare-ring" cx="120" cy="53" r="15"></circle><use href="#ta-mark-bar" x="120" y="53"></use></g><g data-mark-hour="6" data-current="false" transform="rotate(180 120 120)"><circle class="compare-ring" cx="120" cy="53" r="15"></circle><use href="#ta-mark-bar" x="120" y="53"></use></g><g data-mark-hour="9" data-current="false" transform="rotate(270 120 120)"><circle class="compare-ring" cx="120" cy="53" r="15"></circle><use href="#ta-mark-bar" x="120" y="53"></use></g>
+          </svg></div>
+          <figcaption><div class="brandhead">SEIKO</div><span class="model">Taktile Armbanduhr</span><span class="era">1966 · Uhrzeit</span><a href="#ta-ref3" class="photo-link" aria-label="Seiko, Quelle 3">Hersteller [3]</a></figcaption></figure>
+      </div>
+
+      <div class="compare" id="ta-compare">
+      <div class="choose"><strong>Dieselbe Stelle im Vergleich</strong></div>
+      <div id="ta-macro">
+      <div class="ta-spot" data-spot="12"><h4>12 Uhr</h4>
+      <div class="trio">
+      <figure class="arsa" data-focus="12" style="--x: -52%; --y: -12.35%;"><div class="lens"><img alt="Markierung bei 12 Uhr an der ARSA aus der Sammlung" src={dial} /></div>
+      <figcaption><span class="era">ARSA · Foto</span><span class="detail-label">3 Punkte untereinander</span></figcaption></figure>
+      <figure class="citizen"><div class="lens diagram-lens"><svg viewBox="0 0 144 88" class="detail-drawing" role="img" aria-label="Citizen, 12 Uhr: drei Punkte im Dreieck.">
+          <path d="M18 44h108M72 11v66" class="ink-light"></path>
+          <path d="M24 26v36m96-36v36M55 19h34m-34 50h34" class="ink-guide" opacity=".33"></path>
+          <text x="14" y="20" class="legend-line detail-hour">12</text>
+          <use class="detail-trait" href="#ta-mark-triangle" transform="translate(72 44) scale(2.25) rotate(0)"></use>
+          </svg></div>
+      <figcaption><span class="era">CITIZEN · Skizze</span><span class="detail-label">3 Punkte im Dreieck</span></figcaption></figure>
+      <figure class="seiko"><div class="lens diagram-lens"><svg viewBox="0 0 144 88" class="detail-drawing" role="img" aria-label="Seiko, 12 Uhr: ein senkrechter Stab.">
+          <path d="M18 44h108M72 11v66" class="ink-light"></path>
+          <path d="M24 26v36m96-36v36M55 19h34m-34 50h34" class="ink-guide" opacity=".33"></path>
+          <text x="14" y="20" class="legend-line detail-hour">12</text>
+          <use class="detail-trait" href="#ta-mark-bar" transform="translate(72 44) scale(2.25) rotate(0)"></use>
+          </svg></div>
+      <figcaption><span class="era">SEIKO · Skizze</span><span class="detail-label">Senkrechter Stab</span></figcaption></figure>
+      </div>
+      <p class="fit-note">Bei der ARSA stehen die drei Punkte senkrecht untereinander. Bei der Shine bilden sie ein Dreieck: zwei außen, einer innen.</p></div>
+      <div class="ta-spot" data-spot="3"><h4>3 Uhr</h4>
+      <div class="trio">
+      <figure class="arsa" data-focus="3" style="--x: -88.15%; --y: -50.4%;"><div class="lens"><img alt="Markierung bei 3 Uhr an der ARSA aus der Sammlung" src={dial} /></div>
+      <figcaption><span class="era">ARSA · Foto</span><span class="detail-label">2 Punkte nebeneinander</span></figcaption></figure>
+      <figure class="citizen"><div class="lens diagram-lens"><svg viewBox="0 0 144 88" class="detail-drawing" role="img" aria-label="Citizen, 3 Uhr: zwei Punkte nebeneinander.">
+          <path d="M18 44h108M72 11v66" class="ink-light"></path>
+          <path d="M24 26v36m96-36v36M55 19h34m-34 50h34" class="ink-guide" opacity=".33"></path>
+          <text x="14" y="20" class="legend-line detail-hour">3</text>
+          <use class="detail-trait" href="#ta-mark-pair" transform="translate(72 44) scale(2.25) rotate(90)"></use>
+          </svg></div>
+      <figcaption><span class="era">CITIZEN · Skizze</span><span class="detail-label">2 Punkte nebeneinander</span></figcaption></figure>
+      <figure class="seiko"><div class="lens diagram-lens"><svg viewBox="0 0 144 88" class="detail-drawing" role="img" aria-label="Seiko, 3 Uhr: ein waagerechter Stab.">
+          <path d="M18 44h108M72 11v66" class="ink-light"></path>
+          <path d="M24 26v36m96-36v36M55 19h34m-34 50h34" class="ink-guide" opacity=".33"></path>
+          <text x="14" y="20" class="legend-line detail-hour">3</text>
+          <use class="detail-trait" href="#ta-mark-bar" transform="translate(72 44) scale(2.25) rotate(90)"></use>
+          </svg></div>
+      <figcaption><span class="era">SEIKO · Skizze</span><span class="detail-label">Waagerechter Stab</span></figcaption></figure>
+      </div>
+      <p class="fit-note">Bei der ARSA und der Shine liegen zwei Punkte nebeneinander. Die Seiko hat hier einen waagerechten Stab.</p></div>
+      <div class="ta-spot" data-spot="6"><h4>6 Uhr</h4>
+      <div class="trio">
+      <figure class="arsa" data-focus="6" style="--x: -48.4%; --y: -90.5%;"><div class="lens"><img alt="Markierung bei 6 Uhr an der ARSA aus der Sammlung" src={dial} /></div>
+      <figcaption><span class="era">ARSA · Foto</span><span class="detail-label">2 Punkte untereinander</span></figcaption></figure>
+      <figure class="citizen"><div class="lens diagram-lens"><svg viewBox="0 0 144 88" class="detail-drawing" role="img" aria-label="Citizen, 6 Uhr: zwei Punkte untereinander.">
+          <path d="M18 44h108M72 11v66" class="ink-light"></path>
+          <path d="M24 26v36m96-36v36M55 19h34m-34 50h34" class="ink-guide" opacity=".33"></path>
+          <text x="14" y="20" class="legend-line detail-hour">6</text>
+          <use class="detail-trait" href="#ta-mark-pair" transform="translate(72 44) scale(2.25) rotate(0)"></use>
+          </svg></div>
+      <figcaption><span class="era">CITIZEN · Skizze</span><span class="detail-label">2 Punkte untereinander</span></figcaption></figure>
+      <figure class="seiko"><div class="lens diagram-lens"><svg viewBox="0 0 144 88" class="detail-drawing" role="img" aria-label="Seiko, 6 Uhr: ein senkrechter Stab.">
+          <path d="M18 44h108M72 11v66" class="ink-light"></path>
+          <path d="M24 26v36m96-36v36M55 19h34m-34 50h34" class="ink-guide" opacity=".33"></path>
+          <text x="14" y="20" class="legend-line detail-hour">6</text>
+          <use class="detail-trait" href="#ta-mark-bar" transform="translate(72 44) scale(2.25) rotate(0)"></use>
+          </svg></div>
+      <figcaption><span class="era">SEIKO · Skizze</span><span class="detail-label">Senkrechter Stab</span></figcaption></figure>
+      </div>
+      <p class="fit-note">Bei der ARSA stehen zwei Punkte übereinander. Links davon steht „SWISS“, rechts „MADE“. Auch bei der Shine stehen zwei Punkte übereinander. Die Seiko hat hier einen senkrechten Stab.</p></div>
+      <div class="ta-spot" data-spot="9"><h4>9 Uhr</h4>
+      <div class="trio">
+      <figure class="arsa" data-focus="9" style="--x: -11.85%; --y: -46.8%;"><div class="lens"><img alt="Markierung bei 9 Uhr an der ARSA aus der Sammlung" src={dial} /></div>
+      <figcaption><span class="era">ARSA · Foto</span><span class="detail-label">2 Punkte nebeneinander</span></figcaption></figure>
+      <figure class="citizen"><div class="lens diagram-lens"><svg viewBox="0 0 144 88" class="detail-drawing" role="img" aria-label="Citizen, 9 Uhr: zwei Punkte nebeneinander.">
+          <path d="M18 44h108M72 11v66" class="ink-light"></path>
+          <path d="M24 26v36m96-36v36M55 19h34m-34 50h34" class="ink-guide" opacity=".33"></path>
+          <text x="14" y="20" class="legend-line detail-hour">9</text>
+          <use class="detail-trait" href="#ta-mark-pair" transform="translate(72 44) scale(2.25) rotate(90)"></use>
+          </svg></div>
+      <figcaption><span class="era">CITIZEN · Skizze</span><span class="detail-label">2 Punkte nebeneinander</span></figcaption></figure>
+      <figure class="seiko"><div class="lens diagram-lens"><svg viewBox="0 0 144 88" class="detail-drawing" role="img" aria-label="Seiko, 9 Uhr: ein waagerechter Stab.">
+          <path d="M18 44h108M72 11v66" class="ink-light"></path>
+          <path d="M24 26v36m96-36v36M55 19h34m-34 50h34" class="ink-guide" opacity=".33"></path>
+          <text x="14" y="20" class="legend-line detail-hour">9</text>
+          <use class="detail-trait" href="#ta-mark-bar" transform="translate(72 44) scale(2.25) rotate(90)"></use>
+          </svg></div>
+      <figcaption><span class="era">SEIKO · Skizze</span><span class="detail-label">Waagerechter Stab</span></figcaption></figure>
+      </div>
+      <p class="fit-note">Die 9 ist genauso markiert wie die 3: zwei Punkte nebeneinander bei der ARSA und der Shine, ein waagerechter Stab bei der Seiko.</p></div>
+      </div>
+      </div>
+      <p class="later-example">Bei einer anderen Citizen, die 2020 auf den Markt kam, sitzt bei 12, 3, 6 und 9 Uhr jeweils ein einzelnes erhabenes Dreieck.<a class="inline-ref" href="#ta-ref4">[4]</a></p></section>
+      <section class="arsa-section" id="ta-hands" aria-labelledby="ta-hands-heading">
+       <div class="section-head"><span class="section-id">02</span><h3 id="ta-hands-heading">Uhrzeit und Alarmzeit</h3></div>
+       <p class="hand-intro">Stunden- und Minutenzeiger zeigen die aktuelle Uhrzeit an. Diese ARSA hat noch einen dritten Zeiger. An ihm liest man ab, wann der Alarm ertönt.<a class="inline-ref" href="#ta-ref1">[1]</a></p>
+       <div class="duo">
+        <figure class="own marked-arsa">
+         <div class="hand-photo"><img src="/images/IMG_3118.jpeg" class="open-photo" alt="Die ARSA aus der Sammlung mit geöffnetem Vorderdeckel. Links oben der Stundenzeiger, rechts oben der Minutenzeiger, rechts unten der Alarmzeiger mit einem Gittermuster aus feinen Kerben." />
+          <svg viewBox="550 510 2020 1515" aria-hidden="true">
+          <g class="photo-leaders"><path d="M1100 941L1346 1120"></path><path d="M2150 906L1900 1107"></path><path d="M2210 1540L1825 1468"></path></g>
+          <g class="photo-tags"><circle cx="1100" cy="941" r="57"></circle><text x="1100" y="941">1</text><circle cx="2150" cy="906" r="57"></circle><text x="2150" y="906">2</text><circle class="alarm" cx="2210" cy="1540" r="57"></circle><text x="2210" y="1540">3</text></g>
+          </svg>
+         </div>
+         <figcaption class="subtle"><div class="hand-legend"><span><b>1</b> Stundenzeiger</span><span><b>2</b> Minutenzeiger</span><span><b>3</b> Alarmzeiger</span></div>ARSA Blind Alarm aus der Sammlung<a class="inline-ref" href="#ta-ref1">[1]</a></figcaption>
+        </figure>
+        <div class="words">
+         <p>Rechts unten im Bild ist der Alarmzeiger zu sehen. An seiner Spitze bilden die Kerben ein Gitter.<a class="inline-ref" href="#ta-ref1">[1]</a></p>
+        </div>
+       </div>
+
+       <section class="alarm-tip-section" aria-labelledby="ta-tip-title">
+         <h4 id="ta-tip-title">Die Spitze des Alarmzeigers</h4>
+         <p>Bei einem Exemplar ist der Alarmzeiger der schmalste der drei. Seine Spitze trägt Querrippen.<br />Auch der Stunden- und der Minutenzeiger sind unterschiedlich breit. So lassen sich alle drei mit der Fingerspitze unterscheiden.<a class="inline-ref" href="#ta-ref5">[5]</a></p>
+         <div class="alarm-tip-grid">
+           <figure class="alarm-tip">
+             <svg viewBox="0 0 180 65" role="img" aria-label="Ein schmaler Zeigerschaft mit einem Dreieck an der Spitze."><path class="baseline" d="M13 33h154"></path><path class="shaft" d="M23 33h104"></path><path class="tip-fill" d="M122 20l39 13-39 13z"></path></svg>
+             <figcaption><strong>Dreieckige Spitze</strong><span>BEAT mit weißem Zifferblatt <a href="#ta-ref19" aria-label="BEAT mit weißem Zifferblatt, Quelle 19">[19]</a></span></figcaption>
+           </figure>
+           <figure class="alarm-tip">
+             <svg viewBox="0 0 180 65" role="img" aria-label="Über Kreuz verlaufende Kerben an einer breiten Zeigerspitze."><path class="baseline" d="M13 33h154"></path><path class="shaft" d="M23 33h54"></path><path class="tip-fill" d="M72 33l20-10h69v20H92z"></path><path class="texture" d="M93 23l20 20m-7-20 20 20m-7-20 20 20m-7-20 20 20m-7-20 16 16m-67 4 20-20m-7 20 20-20m-7 20 20-20m-7 20 20-20m-7 20 14-14"></path></svg>
+             <figcaption><strong>Gitter aus Kerben</strong><span>ARSA aus der Sammlung <a href="#ta-ref1" aria-label="ARSA aus der Sammlung, Quelle 1">[1]</a></span></figcaption>
+           </figure>
+           <figure class="alarm-tip">
+             <svg viewBox="0 0 180 65" role="img" aria-label="Vier Querrippen an der Spitze eines schmalen Zeigers."><path class="baseline" d="M13 33h154"></path><path class="shaft" d="M23 33h101"></path><path class="tip-fill" d="M119 28h43v10h-43z"></path><path class="texture" d="M130 29v8m8-8v8m8-8v8m8-8v8"></path></svg>
+             <figcaption><strong>Querrippen</strong><span>Ohne Enicar-Signatur <a href="#ta-ref5" aria-label="Exemplar ohne Enicar-Signatur, Quelle 5">[5]</a></span></figcaption>
+           </figure>
+         </div>
+       </section>
+       <details class="lid-disclosure">
+        <summary>Wo sitzt der Drücker für den Vorderdeckel?</summary>
+        <div class="lid-grid">
+         <figure class="lid-card">
+       <figcaption><strong>ARSA</strong><span>Aus der Sammlung</span></figcaption>
+       <svg viewBox="0 0 232 108" role="img" aria-label="Bei der ARSA öffnet man den Vorderdeckel bei 4 Uhr.">
+       <circle cx="108" cy="48" r="38" fill="none" stroke="currentColor" stroke-width="1.4"></circle>
+       <path d="M108 10v11m38 27h-11m-27 38v-11m-38-27h11" stroke="currentColor" opacity=".5"></path>
+       <circle cx="148" cy="71" r="5.1" fill="var(--red)"></circle>
+       <path d="M153 71h18" stroke="var(--red)" stroke-width="1.3"></path><text x="175" y="76" class="lid-hour">4 Uhr</text></svg>
+       <p><b class="lid-mobile-hour">4 Uhr</b> In der Mitte der Krone<a class="inline-ref" href="#ta-ref1">[1]</a></p>
+       </figure>
+         <figure class="lid-card">
+       <figcaption><strong>Enicar</strong><span>Abgebildetes Exemplar, um 1957</span></figcaption>
+       <svg viewBox="0 0 232 108" role="img" aria-label="Bei der Enicar öffnet man den Vorderdeckel bei 4 Uhr.">
+       <circle cx="108" cy="48" r="38" fill="none" stroke="currentColor" stroke-width="1.4"></circle>
+       <path d="M108 10v11m38 27h-11m-27 38v-11m-38-27h11" stroke="currentColor" opacity=".5"></path>
+       <circle cx="148" cy="71" r="5.1" fill="var(--red)"></circle>
+       <path d="M153 71h18" stroke="var(--red)" stroke-width="1.3"></path><text x="175" y="76" class="lid-hour">4 Uhr</text></svg>
+       <p><b class="lid-mobile-hour">4 Uhr</b> In der Mitte der Krone<a class="inline-ref" href="#ta-ref8">[8]</a></p>
+       </figure>
+         <figure class="lid-card">
+       <figcaption><strong>BEAT</strong><span>Friedli-Frères</span></figcaption>
+       <svg viewBox="0 0 232 108" role="img" aria-label="Bei der BEAT öffnet man den Vorderdeckel bei 6 Uhr.">
+       <circle cx="108" cy="48" r="38" fill="none" stroke="currentColor" stroke-width="1.4"></circle>
+       <path d="M108 10v11m38 27h-11m-27 38v-11m-38-27h11" stroke="currentColor" opacity=".5"></path>
+       <circle cx="108" cy="90" r="5.1" fill="var(--red)"></circle>
+       <path d="M113 90h18" stroke="var(--red)" stroke-width="1.3"></path><text x="135" y="95" class="lid-hour">6 Uhr</text></svg>
+       <p><b class="lid-mobile-hour">6 Uhr</b> Separater Drücker, nicht in der Krone<a class="inline-ref" href="#ta-ref6">[6]</a></p>
+       </figure>
+        </div>
+       </details>
+      </section>
+
+      <section class="arsa-section" id="ta-limits" aria-labelledby="ta-limits-heading">
+       <div class="section-head"><span class="section-id">03</span><h3 id="ta-limits-heading">Senkrechte Reihe und Dreieck</h3></div>
+       <div class="prose">
+        <p>2014 zeigte die Japan Braille Library die Ausstellung „Kazuo Honma und 50 Jahre Hilfsmittel für blinde Menschen“. Die vier hier verglichenen taktilen Armbanduhren aus der Schweiz sind im Ausstellungsverzeichnis aufgeführt. Alle vier haben bei 3, 6 und 9 Uhr jeweils zwei Punkte.<a class="inline-ref" href="#ta-ref7">[7]</a></p>
+        <p>Bei 12 Uhr zeigen die Fotos einen Unterschied. Bei GOTHAM, Hafis und ARLY stehen drei Punkte senkrecht untereinander. Nur bei der Damenuhr von ARSA bilden sie ein Dreieck: ein Punkt oben, zwei unten.</p>
+       </div>
+      </section>
+
+      <section class="arsa-section" id="ta-hand-shift" aria-labelledby="ta-sh04-title">
+       <div class="section-head"><span class="section-id">04</span><h3 id="ta-sh04-title">Wenn sich die Zeiger verstellen</h3></div>
+       <div class="arsa-observation">
+        <figure class="observation-photo">
+         <img id="ta-sh04-owned-dial" width="2457" height="2409" alt="Zifferblatt der ARSA aus der Sammlung. Der kurze Stundenzeiger zeigt nach links oben, der lange Minutenzeiger nach rechts oben und der Alarmzeiger mit den Kerben an der Spitze nach rechts unten." src={dial} />
+         <figcaption>Zifferblatt der ARSA aus der Sammlung. Links oben der Stundenzeiger, rechts oben der Minutenzeiger.<a class="inline-ref" href="#ta-ref1">[1]</a></figcaption>
+        </figure>
+
+        <div class="observation-prose">
+         <h4>Der Minutenzeiger der ARSA bewegte sich</h4>
+         <p>Beim Berühren des Stundenzeigers dieser Uhr änderte sich seine Stellung nicht. Der Minutenzeiger bewegte sich schon bei leichter Berührung. Beim Weiterdrehen des Minutenzeigers mit dem Finger rückte auch der Stundenzeiger vor.</p>
+         <p>Warum sich der Minutenzeiger so leicht bewegen lässt, ist ungeklärt.</p>
+        </div>
+       </div>
+
+      <div class="retention-records retention-history"><h4>Erfahrungen mit anderen Tastuhren</h4>
+      <p>2004 schrieb Anil Lewis im Mitteilungsblatt seines Verbands, er sei nach der Vorführung einer Tastuhr etwa zehn Minuten zu spät zu einer Vorstandssitzung gekommen. Da sich die Zeiger beim Vorführen verstellen können, empfiehlt er, die Uhrzeit vorher und nachher zu prüfen.<a class="inline-ref" href="#ta-ref32">[32]</a></p>
+      <p>Akihiro Hasegawa arbeitete bei Seiko an Tastuhren. In einem Gespräch erzählte er 2021, was ihm Nutzer berichtet hatten: Wer noch wenig Übung hat, kann beim Ertasten der Uhrzeit die Zeiger verstellen.<a class="inline-ref" href="#ta-ref35">[35]</a></p>
+      <p>Justin Harris erinnerte sich 2024 in einem Beitrag daran, wie er als Kind beim Versuch, die Uhrzeit zu ertasten, versehentlich die Zeiger verstellt hatte.<a class="inline-ref" href="#ta-ref33">[33]</a></p>
+      <p>2022, im Jahr nach dem Gespräch, meldete Seiko einen Mechanismus zum Patent an, bei dem Motoren die Zeiger beim Ablesen mit dem Finger bremsen. Das Patent wurde 2026 erteilt.<a class="inline-ref" href="#ta-ref11">[11]</a></p>
+      </div>
+       <section class="vf-comparison" aria-labelledby="va04-figure-title"><h4 id="va04-figure-title">Vier unterschiedliche Ansätze</h4><p class="vf-touch-key">Rot eingezeichnet sind die Zeiger und Kugeln, die man mit dem Finger berührt.</p>
+      <div class="vf-grid"><figure><header><span class="type">1959 · US-Patent</span><span class="f-title">Ferguson</span></header><div class="sketch"><svg viewBox="0 0 240 128" role="img" aria-label="Fergusons Entwurf im US-Patent. Auf der Vorderseite zeigt die äußere Kugel die Minuten an, die innere die Stunden."><circle cx="120" cy="64" r="50"></circle><circle class="thin" cx="120" cy="64" r="39"></circle><circle class="thin" cx="120" cy="64" r="23"></circle><circle class="dot" cx="146" cy="35" r="5"></circle><circle class="dot" cx="109" cy="84" r="5"></circle></svg></div><span class="f-hint">Kugeln auf dem Zifferblatt</span><figcaption class="figure-note">Zwei Kugeln folgen durch Magnetkraft den Zeigern, die sich unter der Platte drehen. Die äußere zeigt die Minuten an, die innere die Stunden. Verschiebt man sie mit dem Finger, kehren sie an ihren Platz zurück.<a class="inline-ref" href="#ta-ref9">[9]</a></figcaption></figure>
+      <figure><header><span class="type">1960 · Produkt</span><span class="f-title">Shine</span></header><div class="sketch"><svg viewBox="0 0 240 128" role="img" aria-label="Shine: Auf dem Zifferblatt ertastet man den Stunden- und den Minutenzeiger."><circle cx="120" cy="64" r="49"></circle><circle cx="120" cy="64" r="3"></circle><path class="a" d="M120 64L98 51m22 13 18-27"></path></svg></div><span class="f-hint">Zeiger ertasten</span><figcaption class="figure-note">Die Kraft der Zugfeder wirkt immer in derselben Richtung auf das Zahnrad, auf dem der Minutenzeiger sitzt. So wackelt der Zeiger weniger.<a class="inline-ref" href="#ta-ref10">[10]</a></figcaption></figure>
+      <figure><header><span class="type">2014 · Produkt<a class="inline-ref" href="#ta-ref26">[26]</a></span><span class="f-title">Bradley</span></header><div class="sketch"><svg viewBox="0 0 240 128" role="img" aria-label="Bradley: Die Kugel vorn zeigt die Minuten an, die Kugel an der Seite die Stunden."><circle cx="73" cy="62" r="46"></circle><circle class="thin" cx="73" cy="62" r="36"></circle><circle class="dot" cx="98" cy="36" r="5"></circle><rect x="134" y="45" width="86" height="35" rx="6"></rect><path class="thin" d="M141 62h71"></path><circle class="dot" cx="180" cy="62" r="5"></circle></svg></div><span class="f-hint">Kugeln vorn und seitlich</span><figcaption class="figure-note">Vorn liest man die Minuten ab, an der Seite die Stunden. Hat sich eine Kugel verschoben, genügt ein Schütteln des Handgelenks, damit sie an ihren Platz zurückkehrt.<a class="inline-ref" href="#ta-ref25">[25]</a></figcaption></figure>
+      <figure><header><span class="type">2026 · Patent erteilt</span><span class="f-title">Seiko Watch</span></header><div class="sketch"><svg viewBox="0 0 240 128" role="img" aria-label="Patent von Seiko Watch. Motoren bremsen die Zeiger."><circle cx="67" cy="64" r="38"></circle><path class="a" d="M67 64 48 48m19 16 14-20"></path><circle cx="67" cy="64" r="3"></circle><path class="thin" d="M106 64H148m-10-8 10 8-10 8"></path><rect x="153" y="40" width="60" height="48" rx="9"></rect><circle cx="183" cy="64" r="13"></circle><path class="thin" d="M183 45a20 20 0 0 1 17 9m-7-4 8 5 1-8"></path></svg></div><span class="f-hint">Zeiger ertasten</span><figcaption class="figure-note">Nähert sich der Finger dem Zifferblatt, bremsen Motoren die Zeiger.<a class="inline-ref" href="#ta-ref11">[11]</a></figcaption></figure></div>
+      <dl class="vf-mobile-notes"><div><dt>Ferguson</dt><dd>Zwei Kugeln folgen durch Magnetkraft den Zeigern, die sich unter der Platte drehen. Die äußere zeigt die Minuten an, die innere die Stunden. Verschiebt man sie mit dem Finger, kehren sie an ihren Platz zurück.<a class="inline-ref" href="#ta-ref9">[9]</a></dd></div>
+      <div><dt>Shine</dt><dd>Die Kraft der Zugfeder wirkt immer in derselben Richtung auf das Zahnrad, auf dem der Minutenzeiger sitzt. So wackelt der Zeiger weniger.<a class="inline-ref" href="#ta-ref10">[10]</a></dd></div>
+      <div><dt>Bradley</dt><dd>Vorn liest man die Minuten ab, an der Seite die Stunden. Hat sich eine Kugel verschoben, genügt ein Schütteln des Handgelenks, damit sie an ihren Platz zurückkehrt.<a class="inline-ref" href="#ta-ref25">[25]</a></dd></div>
+      <div><dt>Seiko Watch</dt><dd>Nähert sich der Finger dem Zifferblatt, bremsen Motoren die Zeiger.<a class="inline-ref" href="#ta-ref11">[11]</a></dd></div></dl></section>
+      </section>
+      <details class="sources" id="ta-sources">
+      <summary>Quellen zu den Fotos aus der Sammlung und den Vergleichsbeispielen</summary>
+      <ol>
+      <li id="ta-ref1" value="1" data-source-number="1"><a href={parentPath} target="_blank" rel="noopener">VINTAGE ALARM: „ARSA BLIND ALARM“</a><span class="subtle">Foto 03 „Tastbare Zeiger und Zifferblatt“ und Foto 02 „Geöffneter Vorderdeckel“ zeigen dieselbe Uhr. Anhand dieser beiden Aufnahmen wurden Zahl und Anordnung der Tastpunkte an den Stundenmarkierungen bestimmt.</span></li>
+      <li id="ta-ref2" value="2" data-source-number="2"><a href="https://citizen.jp/locus/product/019.html" target="_blank" rel="noopener">Citizen Watch: Historische Modelle, „Shine“</a><span class="subtle">Zweizeigeruhr mit Handaufzug, Kaliber 9120, im Dezember 1960 auf den Markt gekommen. Als Vorlage diente das Foto des Herstellers mit den Markierungen bei 12, 3, 6 und 9 Uhr. Die Zeichnung zeigt nur die Zahl und Ausrichtung der Punkte, nicht ihre genaue Höhe oder Lage und auch nicht die Markierungen dazwischen.</span></li>
+      <li id="ta-ref3" value="3" data-source-number="3"><a href="https://www.seikowatches.com/jp-ja/news/20201028-2" target="_blank" rel="noopener">Seiko Watch: Pressemitteilung vom 28. Oktober 2020</a><span class="subtle">1966 brachte Seiko seine erste taktile Armbanduhr auf den Markt. Die Zeichnung unterscheidet die stabförmigen Markierungen von den runden Punkten dazwischen. Sie gibt weder die genaue Zahl und Lage dieser Punkte noch den Querschnitt der Erhebungen wieder. Zur Überarbeitung der Tastuhren schreibt Seiko, im September 2020 seien fünf Modelle erschienen, bei denen man Stundenzeiger, Minutenzeiger und Markierungen direkt berührt.</span></li>
+      <li id="ta-ref4" value="4" data-source-number="4"><a href="https://citizen.jp/touchtimewatch/index.html" target="_blank" rel="noopener">Citizen Watch: „Die Uhr, an der man die Zeit ertastet“</a><span class="subtle">Der Hersteller beschreibt die Dreiecke bei 12, 3, 6 und 9 Uhr und den Pfeil auf dem Stundenzeiger der AC2200-55E.</span></li>
+      <li id="ta-ref5" value="5" data-source-number="5">Michael Philip Horlbeck, <i>The Alarm Wristwatch</i>, Schiffer, 2007, S. 222–223.<span class="subtle">Die Angaben zur Breite der Zeiger und zu den Erhebungen an der Spitze stammen aus diesem Buch. Das für die Ausstellung 1964 in Lausanne bestimmte Exemplar trägt keine Enicar-Signatur. Horlbeck schreibt es Enicar zu.</span></li>
+      <li id="ta-ref6" value="6" data-source-number="6">Leonhard Beitl, <i>Alarm am Arm</i>, 2009, S. 91, Abb. 1 / S. 74, Abb. 5.<span class="subtle">Vorderansicht der BEAT mit Bildunterschrift sowie ein Prototyp von A. Schild. Beide sind taktile Armbanduhren mit Alarm.</span></li>
+      <li id="ta-ref7" value="7" data-source-number="7">Japan Braille Library: Verzeichnis zur Ausstellung „Kazuo Honma und 50 Jahre Hilfsmittel für blinde Menschen“ (2014), <a href="https://www.nittento.or.jp/images/files/news/youguten_pamphlet_2014.pdf#page=12" target="_blank" rel="noopener">Druckseite 10, Nr. 2-46</a>, <a href="https://www.nittento.or.jp/images/files/news/youguten_pamphlet_2014.pdf#page=13" target="_blank" rel="noopener">Druckseite 11, Nr. 2-47 bis 2-49</a></li>
+      <li id="ta-ref8" value="8" data-source-number="8">Leonhard Beitl, <i>Alarm am Arm</i>, 2009, S. 153, Abb. 5.<span class="subtle">Abgebildet ist eine Enicar von etwa 1957. Der Drücker zum Öffnen des Vorderdeckels sitzt in der Krone bei 4 Uhr. Die Uhr hat erhabene Punkte und tastbare Zeiger, aber keinen Sekundenzeiger. Die Skizze zeigt nur die Lage des Drückers.</span></li>
+      <li id="ta-ref9" value="9" data-source-number="9"><a href="https://patents.google.com/patent/US2915874A/en" target="_blank" rel="noopener">Edgar A. Ferguson Jr., <i>Tactile Indicators</i>, US2915874A</a><span class="subtle">Angemeldet am 26. August 1957, US-Patent erteilt am 8. Dezember 1959. In Abb. 2 zeigt die äußere Kugel (14) die Minuten, die innere (16) die Stunden an. Ob die Uhr in den Handel kam, ist nicht belegt.</span></li>
+      <li id="ta-ref10" value="10" data-source-number="10"><a href="https://www.design.citizenwatch-global.com/article/items/20240330-83" target="_blank" rel="noopener">CITIZEN DESIGN: „Ein Zifferblatt, das sich mit Augen und Fingern gut ablesen lässt“</a><span class="subtle">25. März 2024, Einleitung und Abschnitt „ENGINEER’S EYE“. Ein Mechanismus verringert das Wackeln der Zeiger, ein anderer schützt vor Schäden bei starkem Druck. Die Zeichnung zeigt die Zeiger, die man berührt.</span></li>
+      <li id="ta-ref11" value="11" data-source-number="11">Zum Vergleich: <a href="https://patents.google.com/patent/JP7898948B2/ja#claims" target="_blank" rel="noopener">Seiko Watch Corporation: „Uhr“, japanisches Patent Nr. 7898948</a><span class="subtle">Mechanismus zum Abbremsen der Zeiger. Angemeldet am 14. Juni 2022, Patent 2026 erteilt.</span></li>
+
+      <li id="ta-ref19" value="19" data-source-number="19"><a href="https://uhrforum.de/attachments/p1050911a-jpg.800227/" target="_blank" rel="noopener">UhrForum, „Vintage Armbandwecker – zeigt sie in Bild und Ton“, Beitrag Nr. 152: Foto mit geöffnetem Vorderdeckel</a><span class="subtle">BEAT mit weißem Zifferblatt. An der Spitze des dritten Zeigers ist ein rotes Dreieck zu sehen. Es handelt sich um eine andere Uhr als die im Buch abgebildete BEAT mit blauem Zifferblatt. Wie gut sich das Dreieck ertasten ließ, geht aus dem Foto nicht hervor.</span></li>
+
+      <li id="ta-ref25" value="25" data-source-number="25"><a href="https://www.eone-time.com/pages/the-timepiece" target="_blank" rel="noopener">Eone: „How the Bradley Works“</a><span class="subtle">Die Minuten liest man vorn ab, die Stunden an der Seite. Hat sich eine Kugel verschoben, bringt man sie durch Schütteln des Handgelenks wieder an ihren Platz.</span></li>
+      <li id="ta-ref26" value="26" data-source-number="26"><a href="https://www.eone-time.com/blogs/intouch/welcome-to-eone-intouch" target="_blank" rel="noopener">Eone: „Welcome to InTouch“</a><span class="subtle">Der Hersteller nennt 2014 als Jahr der Markteinführung. Über die Vorbestellungen von 2013 berichtet der Entwickler in einem Beitrag.</span></li>
+      <li id="ta-ref32" value="32" data-source-number="32"><a href="https://nfb.org/sites/default/files/images/nfb/publications/bm/bm04/bm0408/bm040803.htm" target="_blank" rel="noopener">Anil Lewis, „Federationists Feeling Peachy Keen in Atlanta“, <i>Braille Monitor</i></a><span class="subtle">Mitteilungsblatt der National Federation of the Blind, Ausgabe August/September 2004. Lewis beschreibt, wie er den Unterschied zwischen einer sprechenden Uhr und einer Tastuhr vorführte.</span></li>
+      <li id="ta-ref33" value="33" data-source-number="33"><a href="https://www.applevis.com/forum/smart-home-tech-gadgets/what-smart-watch-should-i-purchase-other-apple-one#comment-170502" target="_blank" rel="noopener">Justin Harris, „Braille watches“, AppleVis</a><span class="subtle">Beitrag vom 9. Juni 2024 über die Tastuhr, die Harris als Kind benutzte.</span></li>
+      <li id="ta-ref35" value="35" data-source-number="35"><a href="https://by.seiko-design.com/stories/barrierfree/" target="_blank" rel="noopener">by Seiko Design: „Wie gestaltet man eine barrierefreie Uhr, die den Menschen gerecht wird, die sie tragen?“</a><span class="subtle">26. Februar 2021. Akihiro Hasegawa, der bei Seiko an Tastuhren arbeitete, berichtet von Rückmeldungen zum ungewollten Verstellen der Zeiger.</span></li></ol>
+      </details>
+      </section>
+      <footer class="shell arsa-end">
+        <a class="arsa-back" href={parentPath}>← Zurück zum Hauptartikel über die ARSA Blind Alarm</a>
+      </footer>
+    </main>
+  </body>
+</html>
+
+<script is:inline>
+  (() => {
+    const root = document.getElementById('tactile-comparison');
+    const sources = document.getElementById('ta-sources');
+    if (!root || !sources) return;
+
+    // Reveal the source before the browser follows the fragment, including direct links.
+    function openSource() {
+      if (!/^#(?:ta-sources|ta-ref[1-9][0-9]*)$/.test(location.hash)) return;
+      const target = document.getElementById(location.hash.slice(1));
+      if (!target || !sources.contains(target)) return;
+      sources.open = true;
+      requestAnimationFrame(() => target.scrollIntoView({ block: 'start' }));
+    }
+    document.querySelectorAll('a[href^="#ta-ref"],a[href="#ta-sources"]').forEach(link => {
+      link.addEventListener('click', () => { sources.open = true; });
+    });
+    window.addEventListener('hashchange', openSource);
+    openSource();
+
+    // Keep all four positions readable by default, including touch and scriptless views.
+    const box = root.querySelector('#ta-compare');
+    const macro = box?.querySelector('#ta-macro');
+    const mount = box?.querySelector('.choose');
+    if (!macro || !mount || !window.matchMedia) return;
+    const desktop = window.matchMedia('screen and (min-width: 900px) and (hover: hover) and (pointer: fine)');
+    if (!desktop.addEventListener) return;
+    const rows = [...macro.querySelectorAll('.ta-spot')];
+    if (rows.map(row => row.dataset.spot).join(',') !== '12,3,6,9') return;
+    const controls = document.createElement('div');
+    controls.className = 'selectors';
+    controls.setAttribute('role', 'group');
+    controls.setAttribute('aria-label', 'Position für den Vergleich');
+    const buttons = rows.map(row => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.dataset.hour = row.dataset.spot;
+      button.textContent = row.querySelector('h4').textContent;
+      button.setAttribute('aria-controls', macro.id);
+      button.addEventListener('click', () => show(button.dataset.hour));
+      controls.appendChild(button);
+      return button;
+    });
+
+    function show(hour) {
+      rows.forEach(row => row.toggleAttribute('data-visible', row.dataset.spot === hour));
+      buttons.forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.hour === hour)));
+      root.querySelectorAll('[data-mark-hour]').forEach(mark => {
+        mark.dataset.current = String(mark.dataset.markHour === hour);
+      });
+    }
+
+    function fit() {
+      controls.remove();
+      box.removeAttribute('data-ready');
+      macro.removeAttribute('aria-live');
+      show(null);
+      if (!desktop.matches) return;
+      // Keep controls detached until the four positions respond; leave 12 selected.
+      for (const i of [1, 2, 3, 0]) {
+        buttons[i].click();
+        if (!rows[i].hasAttribute('data-visible') || buttons[i].getAttribute('aria-pressed') !== 'true') return;
+      }
+      macro.setAttribute('aria-live', 'polite');
+      mount.appendChild(controls);
+      box.setAttribute('data-ready', '');
+    }
+    desktop.addEventListener('change', fit);
+    fit();
+  })();
+</script>
+
+<style is:global>
+
+html[lang=de] .arsa-tactile {--sans: "Inter", "Helvetica Neue", Arial, sans-serif;--serif: Georgia, "Times New Roman", serif;line-height:1.58;line-break:auto;text-wrap:pretty;}
+html[lang=de] .proto-owner-title h1 {font-size:clamp(2rem,5.5vw,4.5rem);line-height:1.09;letter-spacing:-.025em}
+html[lang=de] .arsa-tactile :is(.fit-note,.words,.hand-intro,.alarm-tip-section>p,.observation-prose p,.retention-history p,.figure-note){line-height:1.56!important; line-break:auto!important; overflow-wrap:break-word!important}
+html[lang=de] .arsa-tactile :is(.alarm-tip figcaption strong,.f-title,.f-hint,.type,.detail-label),html[lang=de] .proto-owner-index a strong{white-space:normal!important;line-height:1.25!important;overflow-wrap:normal!important;word-break:normal;hyphens:auto;text-wrap:balance}
+html[lang=de] .arsa-tactile :is(.kind,.brandhead,.detail-label,.photo-link){letter-spacing:0}
+html[lang=de] .arsa-tactile :is(.kind,.photo-link){padding-inline:2px}
+html[lang=de] .arsa-tactile .kind{min-height:2.15em;display:inline-grid;align-items:center;padding-inline:.5em}
+html[lang=de] .arsa-tactile .lens+figcaption .era{margin-bottom:.3em;}
+html[lang=de] .arsa-tactile :is(.alarm-tip figcaption span,.lid-card p,.lid-card figcaption span){overflow-wrap:break-word;hyphens:auto}
+html[lang=de] .arsa-tactile a.inline-ref{white-space:nowrap;letter-spacing:0}
+html[lang=de] .arsa-tactile .later-example{margin-top:1.3em;border-top:1px solid var(--line);padding-top:1em;}
+html[lang=de] .arsa-tactile .subtle{line-height:1.52;}
+html[lang=de] .arsa-tactile .retention-history p{max-width:42em!important}
+html[lang=de] #ta-compare .fit-note{min-height:0}
+html[lang=de] #ta-hand-shift .vf-mobile-notes dt {min-width:0;hyphens:auto;white-space:normal;}
+html[lang=de] .proto-owner-index a {height:auto;white-space:normal;}
+@media (max-width:760px) {
+html[lang=de] .proto-owner-index>.shell {grid-template-columns:repeat(2,minmax(0,1fr))!important}
+html[lang=de] .proto-owner-index a:last-child{grid-column:1/-1;}
+html[lang=de] .arsa-tactile .kind{font-size:clamp(10px,2.8vw,12px);letter-spacing:-.02em;padding:3px}
+html[lang=de] .arsa-tactile .detail-label{font-size:clamp(12px,3.45vw,15px);letter-spacing:-.025em}
+html[lang=de] .arsa-tactile .alarm-tip figcaption span{font-size:11px;}
+html[lang=de] .arsa-tactile .lid-card figcaption span, html[lang=de] .arsa-tactile .lid-card p {font-size:12px}
+}
+@media (max-width:365px){
+html[lang=de] .arsa-tactile .kind{padding:3px 0;font-size:9px;width:100%}
+html[lang=de] .arsa-tactile .detail-label{font-size:11.8px;}
+html[lang=de] .arsa-tactile .photo-link{font-size:10px;letter-spacing:-.02em}
+}
+
+</style>
