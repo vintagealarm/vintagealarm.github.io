@@ -108,6 +108,8 @@ deepDive:
       - "12"
   - number: "04"
     title: 同じ目的への、別々の答え
+    linkLabel: 別録「指で読む腕時計」を見る
+    linkUrl: https://vintagealarm.github.io/arsa-blind-alarm/tactile-dials/
     paragraphs:
       - 『Alarm am Arm』には、ARSA以外にもEnicar、BEAT / Friedli-Frères、A. Schild自身のAS1475
         Blind

@@ -204,6 +204,43 @@ const germanHowTheyRingHtml = fs.existsSync(path.join(dist, 'de/how-they-ring/in
 const sitemap = fs.existsSync(path.join(dist, 'sitemap.xml'))
   ? fs.readFileSync(path.join(dist, 'sitemap.xml'), 'utf8')
   : '';
+// Japanese-only ARSA appendix: this is a child of the WATCH, not the RESEARCH release.
+const appendixRoute = 'arsa-blind-alarm/tactile-dials/';
+const appendixUrl = 'https://vintagealarm.github.io/' + appendixRoute;
+const appendixFile = path.join(dist, appendixRoute, 'index.html');
+if (arsaPublished !== fs.existsSync(appendixFile) || arsaPublished !== sitemap.includes(appendixUrl)) {
+  failures.push('ARSA appendix: output / sitemap out of sync with parent WATCH');
+}
+for (const lang of ['en', 'de']) {
+  if (fs.existsSync(path.join(dist, lang, appendixRoute, 'index.html')) || sitemap.includes('/' + lang + '/' + appendixRoute)) {
+    failures.push('ARSA appendix: unapproved locale ' + lang);
+  }
+}
+if (arsaPublished && fs.existsSync(appendixFile)) {
+  const appendix = fs.readFileSync(appendixFile, 'utf8');
+  const parent = fs.readFileSync(path.join(dist, 'arsa-blind-alarm/index.html'), 'utf8');
+  const chapter = parent.split('同じ目的への、別々の答え').pop().split('</details>')[0];
+  if (!chapter.includes('href="' + appendixUrl + '"') || !chapter.includes('target="_blank"')) {
+    failures.push('ARSA appendix: missing link in Japanese DEEP DIVE 04');
+  }
+  if ((appendix.match(/class="arsa-back" href="\/arsa-blind-alarm\/"/g) || []).length !== 2) {
+    failures.push('ARSA appendix: missing return link');
+  }
+  const refs = [...appendix.matchAll(/id="ta-ref(\d+)"/g)].map(match => match[1]);
+  if (refs.join() !== '1,2,3,4,5,6,7,8,9,10,11,19,25,26,32,33,35' ||
+      refs.some(id => !appendix.includes('href="#ta-ref' + id + '"'))) {
+    failures.push('ARSA appendix: missing source or citation');
+  }
+  const positions = [...appendix.matchAll(/data-spot="(\d+)"/g)].map(match => match[1]);
+  const mechanisms = [...appendix.matchAll(/class="f-title">([^<]+)/g)].map(match => match[1].trim());
+  if (positions.join() !== '12,3,6,9' || mechanisms.join() !== 'Ferguson,シャイン,Bradley,セイコーウオッチ') {
+    failures.push('ARSA appendix: missing static position or mechanism');
+  }
+  if (/data-owner-id=|file:\/\/|\/review-media\/|data:image\/|ta-ref34\b/.test(appendix)) {
+    failures.push('ARSA appendix: private asset, editor marker or withdrawn source');
+  }
+}
+
 const ownersDirectory = JSON.parse(fs.readFileSync(path.join(root, 'src/data/owners-directory.json'), 'utf8'));
 const researchSettings = JSON.parse(fs.readFileSync(path.join(root, 'src/data/research-settings.json'), 'utf8'));
 const howTheyRingRelease = JSON.parse(fs.readFileSync(path.join(root, 'src/data/how-they-ring-settings.json'), 'utf8'));
