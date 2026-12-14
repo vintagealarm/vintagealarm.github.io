@@ -2551,3 +2551,27 @@ Listen to the actual recordings on HOW THEY RING — link in bio.
 - Across the two distinct posts: **1,425 displays, 24 likes, 2 replies, at least 2 reposts and at least 1 bookmark**. These are sums of displayed counters, not distinct people; observation times and post ages differ. Unknown counters are not zero. No causal attribution of views to the new appendix or VA visits.
 - Related public pages: [指で読む腕時計](https://vintagealarm.github.io/arsa-blind-alarm/tactile-dials/) and [ARSA WATCH](https://vintagealarm.github.io/arsa-blind-alarm/). Neither post's clickable URL is confirmed. No changes to Instagram strategy, published-copy, Insights, research conclusions or public article.
 - Status: OBSERVED, two posts confirmed by user and timestamp evidence; no matched-age performance comparison or strategy change.
+
+## 2026-12-14 12:51 JST — Instagram 17-post profile and grid observation
+
+### Evidence / scope
+- Origin: USER_SCREENSHOT, `IMG_3688.webp` (709×1536, 97,362 bytes, SHA-256 `28000ac44a291a5ec3efe820b7f929de086ac71e40372be21efcec99718687e9`); device clock 12:51, date inferred from same-day 2026-12-14 conversation. Exact independent capture timestamp unavailable. TEMP_FETCHED; no public upload or verified durable private copy.
+- Account: `vintagealarm` / display name `VintageAlarm` / **17 posts / 164 followers / 119 following**.
+- Dashboard: 「過去30日間に2,299回閲覧されました。」 — exact displayed 30-day account views, not lifetime post views, unique viewers or VA visits.
+- Bio unchanged from 2026-10-10 observation: `I have a thing for mechanical alarm watches. 🔔 / Vintage watches that buzz, ring & rattle. / Photos, sounds and way too much digging.`
+- Displayed external link (truncated): `vintagealarm.github.io/en/how-they-rin...`; existing canonical destination remains English HOW THEY RING. Visible interest label: Alarm watch.
+
+### Grid — six visible tile counters
+| Position | Visible thumbnail / likely existing content | Views displayed | Evidence boundary |
+| --- | --- | ---: | --- |
+| R1C1 | CYMA front, pinned (consistent with first CYMA Reel) | 1,969 | Thumbnail-based match; exact post ID not visible |
+| R1C2 | Basis Alarm front, pinned (consistent with first Basis Reel) | 1.4万 | Rounded display; not exact 14,000 |
+| R1C3 | CYMA movement (consistent with December timing-wheel Reel IG-CYM-004) | 1,499 | Thumbnail-based match |
+| R2C1 | Basis Alarm front (consistent with winding-stop Reel IG-BAS-003) | 4,337 | Thumbnail-based match |
+| R2C2 | Citizen-like dial, hand at crown | 2,179 | Exact post ID not independently established |
+| R2C3 | CYMA on wrist outdoors | 1,410 | Exact post ID not independently established |
+
+- Only six visible tiles recorded; remaining eleven not observed. No extrapolation to all 17 latest post views. Grid counters are lifetime displayed values, not matched-age full Insights. Preserve the prior individual Insights snapshots; do not overwrite or synthesize missing metrics.
+- Compared with 2026-10-10 00:31 JST profile snapshot (10 posts / 96 followers / 71 following, dashboard approx 34,000): **+7 net posts, +68 net followers (+70.8%), +48 net following**. Elapsed 65 days 12h20m by displayed device times. Current rolling 30-day views 2,299 vs prior rounded 34,000 (approx -93.2%); different rolling windows, no inference about the exact reason, gross follower additions, retention or distribution algorithm.
+- Compared with 2026-09-27 21:21 JST baseline (2 posts / 10 followers / 38 following), net follower count increased by 154 (16.4× baseline). Do not equate following count changes with follower acquisition.
+- No new publication copy, individual Insights, profile clicks, website arrivals or current post IDs supplied. No strategy change or new assignment. Account/grid observation follows existing 2026-10-10 operations-log precedent.
