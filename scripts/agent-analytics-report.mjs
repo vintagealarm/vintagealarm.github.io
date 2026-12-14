@@ -3,6 +3,9 @@
 // AI URLs. This is intentionally a PUBLIC aggregate report in a public repo.
 import { analyticsResponse } from "../cloudflare/analytics-dashboard/worker.js";
 import { buildAgentAnalyticsReport } from "../cloudflare/analytics-dashboard/agent-analytics-report.js";
+import { TRACKED_PAGE_NAMES, X_PROFILE_TRACKING } from "../cloudflare/analytics-dashboard/profile-worker.js";
+
+const allowedPages = new Set([...Object.keys(TRACKED_PAGE_NAMES), X_PROFILE_TRACKING.path]);
 
 const env = {
   CF_API_TOKEN: process.env.CLOUDFLARE_API_TOKEN || "",
@@ -30,7 +33,7 @@ for (const range of windows) {
     throw new Error("Cloudflare GraphQL refused " + range + " analytics with status " + response.status);
   }
   const payload = await response.json();
-  const report = buildAgentAnalyticsReport(payload, range);
+  const report = buildAgentAnalyticsReport(payload, range, allowedPages);
   if (report.integrityStatus === "FAIL") {
     throw new Error("Analytics integrity FAIL in " + range + "; refuse to publish report");
   }

@@ -1,6 +1,6 @@
 import { cymaResearchPreviewResponse } from "./cyma-research-preview.js";
 import { buildDiscoveryShare } from "./discovery-share.js";
-import { operationalInstagramBreakdown } from "./agent-analytics-report.js";
+import { operationalInstagramBreakdown, reconcileVisitChannels, summarizeUnknownLandings } from "./agent-analytics-report.js";
 import { isUnsampledArchiveSnapshot, planEffectiveArchive, ARCHIVE_DAY_MS, ARCHIVE_MAX_SLICE_MS } from "./analytics-archive.js";
 const GRAPHQL_ENDPOINT = "https://api.cloudflare.com/client/v4/graphql";
 const DEFAULT_HOST = "vintagealarm.github.io";
@@ -909,10 +909,16 @@ export function mergePeriodData(parts) {
     countries: { dimensions: ["countryName"], limit: 100 },
     devices: { dimensions: ["deviceType"], limit: 30 },
   };
+  const grouped = Object.fromEntries(
+    Object.entries(groupSpecs).map(([field, spec]) => [
+      field, mergeGroupedRows(accounts, field, spec.dimensions, spec.limit),
+    ]),
+  );
   const completeness = Object.fromEntries(
     Object.entries(groupSpecs).map(([field, spec]) => [
       field,
-      accounts.every((account) => (account?.[field] || []).length < spec.limit),
+      grouped[field].length < spec.limit && accounts.every((account) =>
+        account?.completeness?.[field] !== false && (account?.[field] || []).length < spec.limit),
     ]),
   );
 
@@ -924,14 +930,7 @@ export function mergePeriodData(parts) {
           sum: { visits: totals.reduce((sum, row) => sum + Number(row?.sum?.visits || 0), 0) },
           avg: { sampleInterval: Math.max(1, ...totals.map((row) => Number(row?.avg?.sampleInterval || 1))) },
         }],
-        pages: mergeGroupedRows(accounts, "pages", groupSpecs.pages.dimensions, groupSpecs.pages.limit),
-        channels: mergeGroupedRows(accounts, "channels", groupSpecs.channels.dimensions, groupSpecs.channels.limit),
-        referers: mergeGroupedRows(accounts, "referers", groupSpecs.referers.dimensions, groupSpecs.referers.limit),
-        flowSummary: mergeGroupedRows(accounts, "flowSummary", groupSpecs.flowSummary.dimensions, groupSpecs.flowSummary.limit),
-        flows: mergeGroupedRows(accounts, "flows", groupSpecs.flows.dimensions, groupSpecs.flows.limit),
-        entries: mergeGroupedRows(accounts, "entries", groupSpecs.entries.dimensions, groupSpecs.entries.limit),
-        countries: mergeGroupedRows(accounts, "countries", groupSpecs.countries.dimensions, groupSpecs.countries.limit),
-        devices: mergeGroupedRows(accounts, "devices", groupSpecs.devices.dimensions, groupSpecs.devices.limit),
+        ...grouped,
         completeness,
       }],
     },
@@ -2218,6 +2217,30 @@ function render(data){
   if(!reportingChannels.some(x=>x.name==="Instagram")) reportingChannels.push({
     name:"Instagram",visits:Number(rawFbChannel.visits||0),pageviews:Number(rawFbChannel.pageviews||0)
   });
+  const reconcile = (${reconcileVisitChannels.toString()});
+  const unknownLandings = (${summarizeUnknownLandings.toString()})(c);
+  const classifiedVisits = reportingChannels.reduce((sum,row)=>sum+Number(row.visits||0),0);
+  const channelAudit = reconcile(c, classifiedVisits);
+  const auditLabels = {MATCH:"一致",MISMATCH:"差あり",SAMPLED_MISMATCH:"推計で差あり",PARTIAL:"一部のみ",UNKNOWN_COVERAGE:"完全性未確認",UNKNOWN_SAMPLING:"計測条件未確認",UNAVAILABLE:"取得できず"};
+  const renderedCount = value=>value===null?"—":n(value);
+  const deltaCount = channelAudit.totalMinusIncludedVisits;
+  const auditGap = deltaCount===null?"—":(deltaCount>0?"+":"")+n(deltaCount);
+  const unknownShare = channelAudit.status==="MATCH" && channelAudit.sampled!==null && c.visits>0 && unknownLandings.visits!==null
+    ? (100*unknownLandings.visits/c.visits).toFixed(1)+"%" : "—";
+  const remainingLandings = unknownLandings.observedVisits===null ? null : unknownLandings.observedVisits-unknownLandings.shownVisits;
+  const attributionAudit =
+    '<section id="attribution-audit" class="card flow" aria-labelledby="attribution-audit-title">'+
+    '<div class="section-head"><div class="section-title" id="attribution-audit-title">参照元不明の入口</div><span>選択中の期間 · 新旧ホスト合算 · 訪問数</span></div>'+
+    '<div class="path">全訪問 '+n(c.visits)+' ／ 分類の合計 '+renderedCount(channelAudit.includedVisits)+' ／ 差 '+auditGap+
+    '（'+esc(auditLabels[channelAudit.status])+(channelAudit.sampled===true?'・推計':'')+'）</div>'+
+    '<p>直接・参照元不明：<strong>'+renderedCount(unknownLandings.visits)+'</strong> ／ 全訪問に対する割合 <strong>'+unknownShare+'</strong>'+
+    (channelAudit.sampled===true?'（推計）':'')+'。参照元が記録されなかった訪問も含みます。直打ちやブックマークだけではありません。</p>'+
+    (unknownLandings.rows.length?'<table><thead><tr><th scope="col">参照元不明の着地先（記録分の上位8件）</th><th scope="col" class="num">訪問</th></tr></thead><tbody>'+
+    unknownLandings.rows.map(row=>'<tr><td><strong>'+esc(row.name)+'</strong><span class="path">'+esc(row.path)+'</span></td><td class="num">'+n(row.visits)+'</td></tr>').join("")+
+    (remainingLandings>0?'<tr><td>ほかの入口ページ</td><td class="num">'+n(remainingLandings)+'</td></tr>':'')+'</tbody></table>'
+    :'<p class="path">'+(unknownLandings.status==="MATCH"&&unknownLandings.visits===0?'この期間は対象の訪問がありません。':'表示できる入口の内訳はありません。')+'</p>')+
+    '<div class="path">入口の内訳 '+renderedCount(unknownLandings.observedVisits)+' ／ 不明の分類 '+renderedCount(unknownLandings.visits)+
+    '（'+esc(auditLabels[unknownLandings.status])+(unknownLandings.sampled===true?'・推計':'')+'）。合わない分の流入元は推定しません。</div></section>';
   const reportingTrend=trend.map(x=>({...x,instagramOperational:Number(x.instagram||0)+Number(x.facebook||0)}));
   const reportingSnsEntries=c.snsEntries?{...c.snsEntries,pages:(c.snsEntries.pages||[]).map(p=>({
     ...p,values:{...p.values,Instagram:Number(p.values?.Instagram||0)+Number(p.values?.Facebook||0),Facebook:0}
@@ -2243,7 +2266,7 @@ function render(data){
     : '';
   const trafficSeries=[{key:"pageviews",label:"Page views",color:COLORS.pageviews},{key:"visits",label:"Visits",color:COLORS.visits}];
   const hostSeries=[{key:"newVisits",label:"NEW · "+data.host,color:COLORS.newHost},{key:"legacyVisits",label:"OLD · "+(legacy.host||HOST_MIGRATION.oldHost),color:COLORS.legacyHost}];
-  const acquisitionSeries=[{key:"x",label:"X",color:COLORS.X},{key:"youtube",label:"YouTube",color:COLORS.YouTube},{key:"search",label:"Search",color:COLORS.Search},{key:"direct",label:"Direct",color:COLORS.Direct},{key:"instagramOperational",label:"Instagram (IG + FB)",color:channelColor("Instagram")},{key:"otherSns",label:"Other SNS",color:channelColor("Other SNS")}];
+  const acquisitionSeries=[{key:"x",label:"X",color:COLORS.X},{key:"youtube",label:"YouTube",color:COLORS.YouTube},{key:"search",label:"Search",color:COLORS.Search},{key:"direct",label:"Direct / Unknown",color:COLORS.Direct},{key:"instagramOperational",label:"Instagram (IG + FB)",color:channelColor("Instagram")},{key:"otherSns",label:"Other SNS",color:channelColor("Other SNS")}];
   const availability=data.availability||{};
   const availabilityNote=availability.rangeClipped
     ? '<section class="card low-sample"><strong>RANGE CLIPPED</strong><span>計測開始前は集計せず '+esc(new Date(availability.availableFrom).toLocaleString("ja-JP"))+' から表示</span></section>'
@@ -2256,6 +2279,7 @@ function render(data){
       '<div class="host-block"><span class="path">NEW · '+esc(data.host)+'</span><strong>'+n(nc.visits)+' visits</strong><div class="delta">'+n(nc.pageviews)+' page views · '+(c.visits?((nc.visits/c.visits)*100).toFixed(0):0)+'%</div></div>'+
       '<div class="host-block"><span class="path">OLD · '+esc(legacy.host||HOST_MIGRATION.oldHost)+'</span><strong>'+n(lc.visits)+' visits</strong><div class="delta">'+n(lc.pageviews)+' page views · '+(c.visits?((lc.visits/c.visits)*100).toFixed(0):0)+'%</div></div>'+
     '</div></section>'+
+    attributionAudit+
     eventIndex(campaigns)+
     bucketComparison(trend)+
     '<section class="card kpi"><div class="label">TOTAL VISITS</div><div class="value">'+n(c.visits)+'</div>'+compareDelta(c.visits,p.visits)+'</section>'+
@@ -2276,7 +2300,7 @@ function render(data){
     '<section class="card pages"><div class="section-head"><div class="section-title">PAGES</div><span>'+n(c.pages.length)+' paths</span></div><table><thead><tr><th>PAGE</th><th class="num">PV</th><th class="num">ENTRY VISITS</th></tr></thead><tbody>'+
       c.pages.slice(0,20).map(x=>'<tr><td><strong>'+esc(x.name)+'</strong>'+(!x.mapped?'<span class="flag">UNMAPPED</span>':'')+'<span class="path">'+esc(x.path)+'</span></td><td class="num">'+n(x.pageviews)+'</td><td class="num">'+n(x.visits)+'</td></tr>').join("")+
     '</tbody></table></section>'+
-    '<section class="card channels"><div class="section-head"><div class="section-title">CHANNELS / PV</div></div>'+rows(c.channels,10)+'</section>'+
+    '<section class="card channels"><div class="section-head"><div class="section-title">CHANNELS / PV</div></div>'+rows(c.channels,c.channels.length)+'</section>'+
     '<details class="card drawer raw"><summary><span>LEGACY HOST DETAILS</span><span class="drawer-meta">'+esc(legacy.host||HOST_MIGRATION.oldHost)+' · 別計測</span></summary><div class="drawer-content detail-grid">'+
       '<section class="card pages"><div class="section-head"><div class="section-title">OLD HOST PAGES</div><span>'+n(lc.pages.length)+' paths</span></div><table><thead><tr><th>PAGE</th><th class="num">PV</th><th class="num">ENTRY VISITS</th></tr></thead><tbody>'+lc.pages.slice(0,20).map(x=>'<tr><td><strong>'+esc(x.name)+'</strong><span class="path">'+esc(x.path)+'</span></td><td class="num">'+n(x.pageviews)+'</td><td class="num">'+n(x.visits)+'</td></tr>').join("")+'</tbody></table></section>'+
       '<section class="card channels"><div class="section-head"><div class="section-title">OLD HOST CHANNELS / PV</div></div>'+rows(lc.channels,10)+'</section>'+
@@ -2286,7 +2310,7 @@ function render(data){
     (migrationFlows.length?'<section class="card flow"><div class="section-head"><div class="section-title">HOST MIGRATION</div><span>旧・新ホスト間の遷移</span></div><table><thead><tr><th>FROM</th><th></th><th>TO</th><th class="num">PV</th><th class="num">VISITS</th></tr></thead><tbody>'+flowRows(migrationFlowDetails,true)+'</tbody></table></section>':'')+
     '<section class="card flow"><div class="section-head"><div class="section-title">SITE FLOW</div><span>同一ホスト内の内部遷移</span></div><table><thead><tr><th>FROM</th><th></th><th>TO</th><th class="num">PV</th><th class="num">VISITS</th></tr></thead><tbody>'+flowRows(internalFlowDetails,true)+'</tbody></table></section>'+
     '<section class="card referrers"><div class="section-head"><div class="section-title">REFERRERS</div><span>raw host</span></div><table><thead><tr><th>HOST</th><th class="num">PV</th><th class="num">ENTRY VISITS</th></tr></thead><tbody>'+
-      c.referrers.slice(0,20).map(x=>'<tr><td><strong>'+esc(x.host||"(Direct)")+'</strong>'+(x.path?'<span class="path">'+esc(x.path)+'</span>':'')+'</td><td class="num">'+n(x.pageviews)+'</td><td class="num">'+n(x.visits)+'</td></tr>').join("")+
+      c.referrers.slice(0,20).map(x=>'<tr><td><strong>'+esc(x.host||"Direct / Unknown")+'</strong>'+(x.path?'<span class="path">'+esc(x.path)+'</span>':'')+'</td><td class="num">'+n(x.pageviews)+'</td><td class="num">'+n(x.visits)+'</td></tr>').join("")+
     '</tbody></table></section>'+
     '<section class="card half"><div class="section-head"><div class="section-title">COUNTRIES</div></div>'+rows(c.countries,10)+'</section>'+
     '<section class="card half"><div class="section-head"><div class="section-title">DEVICES</div></div>'+rows(c.devices,10)+'</section>'+

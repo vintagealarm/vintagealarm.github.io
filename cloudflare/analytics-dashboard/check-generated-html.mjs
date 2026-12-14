@@ -508,7 +508,15 @@ for(const range of ['24h','7d','30d','all']){
       {name:'Facebook',visits:2,pageviews:2},
       {name:'Direct / Unknown',visits:3,pageviews:3}
     ],
-    flowSummary:[],flows:[],referrers:[],countries:[],devices:[],sampling:{},completeness:{},
+    flowSummary:[
+      {channel:"Direct / Unknown",destinationPath:"/en/how-they-ring/",destinationName:"Sound",visits:1},
+      {channel:"Direct / Unknown",destinationPath:"/en/how-they-ring/",destinationName:"Sound",visits:1},
+      {channel:"Direct / Unknown",destinationPath:"/x/",destinationName:"X profile path",visits:1},
+      {channel:"X",destinationPath:"/x/",destinationName:"X profile path",visits:2},
+      {channel:"Internal Navigation",destinationPath:"/internal-only/",visits:8}
+    ],
+    flows:[],referrers:[],countries:[],devices:[],
+    sampling:{total:1,channels:1,flowSummary:1},completeness:{channels:true,flowSummary:true},
     integrity:{status:'PASS'},
     snsEntries:{total:3,complete:true,pages:[{
       name:'Sound',path:'/en/how-they-ring/',total:3,
@@ -528,6 +536,11 @@ for(const range of ['24h','7d','30d','all']){
   const htmlOut=domNodes.get('content').innerHTML;
   assert.ok(htmlOut.includes('TOTAL + HOST BREAKDOWN')&&htmlOut.includes('TRAFFIC MIX'),
     range+' must display dashboard KPI and traffic panels');
+  const box=htmlOut.split('id="attribution-audit"')[1]?.split('</section>')[0];
+  assert.ok(box&&box.includes('参照元不明の入口')&&box.includes('50.0%'),range+' must report the verified unknown share');
+  assert.ok(box.includes('Sound')&&box.includes('/x/')&&box.includes('一致'),range+' must show destination rows and audited channel equality');
+  assert.ok(!box.includes('/internal-only/'),range+' must not misclassify internal navigation as unknown');
+  assert.ok(uiState.acquisition.series.some(x=>x.key==='direct'&&x.label==='Direct / Unknown'));
   assert.ok(htmlOut.includes('3 visits (IG raw 1 + FB raw 2)'),
     range+' must display user-confirmed Instagram operational total');
   assert.equal(uiState.mix.find(x=>x.name==='Instagram')?.visits,3,
