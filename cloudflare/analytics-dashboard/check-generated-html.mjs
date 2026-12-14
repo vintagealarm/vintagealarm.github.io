@@ -622,6 +622,8 @@ assert.match(foldedSns,/<strong>TOP<.*OWNER'S NOTES.*SOURCES/s);
 assert.match(foldedSns,/Cyma OWNER'S NOTE/);
 assert.equal((foldedSns.match(/class="sns-row"/g)||[]).length,snsPeriod.snsEntries.pages.length-2);
 assert.deepEqual(snsPeriod,snsSnapshot);
+const mergedIg={...snsPeriod,channels:snsPeriod.channels.map(x=>x.name==='Facebook'?{...x,name:'Instagram'}:x)};
+assert.match(snsCard(mergedIg),/data-zero-sns/,'IG and FB share one reporting channel');
 const onlyZero=snsPeriod.snsEntries.pages.find(row=>row.name==='TOP');
 const noHits={...snsPeriod,visits:0,pageviews:0,channels:[],flowSummary:[],snsEntries:{pages:[onlyZero],total:0,complete:true}};
 assert.match(snsCard(noHits),/判別できたSNS入口 0件.*data-zero-sns/s);
@@ -631,6 +633,11 @@ for(const bad of [null,{pages:[],total:0}, {pages:null,total:0}]){
   assert.match(snsCard({...snsPeriod,snsEntries:bad}),/取得できません/);
 }
 for(const [overrides,availability] of [
+  // The same grand total can conceal opposite errors between SNS channels.
+  [{channels:snsPeriod.channels.map(x=>x.name==='X'?{...x,name:'Other SNS'}:x)}],
+  [{flowSummary:snsPeriod.flowSummary.map(x=>x.channel==='Facebook'?{...x,channel:'X'}:x)}],
+  [{snsEntries:{...snsPeriod.snsEntries,pages:snsPeriod.snsEntries.pages.map(x=>
+    x.name==='X Profile'?{...x,values:{...x.values,X:5,'Other SNS':1}}:x)}}],
   [{channels:[{name:'Direct / Unknown',visits:10,pageviews:10}]}],
   [{flowSummary:[snsVisits('/x/','Direct / Unknown',10)]}],
   [{quality:'SAMPLED / ESTIMATE',sampleInterval:10}],

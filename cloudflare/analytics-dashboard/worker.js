@@ -2312,16 +2312,18 @@ function render(data){
     '<div class="path">入口の内訳 '+renderedCount(unknownLandings.observedVisits)+' ／ 不明の分類 '+renderedCount(unknownLandings.visits)+
     '（'+esc(auditLabels[unknownLandings.status])+(unknownLandings.sampled===true?'・推計':'')+'）。合わない分の流入元は推定しません。</div></section>';
   const reportingTrend=trend.map(x=>({...x,instagramOperational:Number(x.instagram||0)+Number(x.facebook||0)}));
-  // Mapped SNS destinations also depend on structural flows. Do not present
-  // a missing entry as a measured zero if the independent counts disagree.
-  const snsTotal=(rows,key)=>rows.reduce((sum,r)=>sum+
-    (["X","Instagram","Facebook","Other SNS"].includes(r[key])?r.visits:0),0);
-  const exactSns=exactFlows&&exactChannels&&c.completeness?.entries===true&&c.sampling?.entries===1&&
-    c.snsEntries?.total===snsTotal(c.channels,"name")&&c.snsEntries.total===snsTotal(rawStructuralFlows,"channel");
   const reportingSnsEntries=Array.isArray(c.snsEntries?.pages)?{...c.snsEntries,pages:c.snsEntries.pages.map(p=>({
     ...p,values:{...p?.values,Instagram:nonnegativeInt(p?.values?.Instagram)&&nonnegativeInt(p?.values?.Facebook)
       ?p.values.Instagram+p.values.Facebook:null,Facebook:0}
   }))}:null;
+  // Equal grand totals can conceal opposing errors across channels.
+  const exactSns=exactFlows&&exactChannels&&c.completeness?.entries===true&&c.sampling?.entries===1&&
+    reportingSnsEntries!==null&&["X","Instagram","Other SNS"].every(channel=>{
+      const matches=value=>value===channel||(channel==="Instagram"&&value==="Facebook");
+      const visits=(rows,key)=>rows.reduce((sum,row)=>sum+(matches(row[key])?row.visits:0),0);
+      const landed=reportingSnsEntries.pages.reduce((sum,p)=>sum+p.values[channel],0);
+      return landed===visits(c.channels,"name")&&landed===visits(rawStructuralFlows,"channel");
+    });
   const archiveQualityNote=Number(archiveCoverage.eligibleHostDays||0)>0
     ? '<section class="card low-sample"><strong>HISTORICAL ARCHIVE</strong><span>非サンプリングで期限内保存した期間: '+
       n(archiveCoverage.archivedHostDays||0)+' / '+n(archiveCoverage.eligibleHostDays)+
