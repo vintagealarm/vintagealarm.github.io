@@ -592,3 +592,71 @@ for(const [each,availability] of [
   assert.doesNotMatch(html,/<details class="zero-routes" data-zero-channels>/,'unverified completeness may not fold');
   assert.match(html,/data-channel-zero-unverified/);
 }
+
+// Exercise the SNS card after production URL mapping and IG+FB merging.
+// The channel test above stubs this renderer and cannot catch missing folds.
+const { patchPeriod } = await import('./profile-worker.js');
+vm.runInContext(snsSource,renderSandbox,{filename:'generated-sns-rows.js'});
+const snsVisits=(destinationPath,channel,visits)=>({destinationPath,channel,visits,pageviews:visits});
+const snsPeriod=patchPeriod({
+  ...cleanRouteCurrent,visits:10,pageviews:10,
+  sampling:{...cleanRouteCurrent.sampling,entries:1},
+  completeness:{...cleanRouteCurrent.completeness,entries:true},
+  channels:[['X',6],['Facebook',3],['Instagram',1]].map(([name,visits])=>({name,visits,pageviews:visits})),
+  flowSummary:[snsVisits('/x/','X',6),snsVisits('/how-they-ring/','Facebook',3),snsVisits('/how-they-ring/','Instagram',1)],
+  snsEntries:{total:10,complete:true,pages:[{path:'other',name:'Other pages',total:10,
+    values:{X:6,Instagram:1,Facebook:3,'Other SNS':0}}]},
+});
+function snsCard(period,availability){
+  return renderedRoutes(period,availability).split('SNS → SITE ENTRY</div>')[1].split('</section>')[0];
+}
+const snsSnapshot=structuredClone(snsPeriod);
+const mappedSns=snsCard(snsPeriod);
+const [expandedSns,foldedSns]=mappedSns.split('<details');
+assert.equal((mappedSns.match(/<details/g)||[]).length,1);
+assert.match(foldedSns,/^ class="zero-routes" data-zero-sns><summary>/,'closed on first render');
+assert.equal((expandedSns.match(/class="sns-row"/g)||[]).length,2);
+assert.match(expandedSns,/X Profile.*6件.*How They Ring.*4件.*Instagram 4/s);
+assert.doesNotMatch(expandedSns,/SOURCES|OWNER'S NOTES|<strong>TOP<|Facebook/);
+assert.match(foldedSns,/<strong>TOP<.*OWNER'S NOTES.*SOURCES/s);
+assert.match(foldedSns,/Cyma OWNER'S NOTE/);
+assert.equal((foldedSns.match(/class="sns-row"/g)||[]).length,snsPeriod.snsEntries.pages.length-2);
+assert.deepEqual(snsPeriod,snsSnapshot);
+const mergedIg={...snsPeriod,channels:snsPeriod.channels.map(x=>x.name==='Facebook'?{...x,name:'Instagram'}:x)};
+assert.match(snsCard(mergedIg),/data-zero-sns/,'IG and FB share one reporting channel');
+const onlyZero=snsPeriod.snsEntries.pages.find(row=>row.name==='TOP');
+const noHits={...snsPeriod,visits:0,pageviews:0,channels:[],flowSummary:[],snsEntries:{pages:[onlyZero],total:0,complete:true}};
+assert.match(snsCard(noHits),/判別できたSNS入口 0件.*data-zero-sns/s);
+assert.doesNotMatch(snsCard({...snsPeriod,snsEntries:{...snsPeriod.snsEntries,
+  pages:snsPeriod.snsEntries.pages.filter(p=>p.total>0)}}),/<details/);
+for(const bad of [null,{pages:[],total:0}, {pages:null,total:0}]){
+  assert.match(snsCard({...snsPeriod,snsEntries:bad}),/取得できません/);
+}
+for(const [overrides,availability] of [
+  // The same grand total can conceal opposite errors between SNS channels.
+  [{channels:snsPeriod.channels.map(x=>x.name==='X'?{...x,name:'Other SNS'}:x)}],
+  [{flowSummary:snsPeriod.flowSummary.map(x=>x.channel==='Facebook'?{...x,channel:'X'}:x)}],
+  [{snsEntries:{...snsPeriod.snsEntries,pages:snsPeriod.snsEntries.pages.map(x=>
+    x.name==='X Profile'?{...x,values:{...x.values,X:5,'Other SNS':1}}:x)}}],
+  [{channels:[{name:'Direct / Unknown',visits:10,pageviews:10}]}],
+  [{flowSummary:[snsVisits('/x/','Direct / Unknown',10)]}],
+  [{quality:'SAMPLED / ESTIMATE',sampleInterval:10}],
+  [{sampling:{...snsPeriod.sampling,entries:2}}],
+  [{sampling:{...snsPeriod.sampling,flowSummary:2}}],
+  [{completeness:{...snsPeriod.completeness,entries:false}}],
+  [{completeness:{...snsPeriod.completeness,flowSummary:false}}],
+  [{snsEntries:{...snsPeriod.snsEntries,complete:false}}],
+  [{snsEntries:{...snsPeriod.snsEntries,total:42}}],
+  [{},{rangeClipped:true}],
+]){
+  const card=snsCard({...snsPeriod,...overrides},availability);
+  assert.match(card.split('<details')[0],/X Profile.*How They Ring/s);
+  assert.match(card,/<details class="zero-routes" data-unverified-sns><summary>/);
+  assert.doesNotMatch(card.split('<details')[1],/>0件|data-zero-sns/);
+}
+for(const bad of [null,'0',-1,NaN]){
+  const invalid={...onlyZero,values:{...onlyZero.values,Instagram:bad}};
+  const partial=snsCard({...noHits,snsEntries:{...noHits.snsEntries,pages:[invalid]}});
+  assert.match(partial,/未確認/);
+  assert.doesNotMatch(partial,/data-zero-sns|>0件|判別できたSNS入口 0件/);
+}
