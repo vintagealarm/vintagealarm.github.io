@@ -565,7 +565,9 @@ if (howTheyRingRelease.productionPublished) {
     for (const { publicId, audio } of reversedPierceRecordings) {
       const target = html.split(`id="listen-${publicId}"`)[1]?.split('</div>')[0] ?? '';
       const mode = publicId === 'pierce-wecker' ? 'WECKER' : 'SIGNAL';
-      if (!target.includes(`<p>${mode} / `) || !target.includes(`src="/audio/alarms/${audio}"`)) {
+      const actualMode = target.match(/<p(?:\s[^>]*)?>\s*(WECKER|SIGNAL)\s*\//)?.[1];
+      const actualAudio = target.match(/<audio\b[^>]*\ssrc="([^"]+)"/)?.[1];
+      if (actualMode !== mode || actualAudio !== `/audio/alarms/${audio}`) {
         failures.push(`HOW THEY RING ${langPrefix}: Pierce share target ${publicId} does not match its mode and recording`);
       }
     }
