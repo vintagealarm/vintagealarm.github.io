@@ -152,14 +152,21 @@ Distinctive research and primary routes:
   https://vintagealarm.github.io/arsa-blind-alarm/tactile-dials/
   English: https://vintagealarm.github.io/en/arsa-blind-alarm/tactile-dials/
   Deutsch: https://vintagealarm.github.io/de/arsa-blind-alarm/tactile-dials/
-- HOW THEY RING — six owned alarm wristwatches compared by actual recordings and broad ringing mechanism (GONG / CASEBACK); Pierce Duofon includes separate WECKER / SIGNAL recordings:
+- HOW THEY RING — compare recordings of owned alarm wristwatches by broad mechanism (GONG / CASEBACK). The listening room lists the models and recordings currently available; Pierce Duofon has separate WECKER and SIGNAL recordings:
   https://vintagealarm.github.io/how-they-ring/
+  English: https://vintagealarm.github.io/en/how-they-ring/
+  Deutsch: https://vintagealarm.github.io/de/how-they-ring/
 - CYMA Time-O-Vox Chronomètre research — 17 surviving examples compared by dial marking, adjustment marking, movement-number band, case/ref and source, plus archive inquiries:
   https://vintagealarm.github.io/cyma-time-o-vox/chronometre/
   English: https://vintagealarm.github.io/en/cyma-time-o-vox/chronometre/
   Deutsch: https://vintagealarm.github.io/de/cyma-time-o-vox/chronometre/
 - WITTNAUER Cal.10WA — owner specimen plus unresolved source conflict around Longines / 10S / AS1200 lineage and comparison with Swiss patent CH304088A:
   https://vintagealarm.github.io/wittnauer-10wa/
+
+Research index (published studies, not previews):
+- https://vintagealarm.github.io/research/
+- https://vintagealarm.github.io/en/research/
+- https://vintagealarm.github.io/de/research/
 
 Primary sections:
 - https://vintagealarm.github.io/history/
