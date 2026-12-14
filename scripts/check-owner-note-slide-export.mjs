@@ -40,6 +40,9 @@ const expectedSlides = new Map([
   ['basis-alarm-ja', 'basis_slide'],
   ['basis-alarm-en', 'basis_en_slide'],
   ['basis-alarm-de', 'basis_de_slide'],
+  ['arsa-blind-alarm-ja', 'arsa_ja_slide'],
+  ['arsa-blind-alarm-en', 'arsa_en_slide'],
+  ['arsa-blind-alarm-de', 'arsa_de_slide'],
   ['citizen-alarm-ja', 'citizen_slide'],
   ['citizen-alarm-en', 'citizen_en_slide'],
   ['citizen-alarm-de', 'citizen_de_slide'],
@@ -55,7 +58,7 @@ const expectedSlides = new Map([
 ]);
 
 if (manifest.slides.length !== expectedSlides.size) {
-  fail('manifest must contain the current 18 JA/EN/DE slides');
+  fail('manifest must contain the current 21 JA/EN/DE slides');
 }
 const actualByKey = new Map(manifest.slides.map((slide) => [slide.key, slide]));
 for (const [key, objectId] of expectedSlides) {
@@ -64,6 +67,7 @@ for (const [key, objectId] of expectedSlides) {
     fail('manifest is missing ' + key);
     continue;
   }
+  if (slide.key !== slide.watch + '-' + slide.language || slide.fileName !== key + '.png') fail(key + ' has a mismatched watch, language or filename');
   if (slide.objectId !== objectId) fail(key + ' objectId drifted from current Google Slides reality');
 }
 
@@ -73,7 +77,7 @@ for (const slide of manifest.slides) {
   set.add(slide.language);
   languagesByWatch.set(slide.watch, set);
 }
-if (languagesByWatch.size !== 6) fail('manifest must cover six current WATCHes');
+if (languagesByWatch.size !== 7) fail('manifest must cover seven current WATCHes');
 for (const [watch, languages] of languagesByWatch) {
   if (['ja', 'en', 'de'].some((lang) => !languages.has(lang))) {
     fail(watch + ' does not have JA/EN/DE export entries');
@@ -111,5 +115,5 @@ requireText(readme, 'GOOGLE_SERVICE_ACCOUNT_JSON', 'export README auth');
 requireText(state, 'tools/owner-note-slides/README.md', 'PROJECT_STATE exporter pointer');
 
 if (!process.exitCode) {
-  console.log('OWNER\'S NOTE slide export check passed: canonical private deck, 18 JA/EN/DE slide IDs, exact 1600x2233 PNG contract, workflow and runtime pointers are aligned.');
+  console.log('OWNER\'S NOTE slide export check passed: canonical deck, 21 JA/EN/DE slide IDs, exact 1600x2233 PNG contract, workflow and runtime pointers are aligned.');
 }

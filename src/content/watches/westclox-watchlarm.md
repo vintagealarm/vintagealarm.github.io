@@ -7,7 +7,7 @@ model: WATCHLARM
 catch:
   - 0石腕時計の劇的ビフォーアフター。
 ownersNote:
-  image: /images/westclox-watchlarm/owners-note-ja-20261011.png
+  image: /images/westclox-watchlarm/owners-note-ja-20261214.png
   lead:
     - 0石腕時計の劇的ビフォーアフター。
     - 石はいらない。

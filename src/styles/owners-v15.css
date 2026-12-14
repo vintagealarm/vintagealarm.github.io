@@ -10,7 +10,7 @@
 .owners-v15 .owners-grid>.section{padding:24px 0 36px;border-top:1px solid var(--rule);min-width:0}
 .owners-v15 .owners-grid .eyebrow,.owners-v15 .owners-grid h2{display:block;margin:0 0 20px;font:500 14px/1.5 var(--sans);letter-spacing:.12em;text-wrap:wrap}
 .owners-v15 #owners-note{scroll-margin-top:24px}.owners-v15 .note-link{background:transparent;border:1px solid var(--rule)}.owners-v15 .note-image-stack img{height:auto;object-fit:contain}
-.owners-v15 .zoom{background:var(--paper);border-color:var(--rule);border-radius:0;width:36px;height:36px;font-size:20px;bottom:8px;right:8px}
+.owners-v15 .zoom{background:var(--paper);border-color:var(--rule);border-radius:0;width:36px;height:36px;font-size:20px;top:-45px;bottom:auto;right:8px}
 .owners-v15 .specs div{padding:12px 0;grid-template-columns:108px minmax(0,1fr);gap:18px}.owners-v15 .specs dt{font-size:14px}.owners-v15 .specs dd{font-size:16px;line-height:1.75}
 .owners-v15 .section{padding-block:42px;border-color:var(--rule)}.owners-v15 h2{font:500 28px/1.6 var(--jp);letter-spacing:0;margin-bottom:22px}
 .owners-v15 details,.owners-v15 details:last-child{border-color:var(--rule)}.owners-v15 summary{font-size:16px;min-height:58px;padding:16px 0;line-height:1.65}

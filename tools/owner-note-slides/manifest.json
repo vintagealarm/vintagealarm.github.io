@@ -52,6 +52,27 @@
       "fileName": "basis-alarm-de.png"
     },
     {
+      "key": "arsa-blind-alarm-ja",
+      "watch": "arsa-blind-alarm",
+      "language": "ja",
+      "objectId": "arsa_ja_slide",
+      "fileName": "arsa-blind-alarm-ja.png"
+    },
+    {
+      "key": "arsa-blind-alarm-en",
+      "watch": "arsa-blind-alarm",
+      "language": "en",
+      "objectId": "arsa_en_slide",
+      "fileName": "arsa-blind-alarm-en.png"
+    },
+    {
+      "key": "arsa-blind-alarm-de",
+      "watch": "arsa-blind-alarm",
+      "language": "de",
+      "objectId": "arsa_de_slide",
+      "fileName": "arsa-blind-alarm-de.png"
+    },
+    {
       "key": "citizen-alarm-ja",
       "watch": "citizen-alarm",
       "language": "ja",

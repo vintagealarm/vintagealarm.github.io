@@ -132,7 +132,7 @@ for (let attempt = 1; attempt <= 12; attempt += 1) {
       const localizedPreview = await get(`preview/watch/arsa-blind-alarm/${locale}/`);
       if (!localizedPreview.ok) failures.push(`ARSA ${locale} owner preview unavailable: HTTP ${localizedPreview.status}`);
       if (localizedPreview.ok && !localizedPreview.text.includes('noindex,nofollow,noarchive')) failures.push(`ARSA ${locale} owner preview lost noindex`);
-      if (localizedPreview.ok && !localizedPreview.text.includes(`/images/arsa-blind-alarm/owners-note-${locale}-20261019.png`)) failures.push(`ARSA ${locale} owner preview lost localized image`);
+      if (localizedPreview.ok && !localizedPreview.text.includes(`/images/arsa-blind-alarm/owners-note-${locale}-20261214.png`)) failures.push(`ARSA ${locale} owner preview lost localized image`);
       const rel = `${locale}/arsa-blind-alarm/`;
       const page = await get(rel);
       if (page.ok) failures.push(`${rel}: unpublished ARSA WATCH publicly accessible`);
@@ -140,9 +140,9 @@ for (let attempt = 1; attempt <= 12; attempt += 1) {
     }
   } else {
     for (const [locale, rel, image] of [
-      ['ja', 'arsa-blind-alarm/', 'owners-note-ja-20261019.png'],
-      ['en', 'en/arsa-blind-alarm/', 'owners-note-en-20261019.png'],
-      ['de', 'de/arsa-blind-alarm/', 'owners-note-de-20261019.png']
+      ['ja', 'arsa-blind-alarm/', 'owners-note-ja-20261214.png'],
+      ['en', 'en/arsa-blind-alarm/', 'owners-note-en-20261214.png'],
+      ['de', 'de/arsa-blind-alarm/', 'owners-note-de-20261214.png']
     ]) {
       const page = await get(rel);
       if (!page.ok) failures.push(`${rel}: published ARSA WATCH HTTP ${page.status}`);
@@ -176,7 +176,7 @@ for (let attempt = 1; attempt <= 12; attempt += 1) {
         failures.push(`research/${slug}: HTTP ${research.status}`);
         continue;
       }
-      for (const marker of ['RESEARCH', 'ARSA BLIND ALARM', 'ちなみに、麻酔針は出ない。', '/images/arsa-blind-alarm/owners-note-ja-20261019.png']) {
+      for (const marker of ['RESEARCH', 'ARSA BLIND ALARM', 'ちなみに、麻酔針は出ない。', '/images/arsa-blind-alarm/owners-note-ja-20261214.png']) {
         if (!research.text.includes(marker)) failures.push(`research/${slug}: copied source marker missing: ${marker}`);
       }
       if (!research.text.includes(researchUrl)) failures.push(`research/${slug}: canonical URL missing`);
