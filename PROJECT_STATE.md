@@ -74,7 +74,7 @@ VINTAGE ALARMは、機械式アラーム腕時計の歴史・実機・音・一�
 - WATCH末尾「次の一本」の正本は `src/data/watch-recommendations.ts`
 - WATCH研究メタデータ / 修正履歴の正本は `src/data/watch-research/` と `src/data/watch-research.ts`
 - 公開済みの別録を案内するRESEARCH索引は `/research/`、`/en/research/`、`/de/research/` で公開。CYMAとARSAの既存記事に案内し、記事のURLは変えない。
-- 上記の索引とは別に、旧「調査中の個体」枠は [`research-settings.json`](src/data/research-settings.json) の `published: false` で非公開。`locales: ["ja"]` は旧枠の設定で、索引の公開言語には適用しない。通常のARSA WATCHはJA `/arsa-blind-alarm/`、EN `/en/arsa-blind-alarm/`、DE `/de/arsa-blind-alarm/` で公開。`src/content/watches/arsa-blind-alarm.md` の `published: true` が3言語共通release gateで、EN / DE本文は `src/data/watch-locales/arsa-en.json` / `arsa-de.json` のPages CMS編集データを参照。3言語プレビューは `noindex,nofollow,noarchive`・sitemap外。本編04の別録は日英独で公開。
+- 上記の索引とは別に、旧「調査中の個体」枠は [`research-settings.json`](src/data/research-settings.json) の `published: false` で非公開。「RESEARCH公開対象は日本語のみ」は旧枠の `locales: ["ja"]` のことで、索引の公開言語には適用しない。通常のARSA WATCHはJA `/arsa-blind-alarm/`、EN `/en/arsa-blind-alarm/`、DE `/de/arsa-blind-alarm/` で公開。`src/content/watches/arsa-blind-alarm.md` の `published: true` が3言語共通release gateで、EN / DE本文は `src/data/watch-locales/arsa-en.json` / `arsa-de.json` のPages CMS編集データを参照。3言語プレビューは `noindex,nofollow,noarchive`・sitemap外。本編04の別録は日英独で公開。
 - 視聴者画面には制作・編集・公開状態のメタ説明を出さない。認証付きプレビューも同様で、保護は認証と `noindex` で行う
 - HOW THEY RING上段の代表機はHISTORY正本の著名機を使う。現行の所有・掲載個体一覧を代表機として転記しない
 - HOW THEY RINGの現行分類は **GONG / CASEBACK の2種類だけ**。詳細機構を第三・第四カテゴリへ増やさない。
