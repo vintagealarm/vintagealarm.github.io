@@ -256,7 +256,7 @@ Canonical research: `research/ARSA_BLIND_ALARM_RESEARCH_MAP.md`, `research/ARSA_
 
 | ID | Angle / asset | IG state | Other social | Media | Verify | Role | Source |
 |---|---|---|---|---|---|---|---|
-| ARS-01 | Opening front cover → touching dial and hands (handling taboo reversed) → tactile-watch background → alarm function; physical specimen video | USED | X_PARTIAL_OPENING_TOUCH_2026-12-14 | READY_EXISTING | READY_FROM_WATCH | POSTED_ASSET | User IMG_3131.mp4 and published opening IMG_3132.jpeg; research ARSA ledger |
+| ARS-01 | Opening front cover → touching dial and hands (handling taboo reversed) → tactile-watch background → alarm function; physical specimen video | USED | X_PARTIAL_OPENING_TOUCH_2026-12-14 (09:20); X_OWNER_NOTE_IMAGE_2026-12-14 (07:20) | READY_EXISTING | READY_FROM_WATCH | POSTED_ASSET | User IMG_3131.mp4 and published opening IMG_3132.jpeg; research ARSA ledger |
 
 ## 4. 共同棚卸し状態 / Content Assignment Registry
 

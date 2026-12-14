@@ -2515,11 +2515,26 @@ Listen to the actual recordings on HOW THEY RING — link in bio.
 - **Discovery / funnel:** Reels tab 73.7% + Explore 17.2% = 90.9%; profile accesses / views = 7 / 1318 = approximately 0.53%. Canonical path Reel → profile → English HOW THEY RING → WATCH / OWNER'S NOTE / research. Actual VA referrals and bio-link clicks not reconciled.
 - **Interpretation / next test:** Favorable return-post observation despite reported deceleration; further real-mechanism content is a test candidate, not a new adopted strategy. No causal algorithm claim or policy change.
 
-## 2026-12-14 10:59 JST — X / ARSA Blind Alarm and tactile-dial appendix launch-day observation
+## 2026-12-14 10:58–10:59 JST — X / ARSA launch-day, two distinct published posts (corrected)
 
-- **Evidence:** User confirmed posting and supplied two X UI screenshots, `IMG_3686.webp` and `IMG_3687.webp`, device clock 10:59 JST, dated 2026-12-14 by the visible post timestamp and user context. The latter shows a post dated **2026-12-14 09:20 JST** with an ARSA OWNER'S NOTE image (operation guide and NOTE visible). Elapsed **1h39m**. Post permalink, post ID, posting account handle and full main-post caption not visible; not independently retrieved. Do not substitute the site's URL for the X permalink.
-- **Observed on the 09:20 post (IMG_3687):** 516 displays/views (X public counter, not unique viewers), 10 likes, 1 reply, 1 bookmark; repost count not displayed, share count unknown. Visible reply text: “Very nice!” (UI relative age 1 hour; exact reply time unknown). No link clicks, audience demographics, impressions-to-visit attribution or VA entry visits established.
-- **Visible additional ARSA post copy (IMG_3686; exact post ID, publication time and counters unknown; supplied together, but exact thread relationship not visible):**
+**Correction / provenance:** User explicitly clarified that there are **two posts**, then supplied IMG_3684.png and IMG_3685.png in addition to IMG_3686.webp and IMG_3687.webp. Supersedes the combined observation in commit 58a625491b41681defb125f2e060ee325f057672; all prior observed metrics retained. Local observation keys below are not platform post IDs.
+
+### X-ARS-20261214-0720 — Seiko patent / tactile hand displacement
+
+- Published: 2026-12-14 07:20 JST. Observed: **10:58 JST**, elapsed **3h38m**.
+- Evidence: `IMG_3684.png` (visible caption and full OWNER'S NOTE artwork) and `IMG_3685.png` (timestamp, counters and reply), both device clock 10:58. Actual screenshots; permalink/account handle not visible. Full visible caption:
+
+> こいつについてまとめているのだけれど、針が動く問題で、seikoが面白い特許を取っていることを知った。
+> 文字盤に指が近づいたら、モーター制御でブレーキをかけて針のズレを抑えるとかなんとか。
+
+- Media: Japanese ARSA OWNER'S NOTE image, including open cover, introductory copy, operation guide and NOTE. No extra hashtag or link visible in caption. Patent discussed: [JP7898948B2](https://patents.google.com/patent/JP7898948B2/ja) (related VA appendix research; not a claim that the X post contains this link). No claim of commercialization.
+- Counters: **909 displays, 14 likes, 2 reposts, 1 reply**; bookmark count not displayed, shares/clicks unknown. Visible reply: 「解説に突っ込んでみる　コナンかっ 😁」, relative age 59 minutes; reply itself displays 1 like. Exact reply timestamp unknown.
+- Screenshot identification: IMG_3684.png, 1179×2556, 901200 bytes, SHA-256 674d22635e77bb816cc760aec76ad5b03b50a429b4aa9439c6f7eb88fba42263; IMG_3685.png, 1179×2556, 898786 bytes, SHA-256 9a787b26d0057e2185e28407e9542d72839892e7ebf39b55ddf7f105421095aa. TEMP_FETCHED; no public screenshot upload or verified durable private copy.
+
+### X-ARS-20261214-0920 — Owner's specimen / research motivation
+
+- Published: 2026-12-14 09:20 JST. Observed: **10:59 JST**, elapsed **1h39m**.
+- Evidence: `IMG_3686.webp` and `IMG_3687.webp` supplied for the second post; user clarified two posts, and the added screenshots independently establish the distinct 07:20 post. Full visible text from IMG_3686:
 
 > ちなみに所持個体はこうなっていたからずっと調べている🤔
 > 各社めっちゃ頑張って問題解決してると考えると,,,,
@@ -2527,6 +2542,12 @@ Listen to the actual recordings on HOW THEY RING — link in bio.
 > なお、販売者は知らんっとのこと。
 > まあマイナーすぎてそうだわな。
 
-- **Visible media:** IMG_3686 shows an open-front ARSA on the wrist with a finger at the dial/hands. Still screenshot only; motion, contact force and whether the hand moves cannot be independently measured from it. IMG_3687 shows the existing OWNER'S NOTE layout. ARS-01 opening/touching angle has explicit partial X use; keep Instagram state unchanged. Do not infer reuse of the same original video, full OWNER'S NOTE post caption or complete thread.
-- **Context:** Public Japanese appendix [指で読む腕時計](https://vintagealarm.github.io/arsa-blind-alarm/tactile-dials/) launched 2026-12-14; related [ARSA WATCH](https://vintagealarm.github.io/arsa-blind-alarm/). User's hypothesis about generic movement / tactile resistance and seller's reported lack of knowledge are not established technical facts; research evidence and limits recorded in ARSA ledger. No assumption that the post contains a clickable appendix URL or that the reaction resulted in site visits.
-- **Status:** OBSERVED / no strategy change. Snapshot only, no comparison at matched age. Screenshot originals were inspected in temporary conversation runtime; no raw screenshot uploaded to the public repo, durable private image custody not verified.
+- Media: IMG_3686 shows the owner's open-front ARSA on the wrist with a finger near/over the dial and hands. Still screenshot alone cannot verify motion, contact force or whether a hand moves. IMG_3687 shows the OWNER'S NOTE lower section and public metrics. Exact original media file, complete thread structure and permalink remain unknown.
+- Counters: **516 displays, 10 likes, 1 reply, 1 bookmark**; repost count not displayed, shares/clicks unknown. Visible reply: “Very nice!” (relative age 1 hour). Exact reply timestamp unknown.
+- User's hypothesis about generic movement / tactile resistance and seller's reported lack of knowledge remain USER_REPORT / HOLD, not established technical facts. See ARSA research ledger ARSA-X-20261214-1059. Screenshot originals TEMP_FETCHED; durable private custody unverified.
+
+### Combined observation boundary
+
+- Across the two distinct posts: **1,425 displays, 24 likes, 2 replies, at least 2 reposts and at least 1 bookmark**. These are sums of displayed counters, not distinct people; observation times and post ages differ. Unknown counters are not zero. No causal attribution of views to the new appendix or VA visits.
+- Related public pages: [指で読む腕時計](https://vintagealarm.github.io/arsa-blind-alarm/tactile-dials/) and [ARSA WATCH](https://vintagealarm.github.io/arsa-blind-alarm/). Neither post's clickable URL is confirmed. No changes to Instagram strategy, published-copy, Insights, research conclusions or public article.
+- Status: OBSERVED, two posts confirmed by user and timestamp evidence; no matched-age performance comparison or strategy change.
