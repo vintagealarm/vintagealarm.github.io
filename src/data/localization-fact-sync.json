@@ -794,6 +794,70 @@
           ]
         }
       ]
+    },
+    {
+      "id": "arsa-lausanne-1964-enicar-attribution",
+      "slug": "arsa-blind-alarm",
+      "canonicalValue": "The 1964 Lausanne exhibition watch bears no Enicar signature. Horlbeck attributes it to Enicar (pp. 222–223).",
+      "note": "Keep the attribution with the author in all three WATCH versions. Do not promote the distinctive base described by Horlbeck to a maker’s signature or independent confirmation.",
+      "sourceChecks": [
+        {
+          "path": "src/content/watches/arsa-blind-alarm.md",
+          "mustContain": [
+            "1964年のローザンヌ博覧会に向けて作られた個体にEnicarの銘はないが、Horlbeckは同社製とみている。"
+          ],
+          "mustNotContain": [
+            "1964年のローザンヌ向けEnicar特別個体"
+          ]
+        },
+        {
+          "path": "src/data/watch-locales/arsa-en.json",
+          "mustContain": [
+            "The watch made for the 1964 Lausanne exhibition bears no Enicar signature, but Horlbeck attributes it to the company."
+          ],
+          "mustNotContain": [
+            "A special Enicar watch made for Lausanne in 1964"
+          ]
+        },
+        {
+          "path": "src/data/watch-locales/arsa-de.json",
+          "mustContain": [
+            "Das für die Landesausstellung 1964 in Lausanne gefertigte Exemplar trägt keine Enicar-Signatur. Horlbeck schreibt es Enicar zu."
+          ],
+          "mustNotContain": [
+            "1964 für Lausanne gefertigten Enicar-Sonderexemplar"
+          ]
+        }
+      ],
+      "renderedChecks": [
+        {
+          "path": "dist/arsa-blind-alarm/index.html",
+          "mustContain": [
+            "1964年のローザンヌ博覧会に向けて作られた個体にEnicarの銘はないが、Horlbeckは同社製とみている。"
+          ],
+          "mustNotContain": [
+            "1964年のローザンヌ向けEnicar特別個体"
+          ]
+        },
+        {
+          "path": "dist/en/arsa-blind-alarm/index.html",
+          "mustContain": [
+            "The watch made for the 1964 Lausanne exhibition bears no Enicar signature, but Horlbeck attributes it to the company."
+          ],
+          "mustNotContain": [
+            "A special Enicar watch made for Lausanne in 1964"
+          ]
+        },
+        {
+          "path": "dist/de/arsa-blind-alarm/index.html",
+          "mustContain": [
+            "Das für die Landesausstellung 1964 in Lausanne gefertigte Exemplar trägt keine Enicar-Signatur. Horlbeck schreibt es Enicar zu."
+          ],
+          "mustNotContain": [
+            "1964 für Lausanne gefertigten Enicar-Sonderexemplar"
+          ]
+        }
+      ]
     }
   ]
 }
