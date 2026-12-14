@@ -97,7 +97,11 @@ try {
 for (const script of ['owner-note-slides:list', 'owner-note-slides:export', 'check:slide-export']) {
   if (!packageJson.scripts?.[script]) fail('package.json is missing script ' + script);
 }
-requireText(packageJson.scripts?.['check:quality'] || '', 'check:slide-export', 'check:quality');
+const qualitySteps = (packageJson.scripts?.['check:quality'] || '').split(/\s*&&\s*/);
+const opsSteps = (packageJson.scripts?.['check:quality:ops'] || '').split(/\s*&&\s*/);
+if (!qualitySteps.includes('npm run check:quality:ops') || !opsSteps.includes('npm run check:slide-export')) {
+  fail('check:quality must run check:quality:ops, which must run check:slide-export');
+}
 requireText(workflow, 'workflow_dispatch:', 'export workflow');
 requireText(workflow, 'GOOGLE_SERVICE_ACCOUNT_JSON', 'export workflow secret');
 requireText(workflow, 'actions/upload-artifact@v4', 'export workflow artifact upload');
