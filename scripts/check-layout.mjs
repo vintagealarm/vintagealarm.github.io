@@ -101,6 +101,39 @@ try {
         failures.push(`${width}px ${route || '/'}: broken images: ${result.brokenImages.join(', ')}`);
       }
 
+      if (/(^|\/)research\/$/.test(route)) {
+        const cards = page.locator('main article');
+        for (const card of await cards.all()) {
+          const zoom = card.locator('.zoom');
+          const entry = card.locator('.study-link');
+          if (await entry.count() !== 1 || await zoom.count() !== 1) {
+            failures.push(`${width}px ${route}: missing study link or photo zoom`);
+            continue;
+          }
+          for (const [selector, target] of [['.plate', '.study-link'], ['.dek', '.study-link'], ['.photo', '.toggle'], ['.mag', '.toggle']]) {
+            const region = card.locator(selector);
+            await region.scrollIntoViewIfNeeded();
+            const hit = await region.evaluate((node, target) => {
+              const b = node.getBoundingClientRect();
+              const card = node.closest('article');
+              const bounds = card.getBoundingClientRect();
+              const atCenter = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2);
+              return card.querySelector(target).contains(atCenter) && b.left >= bounds.left - 1 &&
+                b.right <= bounds.right + 1 && b.width > 0 && b.height > 0;
+            }, target);
+            if (!hit) failures.push(`${width}px ${route}: ${selector} is clipped or opens the wrong control`);
+          }
+          await zoom.focus();
+          await page.keyboard.press('Space');
+          const expanded = await zoom.isChecked();
+          await page.keyboard.press('Space');
+          await page.keyboard.press('Tab');
+          if (!expanded || await zoom.isChecked() || !await entry.evaluate(node => document.activeElement === node)) {
+            failures.push(`${width}px ${route}: keyboard zoom and study link must be separate`);
+          }
+        }
+      }
+
       if (route.endsWith('arsa-blind-alarm/tactile-dials/') && width <= 390) {
         const languageLinks = await page.locator('.section-language-link').evaluateAll((links) => links.map(link => {
           const { x, y, width, height } = link.getBoundingClientRect();

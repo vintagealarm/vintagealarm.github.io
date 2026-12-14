@@ -54,16 +54,16 @@ export const editions = {
   ja: {
     prefix: '/', label: '日本語', locale: 'ja_JP', subtitle: '別録',
     description: 'CYMA Time-O-Voxのクロノメーター表記と調整刻印、ARSA Blind Alarmをはじめとする触読腕時計の目盛りと針。二つの別録を読む。',
-    read: '別録を読む', watch: '本編へ', reset: '全体に戻す', sources: '資料・出典', photos: '写真'
+    reset: '全体に戻す', sources: '資料・出典', photos: '写真'
   },
   en: {
     prefix: '/en/', label: 'EN', locale: 'en_US', subtitle: 'Studies',
     description: 'Compare the dial inscriptions and movement markings on the CYMA Time-O-Vox, then explore the hands and hour markers on the ARSA Blind Alarm and other tactile watches.',
-    read: 'Read the study', watch: 'Main article', reset: 'Show full photo', sources: 'Sources', photos: 'Photos'
+    reset: 'Show full photo', sources: 'Sources', photos: 'Photos'
   },
   de: {
     prefix: '/de/', label: 'DE', locale: 'de_DE', subtitle: 'Studien',
     description: 'Der Chronometerschriftzug und die Werkgravuren der CYMA Time-O-Vox sowie die Zeiger und Stundenmarkierungen der ARSA Blind Alarm und anderer Tastuhren im Vergleich.',
-    read: 'Studie lesen', watch: 'Zum Hauptartikel', reset: 'Ganzes Foto', sources: 'Quellen', photos: 'Fotos'
+    reset: 'Ganzes Foto', sources: 'Quellen', photos: 'Fotos'
   }
 } as const;

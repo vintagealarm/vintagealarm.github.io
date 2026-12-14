@@ -9,6 +9,7 @@ const sound = JSON.parse(fs.readFileSync('src/data/how-they-ring-settings.json',
 const index = route => document(path.join('dist', route, 'index.html'));
 const hasClass = (node, name) => attr(node, 'class')?.split(/\s+/).includes(name);
 const isLink = node => node.tagName === 'a';
+const within = (node, ancestor) => node.parentNode && (node.parentNode === ancestor || within(node.parentNode, ancestor));
 const href = node => new URL(attr(node, 'href'), origin).href;
 const editions = { ja: '/', en: '/en/', de: '/de/' };
 const studies = [['cyma-time-o-vox/', 'chronometre/'], ['arsa-blind-alarm/', 'tactile-dials/']];
@@ -22,7 +23,8 @@ for (const [lang, base] of Object.entries(editions)) {
   assert.deepEqual(home.filter(n => hasClass(n, 'home-index-no')).map(content), expected.map((_, i) => String(i + 1).padStart(2, '0')));
   assert.ok(home.some(n => isLink(n) && href(n) === origin + base + 'history/#milestones'), lang + ': milestones still accessible');
   const page = index(route);
-  assert.equal(page.filter(n => n.tagName === 'article').length, studies.length, route);
+  const cards = page.filter(n => n.tagName === 'article');
+  assert.equal(cards.length, studies.length, route);
   const arsaTitle = { ja: '指で読む腕時計', en: 'Reading a Watch by Touch', de: 'Die Zeit mit den Fingerspitzen lesen' };
   assert.deepEqual(page.filter(n => n.tagName === 'h2').map(n => content(n).trim()),
     ['CYMA TIME-O-VOX CHRONOMÈTRE', arsaTitle[lang]], route + ': study titles');
@@ -31,11 +33,14 @@ for (const [lang, base] of Object.entries(editions)) {
     const alts = page.filter(n => n.tagName === 'link' && attr(n, 'rel') === 'alternate' && attr(n, 'hreflang') === code);
     assert.deepEqual(alts.map(href), [origin + prefix + 'research/'], route + ': ' + code);
   }
-  for (const [kind, paths] of [['primary', studies.map(([watch, child]) => watch + child)], ['secondary', studies.map(([watch]) => watch)]]) {
-    const links = page.filter(n => isLink(n) && hasClass(n, kind));
-    assert.deepEqual(links.map(href), paths.map(p => origin + base + p), route + ': ' + kind);
-  }
-  for (const [watch, child] of studies) {
+  for (const [i, [watch, child]] of studies.entries()) {
+    const card = cards[i];
+    const links = page.filter(n => isLink(n) && within(n, card));
+    assert.deepEqual(links.map(href), [origin + base + watch + child], route + ': one direct study link per card');
+    const [entry] = links;
+    assert.ok(page.some(n => n.tagName === 'h2' && within(n, entry)), route + ': linked title');
+    assert.ok(page.some(n => hasClass(n, 'dek') && within(n, entry)), route + ': linked description');
+    assert.ok(page.some(n => n.tagName === 'input' && attr(n, 'type') === 'checkbox' && within(n, card) && !within(n, entry)), route + ': separate photo zoom');
     const url = origin + base + watch + child;
     assert.ok(index(base + watch).some(n => isLink(n) && href(n) === url), 'Missing WATCH link to ' + url);
     const canonical = index(base + watch + child).filter(n => n.tagName === 'link' && attr(n, 'rel') === 'canonical');

@@ -39,8 +39,7 @@ const schema = {
       <div class="spread">
         {studies.map((item, i) => {
           const story = item[lang];
-          const main = copy.prefix + item.watch;
-          const study = main + item.chapter;
+          const study = copy.prefix + item.watch + item.chapter;
           return (
             <article class={item.id} aria-labelledby={item.id + '-title'}>
               <div class="plate">
@@ -62,16 +61,13 @@ const schema = {
                   </span>
                 </label>
               </figure>
-              <h2 class="feature-title" id={item.id + '-title'}><a href={study}>{item.id === 'cyma' && <><span class="model">{item.name}</span>{' '}</>}{story.title}</a></h2>
-              <p class="dek">{story.lead.map(phrase => <span>{phrase}</span>)}</p>
-              <div class="action">
-                <a class="primary" href={study} aria-label={copy.read + ': ' + item.name}>
-                  {copy.read}<svg viewBox="0 0 26 14" aria-hidden="true"><path d="M0 7H24 M18 1L24 7L18 13" /></svg>
-                </a>
-                <a class="secondary" href={main} aria-label={copy.watch + ': ' + item.name}>
-                  {copy.watch} <span aria-hidden="true">↗</span>
-                </a>
-              </div>
+              <a class="study-link" href={study} aria-labelledby={item.id + '-title'} aria-describedby={item.id + '-lead'}>
+                <h2 class="feature-title" id={item.id + '-title'}>
+                  {item.id === 'cyma' && <><span class="model">{item.name}</span>{' '}</>}{story.title}
+                </h2>
+                <svg class="study-arrow" viewBox="0 0 26 14" aria-hidden="true"><path d="M0 7H24 M18 1L24 7L18 13" /></svg>
+                <p class="dek" id={item.id + '-lead'}>{story.lead.map(phrase => <span>{phrase}</span>)}</p>
+              </a>
             </article>
           );
         })}
@@ -93,18 +89,18 @@ const schema = {
   .zoom:focus-visible~.photo{outline:2px solid var(--accent);outline-offset:4px}
   main a:hover,.toggle:hover .mag{color:var(--accent)}
   h1,h2,p,figure{margin:0}
-  .plate,.action,footer,.feature-title,.mag,.topic,.intro{display:flex;align-items:center}
-  .plate,.action,footer,.intro,.topic{justify-content:space-between}
+  .plate,footer,.mag,.topic,.intro{display:flex;align-items:center}
+  .plate,footer,.intro,.topic{justify-content:space-between}
   .intro{gap:16px;border-bottom:1px solid var(--rule);padding:31px 0 24px;align-items:baseline}
   h1{font:400 clamp(48px,6vw,76px)/1 var(--serif);letter-spacing:-.03em}
   .intro span{font:500 clamp(15px,1.6vw,18px)/1.5 var(--jp);letter-spacing:.20em}
   .spread{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:54px;padding:25px 0 34px}
-  article{display:flex;flex-direction:column;min-width:0;position:relative}
+  article{display:flex;flex-direction:column;min-width:0;position:relative;isolation:isolate}
   article+article:before{content:"";position:absolute;top:0;bottom:0;left:-27px;border-left:1px solid var(--rule)}
   .plate{margin-bottom:13px;gap:10px}
   .plate .serial{border-top:2px solid var(--accent);padding-top:5px;font:400 23px/1 var(--serif);color:var(--accent)}
   .plate .name{font:500 12px/1.4 var(--sans);letter-spacing:.115em;text-align:right}
-  .toggle{display:block;position:relative;cursor:zoom-in;-webkit-tap-highlight-color:transparent}
+  .toggle{display:block;position:relative;z-index:1;cursor:zoom-in;-webkit-tap-highlight-color:transparent}
   .zoom{position:absolute;top:1px;left:1px;opacity:0;width:1px;height:1px;margin:0}
   .photo{display:block;position:relative;overflow:hidden;aspect-ratio:1.49;background:#e7eae2}
   .photo img{position:absolute;top:50%;left:50%;width:100%;height:auto;display:block;transform:translate(-50%,-50%) scale(1);transform-origin:center;transition:transform .38s ease-in-out}
@@ -117,18 +113,15 @@ const schema = {
   .zoom:not(:checked)~.topic .wide,.zoom:checked~.topic .in,.zoom:checked~.topic .plus{display:none}
   .zoom:checked~.photo,.zoom:checked~.topic{cursor:zoom-out}
   .feature-title{margin:11px 0 10px;font:500 clamp(19px,2.05vw,27px)/1.55 var(--jp);letter-spacing:-.035em;line-break:strict;text-wrap:balance}
-  .feature-title a{text-decoration:none}
+  .study-link{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:start;padding-bottom:4px}
+  .study-link::before{content:"";position:absolute;inset:0}
+  .study-link:hover .feature-title,.study-link:focus-visible .feature-title{text-decoration:underline;text-underline-offset:.2em}
+  .study-arrow{width:26px;height:14px;margin-top:18px;stroke:var(--accent);fill:none;stroke-width:1.5}
+  .study-link .dek{grid-column:1/-1}
   .model{white-space:nowrap}
   .cyma .feature-title{font-family:var(--serif);font-weight:400;letter-spacing:-.02em}
-  .dek{font:400 clamp(15px,1.3vw,16px)/1.95 var(--jp);color:#384034;text-wrap:balance;margin-bottom:22px}
+  .dek{font:400 clamp(15px,1.3vw,16px)/1.95 var(--jp);color:#384034;text-wrap:balance}
   :global(html[lang=ja]) .dek span{display:inline-block}
-  .action{gap:8px;border-top:1px solid var(--rule);margin-top:auto;padding-top:8px}
-  .action a{display:flex;align-items:center;min-height:44px;gap:9px}
-  .action .primary{font-weight:600;font-size:16px;color:var(--accent)}
-  .primary svg{width:26px;height:14px;stroke:currentColor;fill:none;stroke-width:1.5;transition:transform .2s}
-  .primary:hover svg{transform:translateX(4px)}
-  .action .secondary{font-size:13px;color:var(--soft);gap:6px}
-  .action a:hover{text-decoration:underline;text-underline-offset:.3em}
   footer{border-top:1px solid var(--rule);padding:14px 0 22px;color:var(--soft);font-size:11px;letter-spacing:.05em;gap:12px}
   footer a{font-size:13px;min-height:44px;display:flex;align-items:center}
   @media(max-width:900px){
@@ -151,10 +144,7 @@ const schema = {
     .topic{font-size:11px}
     .mag{font-size:12px}
     .feature-title{margin:9px 0 8px;font-size:clamp(19px,5.57vw,24px)}
-    .dek{font-size:15px;line-height:1.86;margin-bottom:16px}
-    .action{padding-top:2px}
-    .action .primary{font-size:15px}
-    .action .secondary{font-size:13px}
+    .dek{font-size:15px;line-height:1.86}
     footer{padding-top:6px;font-size:10px;letter-spacing:.03em}
     footer a{font-size:12px}
   }
