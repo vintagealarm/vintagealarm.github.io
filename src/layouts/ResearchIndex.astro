@@ -62,7 +62,7 @@ const schema = {
                   </span>
                 </label>
               </figure>
-              <h2 class="feature-title" id={item.id + '-title'}><a href={study}>{story.title}</a></h2>
+              <h2 class="feature-title" id={item.id + '-title'}><a href={study}>{item.id === 'cyma' && <><span class="model">{item.name}</span>{' '}</>}{story.title}</a></h2>
               <p class="dek">{story.lead.map(phrase => <span>{phrase}</span>)}</p>
               <div class="action">
                 <a class="primary" href={study} aria-label={copy.read + ': ' + item.name}>
@@ -118,6 +118,8 @@ const schema = {
   .zoom:checked~.photo,.zoom:checked~.topic{cursor:zoom-out}
   .feature-title{margin:11px 0 10px;font:500 clamp(19px,2.05vw,27px)/1.55 var(--jp);letter-spacing:-.035em;line-break:strict;text-wrap:balance}
   .feature-title a{text-decoration:none}
+  .model{white-space:nowrap}
+  .cyma .feature-title{font-family:var(--serif);font-weight:400;letter-spacing:-.02em}
   .dek{font:400 clamp(15px,1.3vw,16px)/1.95 var(--jp);color:#384034;text-wrap:balance;margin-bottom:22px}
   :global(html[lang=ja]) .dek span{display:inline-block}
   .action{gap:8px;border-top:1px solid var(--rule);margin-top:auto;padding-top:8px}

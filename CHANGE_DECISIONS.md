@@ -17,7 +17,7 @@
 
 ### 2026-12-14 21:28 JST — RESEARCHから既存の二つの別録へ
 
-- **変更**：日英独のTOP目次をHISTORY、OWNER'S NOTES、HOW THEY RING、SOURCES、RESEARCHの順にする。RESEARCHではCYMAとARSAの別録および本編へ案内する。写真はそれぞれ文字盤の表記と12時の目印を拡大できる。
+- **変更**：日英独のTOP目次をHISTORY、OWNER'S NOTES、HOW THEY RING、SOURCES、RESEARCHの順にする。RESEARCHでは「CYMA TIME-O-VOX CHRONOMÈTRE」「指で読む腕時計」の別録と本編へ案内する。小さな画面でもTIME-O-VOXの途中で改行しない。写真はそれぞれ文字盤の表記と12時の目印を拡大できる。
 - **理由**：本編の途中で紹介していた比較記事を、目次からも直接探せるようにする。
 - **旧状態・棄却**：MILESTONESはHISTORY内の同じ位置に残し、各言語のメニューから直接開ける。旧「調査中の個体」は非公開のまま。CYMAの17件は異なるケースを含む観測記録で、18金の個体数ではない。
 - **影響範囲**：TOP目次、共通メニュー、別録索引、サイトマップ、経路名3件、表示・導線の検査。従来の記事と写真、別録のURL、本編からのリンク、試聴、集計方法は変更しない。

@@ -10,20 +10,20 @@ export const studies = [
     ja: {
       subject: 'クロノメーター', zoom: '表記を拡大',
       alt: '18金のTime-O-Vox。文字盤のCYMAの下にCHRONOMETREと記されている。',
-      title: 'クロノメーターの印はどこに？',
-      lead: ['文字盤には', '「CHRONOMETRE」。', count + '件の観測記録を', 'もとに、', '文字盤の表記と', 'ムーブメントの', '調整刻印を', '見比べる。']
+      title: 'CHRONOMÈTRE',
+      lead: [count + '件の観測記録から、', 'クロノメーター表記の', '違いを追う。']
     },
     en: {
       subject: 'Chronometers', zoom: 'Zoom in on the lettering',
       alt: 'The dial of this 18K gold Time-O-Vox reads CHRONOMETRE just below CYMA.',
-      title: 'What marks a watch as a chronometer?',
-      lead: ['The dial reads “CHRONOMETRE”. Does the inscription match the adjustment marks on the movement? A look at ' + count + ' records.']
+      title: 'CHRONOMÈTRE',
+      lead: ['A comparison of chronometer markings across ' + count + ' documented examples.']
     },
     de: {
       subject: 'Chronometer', zoom: 'Schriftzug vergrößern',
       alt: 'Time-O-Vox aus 18-karätigem Gold mit dem Schriftzug CHRONOMETRE unter dem Namen CYMA.',
-      title: 'Woran erkennt man ein Chronometer?',
-      lead: ['Auf dem Zifferblatt steht „CHRONOMETRE“. Was verraten die Gravuren auf dem Werk über die Regulierung? ' + count + ' Beispiele im Vergleich.']
+      title: 'CHRONOMÈTRE',
+      lead: ['Die Chronometerkennzeichnung im Vergleich: ' + count + ' dokumentierte Beispiele.']
     }
   },
   {
@@ -32,20 +32,20 @@ export const studies = [
     ja: {
       subject: '触読腕時計', zoom: '12時を拡大',
       alt: 'ARSA Blind Alarm。12時には縦に三つの点があり、アラーム針の先端には格子がある。',
-      title: '三本の針をどう読み分ける？',
-      lead: ['12時に縦に並ぶ', '三つの点と、', 'アラーム針の', '先の格子。', '指で時刻を', '読むための工夫を、', 'ほかの触読腕時計と', '見比べる。']
+      title: '指で読む腕時計',
+      lead: ['指で時刻を読む仕組みと、', '触れた針が', 'ずれないようにする工夫。']
     },
     en: {
       subject: 'Tactile watches', zoom: 'Zoom in on 12 o’clock',
       alt: 'ARSA Blind Alarm with three dots in a vertical row at 12 and a crosshatched tip on the alarm hand.',
-      title: 'How do you tell three hands apart by touch?',
-      lead: ['Three raised dots mark 12 o’clock. A crosshatched tip sets the alarm hand apart. How do other tactile watches guide the fingertips?']
+      title: 'Reading a Watch by Touch',
+      lead: ['How to read the time by touch and what keeps the hands from shifting under a fingertip.']
     },
     de: {
       subject: 'Tastuhren', zoom: 'Zwölf vergrößern',
       alt: 'ARSA Blind Alarm mit drei Punkten übereinander bei zwölf Uhr und einem Gittermuster an der Spitze des Weckzeigers.',
-      title: 'Wie lassen sich drei Zeiger ertasten und unterscheiden?',
-      lead: ['Drei Punkte übereinander bei der Zwölf, ein Gittermuster an der Spitze des Weckzeigers. Welche Tastzeichen finden sich bei anderen Uhren?']
+      title: 'Die Zeit mit den Fingerspitzen lesen',
+      lead: ['Wie man die Uhrzeit ertastet und was die Zeiger bei Berührung in Position hält.']
     }
   }
 ] as const;

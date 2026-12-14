@@ -23,6 +23,9 @@ for (const [lang, base] of Object.entries(editions)) {
   assert.ok(home.some(n => isLink(n) && href(n) === origin + base + 'history/#milestones'), lang + ': milestones still accessible');
   const page = index(route);
   assert.equal(page.filter(n => n.tagName === 'article').length, studies.length, route);
+  const arsaTitle = { ja: '指で読む腕時計', en: 'Reading a Watch by Touch', de: 'Die Zeit mit den Fingerspitzen lesen' };
+  assert.deepEqual(page.filter(n => n.tagName === 'h2').map(n => content(n).trim()),
+    ['CYMA TIME-O-VOX CHRONOMÈTRE', arsaTitle[lang]], route + ': study titles');
   assert.equal(sitemap.split('<loc>' + origin + route + '</loc>').length, 2, route + ': sitemap');
   for (const [code, prefix] of Object.entries({ ...editions, 'x-default': '/' })) {
     const alts = page.filter(n => n.tagName === 'link' && attr(n, 'rel') === 'alternate' && attr(n, 'hreflang') === code);
