@@ -95,7 +95,7 @@ VINTAGE ALARMは、機械式アラーム腕時計の歴史・実機・音・一�
 - active queueと履歴の境界: **open PR = 現在の作業候補、closed / superseded PRとPRなしbranch = 原則HISTORY**。例外は会話または正本で明示的に作業中指定されたbranchのみ。これによりbranch数が増えても、履歴保存と現在作業の発見性を両立する。
 - Manager Control Plane pilot: `.codex/MANAGER_CONTROL_PLANE.md`。Task Envelope field正本は `.codex/TASK_ENVELOPE_TEMPLATE.md`。lifecycle / Chat Audit / VerifierはManager、分野固有CURRENT / write contractは各domain ownerを正とし、このStateへ再定義しない
 - Fail-Closed Inference Guard: `.codex/FAIL_CLOSED_INFERENCE_GUARDS.md` + `.codex/inference-guard-cases.json`。推論規則本文はGuardを正とし、このStateはpointerのみ
-- OWNER'S NOTE Slides PNG exporter: `tools/owner-note-slides/README.md` + `tools/owner-note-slides/manifest.json` + `scripts/export-owner-note-slides.mjs`。制作正本はprivate Google Slides `1Lcz0CEZncDw1GncI4RMY6qDmfO4Fknq4NvpGtBZAaLk`、現行6 WATCH × JA / EN / DE = 18 slideをmanifestで固定し、派生PNGは1600×2233を実ピクセル検査してartifact化する。GitHub Actions自動書き出しは `GOOGLE_SERVICE_ACCOUNT_JSON` secretと当該deckへのViewer共有が必要で、公開リンク化はしない
+- OWNER'S NOTE Slides PNG exporter: `tools/owner-note-slides/README.md` + `tools/owner-note-slides/manifest.json` + `scripts/export-owner-note-slides.mjs`。制作正本はGoogle Slides `1Lcz0CEZncDw1GncI4RMY6qDmfO4Fknq4NvpGtBZAaLk`、現行7 WATCH × JA / EN / DE = 21 slideをmanifestで固定し、派生PNGは1600×2233を実ピクセル検査してartifact化する。GitHub Actions自動書き出しは `GOOGLE_SERVICE_ACCOUNT_JSON` secretと当該deckへのViewer共有が必要で、公開リンク化はしない
 - `.codex/config.toml` では multi-agent は無効。Manager Control Plane pilotでも明示指示なしに有効化しない
 - CouncilのCURRENT仕様本文はこのStateへ複製しない。`## 6. ACTIVE WORK / CURRENT OBSERVATION POINTERS` の **Council現行仕様** pointerから `council-worker/V3.md` / `council-worker/README.md` / `council-worker/src/v3.ts` / `council-worker/src/index.ts` を必要時だけ取得する。`焼いて` / 番号のlauncherは `PROJECT.md` §1を正とする。
 

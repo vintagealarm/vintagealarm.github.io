@@ -6,7 +6,7 @@ const root = process.env.LAYOUT_BASE_URL || 'http://127.0.0.1:4321/';
 const watchStates = readWatchPublicationState();
 const researchSettings = JSON.parse(readFileSync(new URL('../src/data/research-settings.json', import.meta.url), 'utf8'));
 const englishEntrySource = readFileSync(new URL('../src/data/en-watch-entry.ts', import.meta.url), 'utf8');
-const englishWatchSlugs = new Set([...englishEntrySource.matchAll(/^  '([^']+)': \\{/gm)].map((match) => match[1]));
+const englishWatchSlugs = new Set([...englishEntrySource.matchAll(/^  '([^']+)': (?:\{|[A-Za-z_$][\w$]*\.entry\b)/gm)].map((match) => match[1]));
 const publishedWatchRoutes = watchStates
   .filter((watch) => watch.published)
   .map((watch) => `${watch.slug}/`);
@@ -225,7 +225,7 @@ try {
           languageLinks: [...document.querySelectorAll('.section-language-link')].map((link) => link.getAttribute('href') || '')
         }));
         const expectedLang = route.endsWith('/en/') ? 'en' : route.endsWith('/de/') ? 'de' : 'ja';
-        const expectedImage = `/images/arsa-blind-alarm/owners-note-${expectedLang}-20261019.png`;
+        const expectedImage = `/images/arsa-blind-alarm/owners-note-${expectedLang}-20261214.png`;
         if (previewState.lang !== expectedLang) failures.push(`${width}px ${route}: html lang is not ${expectedLang}`);
         if (previewState.robots !== 'noindex,nofollow,noarchive') failures.push(`${width}px ${route}: preview robots drifted`);
         if (previewState.image !== expectedImage) failures.push(`${width}px ${route}: localized OWNER'S NOTE image missing (${previewState.image})`);
