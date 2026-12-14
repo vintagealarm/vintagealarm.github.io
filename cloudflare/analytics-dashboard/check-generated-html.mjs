@@ -554,3 +554,41 @@ for(const range of ['24h','7d','30d','all']){
 }
 
 console.log(`Generated dashboard JavaScript OK (${scripts.length} inline script(s)).`);
+
+await import("./check-upstream-period.mjs");
+
+// Fold only positively verified empty routes in the actual generated render.
+const rowsStart=dashboardScript.indexOf('function rows(');
+const rowsEnd=dashboardScript.indexOf('const COLORS=',rowsStart);
+assert.ok(rowsStart>=0 && rowsEnd>rowsStart, 'generated channel row renderer exists');
+vm.runInContext(dashboardScript.slice(rowsStart,rowsEnd),renderSandbox,{filename:'generated-channel-rows.js'});
+const routePayload=structuredClone(renderSandbox.__payload);
+const cleanRouteCurrent={...routePayload.combined.current,
+  visits:1,pageviews:2,quality:"UNSAMPLED",sampleInterval:1,
+  completeness:{channels:true,flowSummary:true},
+  sampling:{total:1,channels:1,flowSummary:1},integrity:{status:"PASS"},
+  channels:[{name:"X",visits:1,pageviews:1},
+    {name:"Internal Navigation",visits:0,pageviews:1},{name:"YouTube",visits:0,pageviews:0}],
+  flowSummary:[{channel:"X",visits:1,pageviews:1,sourcePath:"",destinationPath:"/x/"},
+    {channel:"Internal Navigation",visits:0,pageviews:1,sourcePath:"/x/",destinationPath:"/history/"}],
+};
+function renderedRoutes(current,availability={rangeClipped:false}){
+  renderSandbox.__payload={...routePayload,availability,current,combined:{...routePayload.combined,current}};
+  vm.runInContext('render(__payload)',renderSandbox);
+  return domNodes.get('content').innerHTML;
+}
+const exactRoutes=renderedRoutes(cleanRouteCurrent);
+assert.match(exactRoutes,/<details class="zero-routes" data-zero-channels>/,'measured empty channels fold');
+const mainRoutes=exactRoutes.split('data-active-channels>')[1].split('</div><details')[0];
+assert.match(mainRoutes,/Internal Navigation/,'PV-only route remains visible');
+assert.doesNotMatch(mainRoutes,/YouTube/,'the measured empty route is inside the fold only');
+for(const [each,availability] of [
+  [{...cleanRouteCurrent,quality:"SAMPLED / ESTIMATE",sampleInterval:10}, {rangeClipped:false}],
+  [cleanRouteCurrent, null],
+  [cleanRouteCurrent, {rangeClipped:true}],
+  [{...cleanRouteCurrent,completeness:{channels:false,flowSummary:false}}, {rangeClipped:false}],
+]){
+  const html=renderedRoutes(each,availability);
+  assert.doesNotMatch(html,/<details class="zero-routes" data-zero-channels>/,'unverified completeness may not fold');
+  assert.match(html,/data-channel-zero-unverified/);
+}
