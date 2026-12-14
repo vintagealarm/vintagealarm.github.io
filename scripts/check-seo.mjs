@@ -78,15 +78,16 @@ for (const file of files().filter(f => f.endsWith('.html'))) {
   if (canonicalNodes.length !== 1 || canonical !== origin + page) fail(`canonical must be ${origin + page}`);
   const expectedAlternates = homeRoutes.has(page) ? homeAlternates : appendixRoutes.has(page) ? appendixAlternates : null;
   if (expectedAlternates) {
+    const group = homeRoutes.has(page) ? 'home' : 'appendix';
     const matches = nodes.filter(n => n.tagName === 'link' &&
       attr(n, 'rel')?.split(/\s+/).includes('alternate') && attr(n, 'hreflang') !== undefined);
     for (const [code, path] of expectedAlternates) {
       const links = matches.filter(n => attr(n, 'hreflang') === code);
       if (links.length !== 1 || links[0].parentNode?.tagName !== 'head' || attr(links[0], 'href') !== origin + path) {
-        fail(`hreflang ${code} must appear once in <head> and point to ${origin + path}`);
+        fail(`${group} hreflang ${code} must appear once in <head> and point to ${origin + path}`);
       }
     }
-    if (matches.some(n => !expectedAlternates.has(attr(n, 'hreflang')))) fail('unexpected hreflang');
+    if (matches.some(n => !expectedAlternates.has(attr(n, 'hreflang')))) fail(`unexpected ${group} hreflang`);
   }
   const titleNodes = nodes.filter(n => n.tagName === 'title');
   const title = titleNodes[0] ? content(titleNodes[0]).trim() : '';
