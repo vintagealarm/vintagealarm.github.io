@@ -149,7 +149,7 @@ const schema = {
       {fullResearch ? (
         <>
           <SpecimenGallery items={fullResearch.specimenGallery} title={`${watch.brand} ${watch.model}`} lang="en" />
-          <DeepDive items={fullResearch.deepDive} lang="en" />
+          <DeepDive watchSlug={preview || research ? undefined : watch.slug} items={fullResearch.deepDive} lang="en" />
           <Sources sources={fullResearch.sources} meta={fullResearch.sourceMeta} lang="en" />
           <nav class="english-related-nav shell" aria-label="Related watch navigation">
             <a class="english-related-next" href={fullResearch.related.href}>

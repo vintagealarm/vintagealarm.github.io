@@ -1,5 +1,6 @@
 ---
-const { items, lang = 'ja' } = Astro.props;
+import WestcloxAlarmDemo from './WestcloxAlarmDemo.astro';
+const { items, watchSlug, lang = 'ja' } = Astro.props;
 const isEnglish = lang === 'en';
 const isGerman = lang === 'de';
 const base = import.meta.env.BASE_URL;
@@ -112,6 +113,7 @@ const nextLabel = isEnglish ? 'Next image' : isGerman ? 'Nächstes Bild' : '次�
                       </sup>
                     )}
                   </p>
+                  {watchSlug === 'westclox-watchlarm' && String(item.number) === '03' && index === 0 && <WestcloxAlarmDemo lang={lang} />}
                   {imagesAfter.length > 0 && renderMedia(imagesAfter)}
                   {video?.afterParagraph === index + 1 && renderVideo(video)}
                 </>
