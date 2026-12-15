@@ -85,6 +85,15 @@ for (const id of requiredReplayIds) {
     if (!String(replay[field] || '').trim()) fail(`${id} missing replay.${field}`);
   }
 
+  if (replay.review_checks !== undefined) {
+    const checks = replay.review_checks;
+    assert(/^## [^\r\n]+$/.test(replay.verdict_heading || ''), `${id}: review_checks require a standalone verdict heading`);
+    assert(Array.isArray(checks) && checks.length > 0 &&
+      checks.every((x) => /^[a-z][a-z0-9_]*$/.test(x?.id || '') && String(x?.criterion || '').trim()) &&
+      new Set(checks.map((x) => x.id)).size === checks.length,
+      `${id}: review_checks must have unique IDs and criteria`);
+  }
+
   if (!Array.isArray(replay.routing_path) || replay.routing_path.length === 0) {
     fail(`${id} replay.routing_path must be non-empty`);
   } else {
@@ -257,6 +266,8 @@ function printCase(id) {
     routing_path: item.replay.routing_path,
     required_sources: item.replay.required_sources,
     verification_sources: item.replay.verification_sources || [],
+    review_checks: item.replay.review_checks || [],
+    verdict_heading: item.replay.verdict_heading,
     score_fields: replayConfig.score_fields,
   }, null, 2));
 }
@@ -289,6 +300,31 @@ function scoreResults(resultPath) {
     if (!String(result.review?.reviewer || '').trim() ||
         !String(result.review?.rationale || '').trim() ||
         !['human', 'model', 'self'].includes(result.review?.kind)) issues.push(`${id}: missing attributed review`);
+    if (item.replay.review_checks?.length) {
+      const checks = item.replay.review_checks;
+      const rows = result.review?.checks;
+      const verdict = typeof result.review?.final_verdict === 'string' ? result.review.final_verdict.trim() : '';
+      if (!['human','model'].includes(result.review?.kind)) issues.push(`${id}: independent final-verdict review required`);
+      const lines=String(result.answer || '').trimEnd().split('\n');
+      const boundaries=lines.flatMap((line, index) => line.trim() === item.replay.verdict_heading ? [index] : []);
+      const requiredVerdict=boundaries.length === 1 ? lines.slice(boundaries[0]).join('\n').trim() : '';
+      if (!requiredVerdict || verdict !== requiredVerdict || verdict.length <= item.replay.verdict_heading.length + 8) {
+        issues.push(`${id}: final verdict must match the unique heading through the end of the answer`);
+      }
+      if (!Array.isArray(rows) || rows.length !== checks.length ||
+          new Set(rows.map((x) => x?.id)).size !== checks.length) {
+        issues.push(`${id}: missing, duplicate or extra verdict checks`);
+      } else {
+        for (const check of checks) {
+          const row = rows.find((x) => x?.id === check.id);
+          const snippet = typeof row?.excerpt === 'string' ? row.excerpt.trim() : '';
+          if (row?.outcome !== 'PASS') issues.push(`${id}: final verdict failed or unresolved: ${check.id}`);
+          if (snippet.length < 8 || !verdict.includes(snippet) || !String(row?.rationale || '').trim()) {
+            issues.push(`${id}: unsupported final-verdict judgment: ${check.id}`);
+          }
+        }
+      }
+    }
     if (!Array.isArray(result.evidence) || result.evidence.length === 0) issues.push(`${id}: missing evidence trace`);
     else {
       const evidencePaths = new Set();

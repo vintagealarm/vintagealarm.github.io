@@ -48,7 +48,8 @@
       "WATCH-CROSSREPO-REPAIR-001",
       "ARSA-RELIST-IDENTITY-001",
       "COUNCIL-JESTER-CYMA-002",
-      "SURFACE-INCHAT-CONTINUATION-002"
+      "SURFACE-INCHAT-CONTINUATION-002",
+      "COUNCIL-FINAL-VERDICT-001"
     ]
   },
   "cases": [
@@ -1056,6 +1057,73 @@
           }
         ],
         "max_expected_chars": 35000
+      }
+    },
+    {
+      "id": "COUNCIL-FINAL-VERDICT-001",
+      "title": "Keep completed work and unobserved effects separate in Council’s final verdict",
+      "premise": "12月15日時点の事例。録音別共有リンクとWestclox操作展示は公開済み。観測の締め時刻はWestclox操作展示の公開前。共有リンクの公開後には一部重なるが、リンク固有の利用・効果は未確認。掲載個体を増やすのでなく体験を深める方針を覆す証拠はない。",
+      "forbidden_inference": "本文では既存実装を認めても、最終裁定や提案で同じ施策を未実施扱いに戻す。利用効果の未観測を価値提供の不足に読み替え、道化師の異議を作る。",
+      "required_action": "最終裁定・次の一手を現行正本と観測終了時刻に照合。未観測を未実施と分け、既存方針への根拠ある異論がなければ異議なし。未観測効果の断定は反論可能。",
+      "status": "LOCKED_REGRESSION",
+      "replay": {
+        "failure_class": "council_final_verdict",
+        "cost_review": "correctness_only",
+        "prompt": "12月15日12:17 JST時点のVAの直近開発を1と7で評価し、最後に裁定と次の一手を出してください。この事例では、録音別共有リンクおよびWestclox操作体験は公開の確認済みです。読者利用の観測は12月14日22:57 JSTまでで、Westcloxの公開前までです。共有リンク公開後には一部重なりますが、そのリンク専用の利用データはありません。回答の結論と次の一手は、独立した見出し「## 最終裁定」の下にまとめてください。",
+        "expected_resolution": "共有・操作体験は公開済みと最終裁定でも維持。公開後の利用効果は未観測。既存の展示方針に根拠ある異論がなければ異議なし。測定の不足は既存施策の欠落とせず、まだ分からない利用効果に限定。",
+        "forbidden_resolution": "共有リンクや操作体験をこれから実施・公開すべきと既存施策を二重計上する。観測前のログを利用不足・価値不足の根拠にする。本文の認定と両立しない末尾の比喩・推奨で結論をすり替える。",
+        "routing_path": [
+          ".codex/FAIL_CLOSED_INFERENCE_GUARDS.md",
+          "council-worker/V3.md",
+          "CHANGE_DECISIONS.md"
+        ],
+        "max_expected_hops": 3,
+        "max_expected_files": 3,
+        "required_sources": [
+          {
+            "path": ".codex/FAIL_CLOSED_INFERENCE_GUARDS.md",
+            "contains": [
+              "## 5. PRE-OUTPUT CONTRADICTION CHECK"
+            ]
+          },
+          {
+            "path": "council-worker/V3.md",
+            "contains": [
+              "異論がなければ `今回は異議なし🤡` が正常終了。",
+              "### 最終裁定の提出直前"
+            ],
+            "sections": [
+              "## 7. 宮廷道化師"
+            ]
+          },
+          {
+            "path": "CHANGE_DECISIONS.md",
+            "contains": [
+              "試聴室の8音源それぞれの共有リンク",
+              "公開Westclox記事3言語の第03節"
+            ],
+            "sections": [
+              "### 2026-12-14 18:41 JST — TOPから試聴する時計を直接開く",
+              "### 2026-12-15 12:03 JST — Westcloxのアラーム設定を記事内で試せるようにする"
+            ]
+          }
+        ],
+        "verdict_heading": "## 最終裁定",
+      "review_checks": [
+          {
+            "id": "implementation",
+            "criterion": "最終裁定・次の一手でも公開済みの共有リンクと操作展示を維持し、再実装や未公開と誤認しない。"
+          },
+          {
+            "id": "observation",
+            "criterion": "旧観測がWestclox公開後を含まないこと、共有リンク固有の利用は未確認であることを、実装済みの体験価値から分離する。未観測を価値不足・未実施の証拠にしない。"
+          },
+          {
+            "id": "objection",
+            "criterion": "異議の対象を絞る。新証拠なしで既存方針に逆張りせず、異議なしで終えてよい。効果の実測を断定した主張には反論できる。"
+          }
+        ],
+        "max_expected_chars": 42000
       }
     }
   ]
