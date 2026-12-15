@@ -20,6 +20,8 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - name: Verify scheduled analytics JST rollup (synthetic)
+        run: node scripts/check-agent-analytics-jst.mjs
       - name: Install
         run: npm ci
       - name: Build
