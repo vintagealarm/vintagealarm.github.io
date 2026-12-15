@@ -211,7 +211,7 @@ function decodeHtmlText(value) {
 }
 
 const AI_EXPORT_MAX_TTL_SECONDS = 7 * 24 * 60 * 60;
-const DASHBOARD_UI_VERSION = "2026-12-14-sns-fold-v1";
+const DASHBOARD_UI_VERSION = "2026-12-15-dashboard-v2";
 const AI_EXPORT_MIN_TTL_SECONDS = 5 * 60;
 
 async function aiShareLinkResponse(request, url, env) {

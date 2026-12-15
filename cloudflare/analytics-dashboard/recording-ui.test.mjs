@@ -36,3 +36,23 @@ test('a slow previous answer cannot overwrite a new period',async()=>{
   resolvers[0](Response.json({...data(7),range:'24h'}));await first;
   assert.doesNotMatch(mount.innerHTML,/7回/);
 });
+
+test('recording UI and authenticated Analytics both supersede the old SNS dashboard', async () => {
+  const uiVersion = html.match(/const DASHBOARD_UI_VERSION\s*=\s*"([^"]+)";/)?.[1];
+  assert.ok(uiVersion, 'dashboard HTML must declare the UI version');
+  assert.notEqual(uiVersion, '2026-12-14-sns-fold-v1', 'old tabs need a version change to reload');
+  assert.ok(uiVersion >= '2026-12-15');
+  const headers = { Authorization: 'Basic ' + btoa('admin:' + password) };
+  const result = await entry.fetch(new Request('https://dashboard.test/api/analytics?range=24h', { headers }), {
+    DASHBOARD_PASSWORD: password, CF_API_TOKEN: 'fixture', CF_ACCOUNT_ID: 'fixture',
+    ANALYTICS_FETCH: async (_url, options) => {
+      const query = JSON.parse(options.body).query;
+      const account = query.includes('VintageAlarmTrend')
+        ? { totals: [], acquisition: [], navigation: [] }
+        : Object.fromEntries(['total', 'pages', 'channels', 'referers', 'flowSummary', 'flows', 'entries', 'countries', 'devices'].map(k => [k, []]));
+      return Response.json({ data: { viewer: { accounts: [account] } } });
+    },
+  });
+  assert.equal(result.status, 200);
+  assert.equal((await result.json()).dashboardUiVersion, uiVersion);
+});

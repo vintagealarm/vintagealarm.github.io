@@ -2956,3 +2956,13 @@
 - **検証状態**：日英独の出力と他ページへの混入を検査。公開後の反映確認とiPhone Safari実機の検証は別とする。
 - **関連**：[Westclox記事](src/content/watches/westclox-watchlarm.md)、[操作図](src/components/WestcloxAlarmDemo.astro)、[配信前検査](scripts/check-westclox-alarm-demo.mjs)。
 - **日時根拠**：実装承認を受領した時刻 2026-12-15T03:03:40Z → 2026-12-15 12:03 JST。
+
+### 2026-12-15 16:50 JST — 音源別の再生テストを継続し、管理画面の版を更新
+
+- **変更**：音源の再生判定・集計・画面のテストを既存のAnalytics検査に追加。管理画面とAPIが返す版を一致させ、旧画面からの更新を検査する。
+- **理由**：従来の検査だけでは新しいテストが実行されず、開いたままの旧画面も更新を検知できなかった。
+- **旧状態・棄却**：手元のテスト結果のみで配備を判断しない。音源別の計測は既定でオフを維持する。
+- **影響範囲**：変更検査と管理画面の版。再生ボタン、音源、集計の対象、公開ページの表示は変更しない。
+- **検証状態**：旧版で検査の失敗を再現。更新後の版とAPIの一致を隔離環境で検査。実機での試聴と本番の受け入れ条件は別途確認する。
+- **関連**：[Analytics検査](.github/workflows/check-analytics-worker.yml)、[管理画面](cloudflare/analytics-dashboard/worker.js)、[画面テスト](cloudflare/analytics-dashboard/recording-ui.test.mjs)。
+- **日時根拠**：作業端末の時計 2026-12-15T07:50:09Z → 2026-12-15 16:50 JST。
