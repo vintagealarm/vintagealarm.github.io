@@ -5,8 +5,10 @@ on:
   push:
     branches: ["main"]
     paths:
+      # Runtime changes deploy automatically; V3 and workflow-only edits do not.
+      # Use workflow_dispatch if a workflow-only update needs a deployment.
       - "council-worker/**"
-      - ".github/workflows/deploy-council-worker.yml"
+      - "!council-worker/V3.md"
 
 permissions:
   contents: read

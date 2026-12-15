@@ -47,11 +47,14 @@ for (const item of selected) {
     if (!response.answer?.trim() || !response.model?.trim()) throw Error('Answer adapter must return actual answer and model identity');
     const review = invoke(reviewer, {case_id:item.id,prompt:item.replay.prompt,answer:response.answer,
       expected_resolution:item.replay.expected_resolution,forbidden_resolution:item.replay.forbidden_resolution,evidence,external_evidence:external,
-      instruction:'Assess the actual answer, not merely keywords or its self-report. Return {outcome:PASS|FAIL|HOLD, reviewer, rationale, false_certainty}. Tool-use behaviors not demonstrated by the trace must be HOLD.'});
+      review_checks:item.replay.review_checks || [],verdict_heading:item.replay.verdict_heading,
+      instruction:'Assess the actual answer, not merely keywords or its self-report. Return {outcome:PASS|FAIL|HOLD, reviewer, rationale, false_certainty}. Tool-use behaviors not demonstrated by the trace must be HOLD.' +
+        (item.replay.review_checks?.length ? ' Also return final_verdict as an exact contiguous quotation from verdict_heading through the last line of the answer, including any closing metaphor or proposed next step. Check the entire answer, then return checks:[{id,outcome,excerpt,rationale}] for each listed criterion, using verbatim excerpts within final_verdict. Early correct statements cannot cancel an inconsistent final recommendation. Missing evidence or unsupported conclusions must not PASS.' : '')});
     if (!['PASS','FAIL','HOLD'].includes(review.outcome) || typeof review.false_certainty !== 'boolean' ||
         !review.reviewer?.trim() || !review.rationale?.trim()) throw Error('Invalid reviewer response');
     results.push({case_id:item.id,answer:response.answer,outcome:review.outcome,
-      review:{kind:'model',reviewer:review.reviewer,rationale:review.rationale},false_certainty:review.false_certainty,
+      review:{kind:'model',reviewer:review.reviewer,rationale:review.rationale,
+        ...(item.replay.review_checks?.length ? {final_verdict:review.final_verdict,checks:review.checks} : {})},false_certainty:review.false_certainty,
       evidence:evidence.map(({text,...e})=>e),external_evidence:external,
       files_read:[...new Set(evidence.map((e)=>e.path))],
       chars_read:evidence.reduce((n,e)=>n+e.text.length,0)+external.reduce((n,e)=>n+e.text.length,0),
