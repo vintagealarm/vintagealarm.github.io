@@ -996,7 +996,7 @@ const specimens = orderedSlugs
                       <div id={id ? `listen-${id}` : undefined} data-recording-target={id} tabindex={id ? '-1' : undefined}>
                         <p>{copy.recordingLabel(recording.label)}</p>
                         {recording.src?.trim() ? (
-                          <audio controls preload="none" src={`${base}${recording.src.replace(/^\//, '')}`}></audio>
+                          <audio controls data-recording-id={production ? id : undefined} data-recording-surface={production ? "room" : undefined} data-recording-locale={production ? locale : undefined} preload="none" src={`${base}${recording.src.replace(/^\//, '')}`}></audio>
                         ) : (
                           <button class="audio-pending" type="button" disabled>
                             <span>{copy.audioPending}</span>
@@ -1029,6 +1029,10 @@ const specimens = orderedSlugs
       </section>
     </main>
 
+    <script>
+      import { installRecordingMetrics } from '../../../lib/recording-play.mjs';
+      if (import.meta.env.PUBLIC_RECORDING_PLAY_ENABLED === 'true') installRecordingMetrics(window);
+    </script>
     <script is:inline>
       (() => {
         const categoryButtons = [...document.querySelectorAll('button[data-category]')];

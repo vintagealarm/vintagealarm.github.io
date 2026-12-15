@@ -239,3 +239,18 @@ Validation: `node check-analytics-archive.mjs`, `node check-entry-worker.mjs`, `
 A single tap of either button copies its contents. Safari requires a clipboard write to start inside the click gesture. The production handlers now synchronously call `navigator.clipboard.write([new ClipboardItem({ "text/plain": Promise<Blob> })])`, allowing the signed export or short relay API request to finish afterward. This fixes the prior `await fetch(...); clipboard.writeText(...)` ordering that routinely fell back to the iOS manual text-selection prompt. `COPIED` is shown only after successful write; failures show `ERROR`, not `READY` or a manual copy dialog. Existing payload format, auth, expiry and discovery integration are unchanged. Test with `node check-clipboard-gesture.mjs`.
 
 This is **one tap to copy**, not silent clipboard modification on page load or automatic pasting into ChatGPT; browser security requires a user gesture and blocks cross-app paste automation.
+
+## 音源別に記録された再生回数（初期設定はオフ）
+
+TOPの2音源と試聴室の8音源を、音源ID・掲載場所・ページ言語ごとに集計する。再生中にメディア上の位置が計0.4秒進んだとき、音源ごとに1回。シーク、読込、エラー、プレーヤー上のミュート・音量ゼロは除く。一時停止からの再開は重複させず、TOPの停止操作・再生終了後の再生は新しい1回とする。端末の消音状態、人が聴いたか、人数、聴了は判定しない。
+
+- 送信するのは音源ID、場所、言語、その再生限りの乱数のみ。既存の除外設定を開始時・送信時に参照し、読み取れなければ送らない。認証情報や参照URLを付けない。再送はしない。
+- 保存するのはサーバー時刻の分単位の合計、上限管理用の単位時間と件数、重複防止の一時ハッシュと失効時刻。ハッシュは15分で失効し、アラームで削除する。合計には保存期限を設けない。到着・日次アーカイブとは別の名前付きオブジェクトを使う。
+- 集計は認証済みの専用GETだけ。通常の解析、共有・AI向けデータには含めない。表示は直近の確定分まで。CUSTOMは日本時間の日付で指定する。開始前は「未計測」、開始をまたぐ場合は開始後のみ。取得失敗と記録0件は区別する。送信除外・通信障害・受付制限による未着は復元できない。Originは人による再生の証明ではない。
+
+### 検証と有効化の順序
+
+1. Node 22.13以降で `node --test cloudflare/analytics-dashboard/recording*.test.mjs`。実音源試験は隔離環境でのみ、ビルド変数 `PUBLIC_RECORDING_PLAY_ENABLED=true` を設定して `npm run build`、PlaywrightとM4Aを再生できるブラウザーで `node scripts/check-recording-play.mjs` を実行する。ブラウザーの選択は `RECORDING_BROWSER_CHANNEL`。テストは全通信をローカルで受け、実際の集計に書き込まない。
+2. 有効化前に告知・除外手段・費用を確認する。Workerはオフのまま認証と非公開範囲を検証する。検証専用環境で既存SQLiteオブジェクトの名前分離・再起動後の保存・削除アラームを確認し、専用のレート制限バインディング `RECORDING_PLAY_GATE` を検証する。共有の識別子を流用しない。分・日ごとの全体上限はエッジ制限の代わりにはならない。
+3. いずれかが未確認ならオフを維持する。公開承認後、Workerに将来のUTC正分 `RECORDING_PLAY_FROM`（形式：`YYYY-MM-DDTHH:mm:00.000Z`）と `RECORDING_PLAY_ENABLED=true` を設定し、開始前にサイトのビルド変数を有効にして反映を確認する。未設定・開始前・認証設定不足・制限または保存先の利用不可では書き込まない。サイトは送信失敗にかかわらず再生できる。反映が遅れた場合は開始時刻を繰り下げる。
+4. 停止はWorkerの有効化フラグを外し、その後サイトをオフで再構築する。現行の開始時刻は連続した計測期間を1つだけ表す。中断後、旧開始時刻で再開してはならない。中断前も含める場合は、欠測期間を表現できるまで再開しない。
