@@ -129,7 +129,7 @@ const schema = {
 
       {watch.video && <AlarmVideo video={watch.video} title={`${watch.brand} ${watch.model}`} lang="de" />}
       <SpecimenGallery items={entry.specimenGallery} title={`${watch.brand} ${watch.model}`} lang="de" />
-      <DeepDive items={entry.deepDive} lang="de" />
+      <DeepDive watchSlug={preview || research ? undefined : watch.slug} items={entry.deepDive} lang="de" />
       <Sources sources={entry.sources} meta={entry.sourceMeta} lang="de" />
 
       <nav class="german-related-nav shell" aria-label="Navigation zu verwandten Uhren">

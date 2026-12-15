@@ -1,0 +1,146 @@
+---
+const { lang = 'ja' } = Astro.props;
+const copy = {
+  ja: { title: 'アラーム針を動かす', plunger: '2時位置のプッシャーを押す', position: 'アラーム針の位置', presses: '押した回数', rotations: '周回数', press: '1回押す', reset: 'リセット', hint: '図の2時位置を押すと、アラーム針が反時計回りに12分動く。' },
+  en: { title: 'Move the alarm hand', plunger: 'Press the pusher at 2 o’clock', position: 'Alarm hand position', presses: 'Presses', rotations: 'Turns', press: 'Press once', reset: 'Reset', hint: 'Press the pusher at 2 o’clock to move the alarm hand back 12 minutes.' },
+  de: { title: 'Alarmzeiger verstellen', plunger: 'Drücker bei 2 Uhr betätigen', position: 'Position des Alarmzeigers', presses: 'Betätigungen', rotations: 'Umdrehungen', press: 'Einmal drücken', reset: 'Zurücksetzen', hint: 'Ein Druck bei 2 Uhr dreht den Alarmzeiger um 12 Minuten zurück.' },
+} as const;
+const c = copy[lang as keyof typeof copy] ?? copy.ja;
+---
+<div id="w5-try" role="group" aria-label={c.title} aria-describedby="w5-hint" hidden>
+  <div class="figure">
+    <div class="face">
+<svg viewBox="0 0 240 240" aria-hidden="true" focusable="false">
+            <g stroke="#58634e" fill="#e1e4da" stroke-width="1.35" stroke-linejoin="round"><g id="watchlarm-faceted-lugs" stroke-width="1.08"><g><path d="M55 40 L47 13 Q46 10 49 8 L63 1 Q66 0 66.3 3.7 L69 27 L67 36Z" fill="#d5dbcf"/><path d="M49 12 L64 5 L66 26 L53 31Z" fill="#b9c1af" stroke="none"/><path d="M53 32 L67 26 L68 29 L54 36Z" fill="#f7f8f4" stroke="none"/><path d="M57 39 L68 32" fill="none" stroke-width=".8"/></g><g transform="translate(236 0) scale(-1 1)"><path d="M55 40 L47 13 Q46 10 49 8 L63 1 Q66 0 66.3 3.7 L69 27 L67 36Z" fill="#d5dbcf"/><path d="M49 12 L64 5 L66 26 L53 31Z" fill="#b9c1af" stroke="none"/><path d="M53 32 L67 26 L68 29 L54 36Z" fill="#f7f8f4" stroke="none"/><path d="M57 39 L68 32" fill="none" stroke-width=".8"/></g><g transform="translate(0 240) scale(1 -1)"><path d="M55 40 L47 13 Q46 10 49 8 L63 1 Q66 0 66.3 3.7 L69 27 L67 36Z" fill="#d5dbcf"/><path d="M49 12 L64 5 L66 26 L53 31Z" fill="#b9c1af" stroke="none"/><path d="M53 32 L67 26 L68 29 L54 36Z" fill="#f7f8f4" stroke="none"/><path d="M57 39 L68 32" fill="none" stroke-width=".8"/></g><g transform="translate(236 240) scale(-1 -1)"><path d="M55 40 L47 13 Q46 10 49 8 L63 1 Q66 0 66.3 3.7 L69 27 L67 36Z" fill="#d5dbcf"/><path d="M49 12 L64 5 L66 26 L53 31Z" fill="#b9c1af" stroke="none"/><path d="M53 32 L67 26 L68 29 L54 36Z" fill="#f7f8f4" stroke="none"/><path d="M57 39 L68 32" fill="none" stroke-width=".8"/></g></g>
+              <rect x="10" y="104" width="9" height="34" rx="2"/>
+              <path d="M12 109v15m2-15v15" stroke-width=".9"/>
+              <rect x="218" y="110" width="8" height="20" rx="1"/>
+              <rect x="223" y="106" width="11" height="28" rx="2"/>
+              <path d="M225 110h7m-7 4h7m-7 4h7m-7 4h7m-7 4h7m-7 4h7" stroke-width=".9"/>
+              <g transform="rotate(60 118 120)">
+                <rect x="111" y="9" width="14" height="13" rx="1" fill="#f7f8f4"/>
+                <g id="plunger" stroke="#934932">
+                  <rect x="114" y="4" width="8" height="9" fill="#f7f8f4"/>
+                  <rect x="107.5" y="1" width="21" height="8.5" rx="2" fill="#934932"/>
+                  <path d="M110 4h16" stroke="#e7beaa" stroke-width="1"/>
+                </g>
+              </g>
+              <circle cx="118" cy="120" r="103.8" fill="#dfe3d7"/>
+              <circle cx="118" cy="120" r="100.7" fill="#fafbf8" stroke-width=".7" stroke="#96a28a"/>
+              <circle cx="118" cy="120" r="97.3" fill="#f7f8f4" stroke-width="1.1"/>
+            </g>
+            <g stroke="#58634e" stroke-width="1.05"> {
+              Array.from({length:60}, (_, index) => (
+                index % 5 === 0
+                  ? <circle cx="118" cy="60" r="2.2" fill="#a4a98f" stroke-width="1.15" transform={`rotate(${index * 6} 118 120)`} />
+                  : <path d="M118 58v3.7" transform={`rotate(${index * 6} 118 120)`} />
+              ))
+            } </g>
+            <g fill="#616548"><path d="M113.8 30L118 31.8L122.2 30L119.4 54L116.6 54Z" transform="rotate(30 118 120)"/><path d="M113.8 30L118 31.8L122.2 30L119.4 54L116.6 54Z" transform="rotate(90 118 120)"/><path d="M113.8 30L118 31.8L122.2 30L119.4 54L116.6 54Z" transform="rotate(150 118 120)"/><path d="M113.8 30L118 31.8L122.2 30L119.4 54L116.6 54Z" transform="rotate(210 118 120)"/><path d="M113.8 30L118 31.8L122.2 30L119.4 54L116.6 54Z" transform="rotate(270 118 120)"/><path d="M113.8 30L118 31.8L122.2 30L119.4 54L116.6 54Z" transform="rotate(330 118 120)"/></g>
+            <g fill="#484d38" font-family="Arial, sans-serif" font-size="22" font-weight="600" text-anchor="middle">
+              <text x="118" y="50">12</text><text x="185" y="89">2</text><text x="185" y="166">4</text>
+              <text x="118" y="205">6</text><text x="51" y="166">8</text><text x="51" y="89">10</text>
+            </g>
+            <g text-anchor="middle" fill="#58634e">
+              <text x="118" y="94" font-family="Arial,sans-serif" font-size="12" font-weight="500" letter-spacing=".7">Westclox</text>
+              <text x="118" y="158" fill="#934932" font-family="Arial,sans-serif" letter-spacing="1.5" font-size="9.5">ALARM</text>
+            </g>
+            <g id="watchlarm-fixed-time" stroke-linejoin="round">
+<path id="w5-hour-hand" transform="rotate(304 118 120)" d="M115 124 L114.4 111 L112.5 103 L118 68 L123.5 103 L121.6 111 L121 124 Z" fill="#aba283" fill-opacity=".33" stroke="#817960" stroke-opacity=".62" stroke-width=".95"/>
+<path transform="rotate(304 118 120)" d="M116.9 112 L115.5 102 L118 76 L120.5 102 L119.1 112 Z" fill="#f7f5e8" fill-opacity=".67" stroke="#817960" stroke-opacity=".36" stroke-width=".65"/>
+<path id="w5-minute-hand" transform="rotate(48 118 120)" d="M115.9 124 L114.8 112 L112.8 102 L118 43 L123.2 102 L121.2 112 L120.1 124 Z" fill="#aba283" fill-opacity=".33" stroke="#817960" stroke-opacity=".62" stroke-width=".95"/>
+<path transform="rotate(48 118 120)" d="M116.8 110 L115.6 102 L118 52 L120.4 102 L119.2 110 Z" fill="#f7f5e8" fill-opacity=".67" stroke="#817960" stroke-opacity=".36" stroke-width=".65"/>
+</g><g id="needle" class="rest" fill="#934932" stroke="#934932" stroke-linejoin="round">
+              <path d="M118 120V81" stroke="#716c54" stroke-width="1.15"/>
+              <path d="M118 68.5L124.2 81L111.8 81Z" stroke-width="2.25" fill="none"/>
+            </g>
+            <circle cx="118" cy="120" r="5.15" fill="#999078" fill-opacity=".44" stroke="#71694e" stroke-opacity=".83" stroke-width="1.15"/>
+            <circle cx="118" cy="120" r="2.1" fill="#756e54"/>
+          </svg>
+      <button id="pin" type="button" aria-label={c.plunger} aria-controls="w5-readout"></button>
+    </div>
+    <div class="reading" id="w5-readout" role="status" aria-live="polite" aria-atomic="true">
+      <span class="label">{c.position}</span>
+      <span id="position">12:00</span>
+      <div class="stats">
+        {lang === 'ja' ? <><span><span class="w5-sr">{c.presses}：</span><b id="count">0</b>回</span><span><span class="w5-sr">{c.rotations}：</span><b id="rounds">0</b>周</span></> :
+          <><span>{c.presses}: <b id="count">0</b></span><span>{c.rotations}: <b id="rounds">0</b></span></>}
+      </div>
+    </div>
+    <div class="controls">
+      <button id="push" type="button" aria-controls="w5-readout">{c.press}</button>
+      <button id="reset" type="button" aria-controls="w5-readout">{c.reset}</button>
+    </div>
+  </div>
+  <div id="w5-hint">{c.hint}</div>
+<script is:inline data-astro-rerun>
+(() => {
+  function init() {
+    const demo = document.querySelector('#w5-try');
+    if (!demo || demo.dataset.ready) return;
+    const pin = demo.querySelector('#pin');
+    const push = demo.querySelector('#push');
+    const reset = demo.querySelector('#reset');
+    const needle = demo.querySelector('#needle');
+    const position = demo.querySelector('#position');
+    const count = demo.querySelector('#count');
+    const rounds = demo.querySelector('#rounds');
+    if (!pin || !push || !reset || !needle || !position || !count || !rounds) return;
+    let presses = 0;
+    const update = () => {
+      const minutes = ((-presses * 12) % 720 + 720) % 720;
+      position.textContent = `${Math.floor(minutes / 60) || 12}:${String(minutes % 60).padStart(2,'0')}`;
+      count.textContent = String(presses);
+      rounds.textContent = String(Math.floor(presses / 60));
+      needle.style.setProperty('--w5-angle', `${-presses * 6}deg`);
+    };
+    const advance = () => { needle.classList.remove('rest'); presses++; update(); };
+    pin.addEventListener('click',advance);
+    push.addEventListener('click',advance);
+    reset.addEventListener('click',() => { needle.classList.add('rest'); presses = 0; update(); });
+    demo.dataset.ready = '1';
+    demo.hidden = false;
+  }
+  init();
+})();
+</script>
+<style is:inline>
+#w5-try{margin:1.5rem 0 1.65rem;padding:1.15rem 0 .9rem;border-block:1px solid var(--rule);line-height:1.5;color:var(--ink)}
+#w5-try .figure{margin:auto;max-width:30rem;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);align-items:center;column-gap:clamp(.5rem,3vw,2rem);row-gap:.65rem}
+#w5-try .face{position:relative;width:min(100%,220px);justify-self:center}
+#w5-try .face svg{display:block;width:100%;height:auto}
+#w5-try #needle{transform-box:view-box;transform-origin:118px 120px;transform:rotate(var(--w5-angle,0deg));transition:transform 115ms ease-out}
+#w5-try #needle.rest{transition:none}
+#w5-try #plunger{transition:transform 90ms ease-out}
+#w5-try .face:has(#pin:active) #plunger{transform:translateY(4px)}
+#w5-try button{appearance:none;font:500 .9rem/1.3 var(--sans,sans-serif);color:var(--ink);background:none;border:0;border-radius:0;cursor:pointer;min-width:44px;min-height:44px;padding:0;touch-action:manipulation;user-select:none}
+#w5-try button:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+#w5-try #pin{position:absolute;top:26%;left:90%;transform:translate(-50%,-50%);width:44px;height:44px}
+#w5-try .reading{min-width:0;display:grid;justify-items:center;text-align:center;color:var(--soft);font:400 .8rem/1.5 var(--sans,sans-serif);font-variant-numeric:tabular-nums}
+#w5-try .label{font-size:.75rem;letter-spacing:.035em}
+#w5-try #position{display:block;color:var(--red);font:400 clamp(1.9rem,7vw,3rem)/1.15 Georgia,serif;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+#w5-try .stats{display:flex;flex-wrap:wrap;justify-content:center;gap:.2rem .55rem;width:100%;margin-top:.45rem;padding-top:.45rem;border-top:1px solid var(--rule)}
+#w5-try .w5-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#w5-try .stats b{color:var(--ink);font-weight:500}
+#w5-try .controls{grid-column:1/-1;display:grid;grid-template-columns:1.15fr 1fr;gap:.55rem;align-items:center}
+#w5-try #push{border:1px solid var(--rule);color:var(--ink);background:color-mix(in srgb,var(--paper),var(--soft) 6%)}
+#w5-try #reset{color:var(--soft);text-decoration:underline;text-decoration-color:var(--rule);text-underline-offset:.25em}
+#w5-try #w5-hint{text-align:center;margin-top:.55rem;color:var(--soft);font:400 .8rem/1.65 var(--sans,sans-serif)}
+@media (hover:hover){
+#w5-try #push:hover{border-color:var(--soft)}
+#w5-try #reset:hover{text-decoration-color:currentColor}
+}
+@media (min-width:600px){
+#w5-try .face{grid-row:1/3}
+#w5-try .reading{align-self:end}
+#w5-try .controls{grid-column:2;align-self:start;grid-template-columns:1fr;gap:0;width:min(100%,11rem);justify-self:center}
+}
+@media (prefers-reduced-motion:reduce){
+#w5-try #needle, #w5-try #plunger{transition:none}
+}
+@media (forced-colors:active){
+#w5-try button{outline:1px solid ButtonText}
+#w5-try #needle path{stroke:CanvasText}
+}
+</style>
+</div>
