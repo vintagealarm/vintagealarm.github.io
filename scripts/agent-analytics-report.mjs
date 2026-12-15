@@ -4,6 +4,7 @@
 import { analyticsResponse } from "../cloudflare/analytics-dashboard/worker.js";
 import { buildAgentAnalyticsReport } from "../cloudflare/analytics-dashboard/agent-analytics-report.js";
 import { TRACKED_PAGE_NAMES, X_PROFILE_TRACKING } from "../cloudflare/analytics-dashboard/profile-worker.js";
+import { jstSevenDayTrend } from "./agent-analytics-jst.mjs";
 
 const allowedPages = new Set([...Object.keys(TRACKED_PAGE_NAMES), X_PROFILE_TRACKING.path]);
 
@@ -21,7 +22,7 @@ const reports = [];
 for (const range of windows) {
   const url = new URL("https://agent-runner.invalid/api/analytics");
   url.searchParams.set("range", range);
-  url.searchParams.set("bucket", "auto");
+  url.searchParams.set("bucket", range === "7d" ? "1h" : "auto");
   let response;
   try {
     response = await analyticsResponse(url, env);
@@ -33,6 +34,7 @@ for (const range of windows) {
     throw new Error("Cloudflare GraphQL refused " + range + " analytics with status " + response.status);
   }
   const payload = await response.json();
+  if (range === "7d" && payload.combined) payload.combined.trend = jstSevenDayTrend(payload);
   const report = buildAgentAnalyticsReport(payload, range, allowedPages);
   if (report.integrityStatus === "FAIL") {
     throw new Error("Analytics integrity FAIL in " + range + "; refuse to publish report");
