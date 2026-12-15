@@ -10,6 +10,8 @@ VINTAGE ALARMのOWNER'S NOTE用Google Slidesを、再利用可能なPNG資産と
 
 Google Slides本体が制作正本です。PNGは派生成果物であり、レイアウトや翻訳をPNG側で修正しません。
 
+2026-12-14版の公開画像は、元スライドを変更せず、承認済みの校正用コピーから書き出しました。元スライドをそのまま書き出すと、校正箇所が旧表記に戻ります。公開画像21枚の照合値は `scripts/check-build-output.mjs` を参照してください。
+
 ## Export contract
 
 - Format: PNG
@@ -20,7 +22,7 @@ Google Slides本体が制作正本です。PNGは派生成果物であり、レ�
 - API metadataだけでなく、ダウンロードしたPNGのIHDRを読み、実ピクセル寸法も1600 × 2233でなければFAILする
 - 生成PNGは通常Gitへcommitせず、`artifacts/owner-note-slides/` またはGitHub Actions artifactとして扱う
 
-2026-10-05の現物確認では、manifestに登録した現行18 slide objectIdすべてについて、connected Google Slidesから`LARGE` PNGが1600 × 2233で返ることを確認済みです。
+2026-10-05の現物確認では、当時のmanifestに登録した18 slide objectIdすべてについて、connected Google Slidesから`LARGE` PNGが1600 × 2233で返ることを確認済みです。
 
 ## Local usage
 
@@ -28,7 +30,7 @@ Google Slides本体が制作正本です。PNGは派生成果物であり、レ�
 
     npm run owner-note-slides:list
 
-全18枚を書き出す:
+全21枚を書き出す:
 
     GOOGLE_SERVICE_ACCOUNT_JSON='{"...":"..."}' npm run owner-note-slides:export
 
@@ -44,7 +46,7 @@ Google Slides本体が制作正本です。PNGは派生成果物であり、レ�
 
 ### One-time authentication setup
 
-このGoogle Slidesは現在privateです。公開リンク化はしません。
+書き出しのためにGoogle Slidesの共有範囲を変更しません。
 
 1. Google Cloud側でSlides APIを利用できるservice accountを用意する
 2. service accountの`client_email`へ、このpresentationだけをViewerとして共有する

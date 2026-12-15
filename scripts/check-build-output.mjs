@@ -1,4 +1,5 @@
 import './check-owner-photo-attribution.mjs';
+import './check-research-index.mjs';
 import { checkTopB2 } from './top-b2.mjs';
 import { recordingIdFor } from '../src/lib/recording-links.mjs';
 import fs from 'node:fs';
@@ -15,13 +16,29 @@ const reversedPierceRecordings = [
   { uuid: '7ee4f3e8-7035-4031-8477-c69db0c974a7', publicId: 'pierce-signal', audio: 'duofon-silent.m4a' },
   { uuid: '17b16950-6826-473f-8ba0-e5e891fb1bbd', publicId: 'pierce-wecker', audio: 'duofon-waker.m4a' },
 ];
-// The user-supplied Basis OWNER'S NOTE PNGs are byte-for-byte preserved.
+// Pierce Duofon: verify the approved language-specific PNGs and their WATCH routes.
 for (const [lang, route, expectedSha] of [
-  ['ja', 'basis-alarm/index.html', '83af7468829b34f2b965b558eede6a6b01342038069fdeb3fdf42fbabe5c69be'],
-  ['en', 'en/basis-alarm/index.html', 'f075b424a32bbf4d79e32c6dbca29330e3fa17081f7c83a91ec6e92bd66c0277'],
-  ['de', 'de/basis-alarm/index.html', '4167ce8b82398a8a35088c842de143f331f4c67af94161bcb74077da124f7aad']
+  ['ja', 'pierce-duofon/index.html', '8ac2b98fb262c006afd29f0334b86bd508dd56c8159d048c235d341413de90a1'],
+  ['en', 'en/pierce-duofon/index.html', '263ea832ebead6575d3320b8c999bf109c71117020f8e74cbde38abf415b9790'],
+  ['de', 'de/pierce-duofon/index.html', '303bbea2e374b84a00af8bffd7a6e5a043b9043f5aa5b65697e584599958be05']
 ]) {
-  const assetPath = `images/basis-alarm/owners-note-${lang}-20261009.png`;
+  const assetPath = `images/pierce-duofon/owners-note-${lang}-20261214.png`;
+  const image = path.join(dist, assetPath);
+  if (!fs.existsSync(image) || createHash('sha256').update(fs.readFileSync(image)).digest('hex') !== expectedSha) {
+    failures.push('Pierce ' + lang + ': approved OWNER\'S NOTE PNG missing or changed');
+  }
+  const html = path.join(dist, route);
+  if (!fs.existsSync(html) || !fs.readFileSync(html, 'utf8').includes('/' + assetPath)) {
+    failures.push('Pierce ' + lang + ': wrong OWNER\'S NOTE image');
+  }
+}
+// The approved Basis OWNER'S NOTE PNGs are byte-for-byte preserved.
+for (const [lang, route, expectedSha] of [
+  ['ja', 'basis-alarm/index.html', '07e84184c6f4db00e76f6e6756fcf456751bc83b859fbd684ed0102349f588ff'],
+  ['en', 'en/basis-alarm/index.html', 'a79b633f1d079dcd6c35bf6a3f6abb871ea4b914914d37fc7d77d0a4d0521ab2'],
+  ['de', 'de/basis-alarm/index.html', '20b11c321a9d826e28449c3205a47034dafd2ab6f6e3195a9e594b5b3857bfbc']
+]) {
+  const assetPath = `images/basis-alarm/owners-note-${lang}-20261214.png`;
   const image = path.join(dist, assetPath);
   if (!fs.existsSync(image)) {
     failures.push(`Basis ${lang}: OWNER'S NOTE PNG missing from build output`);
@@ -34,19 +51,19 @@ for (const [lang, route, expectedSha] of [
     failures.push(`Basis ${lang}: OWNER'S NOTE page does not reference correct language PNG`);
   }
 }
-// Citizen OWNER'S NOTE replacement: verify the three user-uploaded original PNGs byte-for-byte.
+// Citizen OWNER'S NOTE replacement: verify the three approved PNGs byte-for-byte.
 for (const [lang, route, expectedSha] of [
-  ['ja', 'citizen-alarm/index.html', 'bf3dcacb73c1daeec3bbe03dc54e11d839463d7d72bb1a1576f9f476b325a444'],
-  ['en', 'en/citizen-alarm/index.html', '95f28ea000801f97aa36a36a15d2ac8850aaa2afe99e49603d1abf7aa3eee22a'],
-  ['de', 'de/citizen-alarm/index.html', 'a6bd0511ff37df71109881c52c5c3333f2654a1d038d7707d0987a95f87c2853']
+  ['ja', 'citizen-alarm/index.html', '16110cd25232b48d23e20e866f929b60cc71a943a7d8c5716e1d6f902c11cf33'],
+  ['en', 'en/citizen-alarm/index.html', '9dc335d573cf8469dbc0168c0ca908ed067cf328b99d0e9886c3a818b5940c74'],
+  ['de', 'de/citizen-alarm/index.html', '82bef9eff8d7822a8005737fb2efd6822a2fdadf69dcb1fc60fcc1641fb61199']
 ]) {
-  const assetPath = `images/citizen-alarm/owners-note-${lang}-20261010.png`;
+  const assetPath = `images/citizen-alarm/owners-note-${lang}-20261214.png`;
   const file = path.join(dist, assetPath);
   if (!fs.existsSync(file)) {
     failures.push(`Citizen ${lang}: original PNG missing from build output`);
   } else {
     const sha = createHash('sha256').update(fs.readFileSync(file)).digest('hex');
-    if (sha !== expectedSha) failures.push(`Citizen ${lang}: PNG differs from user-uploaded original`);
+    if (sha !== expectedSha) failures.push(`Citizen ${lang}: PNG differs from approved export`);
   }
   const html = path.join(dist, route);
   if (!fs.existsSync(html) || !fs.readFileSync(html, 'utf8').includes(`/${assetPath}`)) {
@@ -54,13 +71,13 @@ for (const [lang, route, expectedSha] of [
   }
 }
 // Westclox Watchlarm OWNER'S NOTE: verify exact staged PNG output bytes and language-specific routes.
-// JA and DE sources were pixel-hash verified against the user uploads before staging; EN is byte-identical.
+// Match the approved export in every language.
 for (const [lang, route, expectedSha] of [
-  ['ja', 'westclox-watchlarm/index.html', '1823351c4d10273ddbf7504bcf95a6ef3d0dc0995ffd72bb9c1835b69e952b74'],
-  ['en', 'en/westclox-watchlarm/index.html', '736afa7fc265c30d988288a79a7149e7ec9136ec5526fce6ad8284b8ec097d26'],
-  ['de', 'de/westclox-watchlarm/index.html', '27cc3d48ca2794e9982ccc3ac472c119c5077ec219ee0155f134eebefcb419b3']
+  ['ja', 'westclox-watchlarm/index.html', '5f12495cd7c290bfa07fda9e40dbdf3eeb77dd78ae9cfa55a871fe8bf7cf4dcb'],
+  ['en', 'en/westclox-watchlarm/index.html', '8941acc68dfc49511418e97e8956507a8c77231aca21deb6502bf740d9ec64bc'],
+  ['de', 'de/westclox-watchlarm/index.html', '10de45199cf97bec01773c0b8960fdecaeace76589720e1adffc7ee6c63edd87']
 ]) {
-  const assetPath = `images/westclox-watchlarm/owners-note-${lang}-20261011.png`;
+  const assetPath = `images/westclox-watchlarm/owners-note-${lang}-20261214.png`;
   const file = path.join(dist, assetPath);
   if (!fs.existsSync(file)) {
     failures.push(`Westclox ${lang}: OWNER'S NOTE PNG missing from built site`);
@@ -73,14 +90,14 @@ for (const [lang, route, expectedSha] of [
     failures.push(`Westclox ${lang}: OWNER'S NOTE page does not reference correct language PNG`);
   }
 }
-// CYMA Time-O-Vox OWNER'S NOTE: verify all three user-uploaded originals byte-for-byte
+// CYMA Time-O-Vox OWNER'S NOTE: verify all three approved exports byte-for-byte
 // and their language-specific built page references.
 for (const [lang, route, expectedSha] of [
-  ['ja', 'cyma-time-o-vox/index.html', '82a834b9ed7446eb55e42b011304c35bc3e6aa67a2a1f13b302d6a5d429bc5ad'],
-  ['en', 'en/cyma-time-o-vox/index.html', 'f39a9cf449238262080a5583f300105b6acbcec775a34bf8363189b1318ca513'],
-  ['de', 'de/cyma-time-o-vox/index.html', '3535e500dadfcb9013928baca404150c4ebb9873662672a0597933d3cd2c3ab3']
+  ['ja', 'cyma-time-o-vox/index.html', '5b55f3eff9b3bc6ca03d195506cd985fc119d38cf5edfec8715bec563840f4b3'],
+  ['en', 'en/cyma-time-o-vox/index.html', '7a1afc8cc72ba00980b4fa04c4719d08456502022174a1075c83237f0ce63361'],
+  ['de', 'de/cyma-time-o-vox/index.html', '924f0c2cfb55b5c3ec94a504539f6e1d4b7d28d193b1f7deef55f383ab2ab242']
 ]) {
-  const assetPath = `images/cyma-time-o-vox/owners-note-${lang}-20261011.png`;
+  const assetPath = `images/cyma-time-o-vox/owners-note-${lang}-20261214.png`;
   const filePath = path.join(dist, assetPath);
   if (!fs.existsSync(filePath)) {
     failures.push(`CYMA ${lang}: OWNER'S NOTE PNG missing from build output`);
@@ -93,14 +110,14 @@ for (const [lang, route, expectedSha] of [
     failures.push(`CYMA ${lang}: OWNER'S NOTE page does not reference correct language PNG`);
   }
 }
-// Wittnauer 10WA OWNER'S NOTE: verify all three user-uploaded originals byte-for-byte
+// Wittnauer 10WA OWNER'S NOTE: verify all three approved exports byte-for-byte
 // and their language-specific built page references.
 for (const [lang, route, expectedSha] of [
-  ['ja', 'wittnauer-10wa/index.html', '9d156ecc68d247f5deb2b68ee1ee26fb083433db33c86d6e21be00eb72c0a526'],
-  ['en', 'en/wittnauer-10wa/index.html', '0d7e08e5dacdd21d6ba5c506982f00253dac0010fa350c2238282d5673cf60c6'],
-  ['de', 'de/wittnauer-10wa/index.html', '0bd9e1a442c4f9e69a4b65a7aa6ae1aa4c4a495e0182dedd7e39df09294e5720']
+  ['ja', 'wittnauer-10wa/index.html', '6e753e51468cb1c0d33a628fe07063a5c110ebc97c2e5f87bdb2577ae1228f58'],
+  ['en', 'en/wittnauer-10wa/index.html', 'efa7424f91e348ac9fd8a266ef25895e4c527467b01138bd75f106efc7f89171'],
+  ['de', 'de/wittnauer-10wa/index.html', 'ff7ae031bfb8053bae430dbaf2397a19be8995e86ec262936054849d926165b7']
 ]) {
-  const assetPath = `images/wittnauer-10wa/owners-note-${lang}-20261014.png`;
+  const assetPath = `images/wittnauer-10wa/owners-note-${lang}-20261214.png`;
   const filePath = path.join(dist, assetPath);
   if (!fs.existsSync(filePath)) {
     failures.push(`Wittnauer ${lang}: OWNER'S NOTE PNG missing from build output`);
@@ -113,16 +130,16 @@ for (const [lang, route, expectedSha] of [
     failures.push(`Wittnauer ${lang}: OWNER'S NOTE page does not reference correct language PNG`);
   }
 }
-// ARSA Blind Alarm OWNER'S NOTE: preserve all three uploaded PNGs byte-for-byte.
+// ARSA Blind Alarm OWNER'S NOTE: preserve all three approved PNGs byte-for-byte.
 // While the normal WATCH routes remain unpublished, verify all three localized previews;
 // once published, verify each generated route instead.
 const arsaPublished = watches.find((watch) => watch.slug === 'arsa-blind-alarm')?.published ?? false;
 for (const [lang, route, expectedSha, sourcePath] of [
-  ['ja', 'arsa-blind-alarm/index.html', '897458909bf1ac603b3f6823f6d1b22b47ead2523e289a26fe0be7fbef7b06c9', 'src/content/watches/arsa-blind-alarm.md'],
-  ['en', 'en/arsa-blind-alarm/index.html', '4d39a4217227a3fc3722f6b4d8066a71624f060bba4fe57e8075299b6a855a39', 'src/layouts/EnglishWatchEntry.astro'],
-  ['de', 'de/arsa-blind-alarm/index.html', '3815acd36e9dcbbc2fd8d3db2b55679218dab11ee29198a8225ebe26a4b39b67', 'src/layouts/GermanWatchEntry.astro']
+  ['ja', 'arsa-blind-alarm/index.html', 'a9ffb4677d8cc768a5b4d129ac402da44eb9ca920cc491d9a411ca7a9ce4580b', 'src/content/watches/arsa-blind-alarm.md'],
+  ['en', 'en/arsa-blind-alarm/index.html', '886632b1a92a2de5b5541bb213aaa45a8c901f530d53b1c242c60a6df7240ce4', 'src/layouts/EnglishWatchEntry.astro'],
+  ['de', 'de/arsa-blind-alarm/index.html', '55ee792f2d9bfc5335fa3b78b7216a14ab49e325e4ea4e15b7158b8ef676ee8f', 'src/layouts/GermanWatchEntry.astro']
 ]) {
-  const assetPath = `images/arsa-blind-alarm/owners-note-${lang}-20261019.png`;
+  const assetPath = `images/arsa-blind-alarm/owners-note-${lang}-20261214.png`;
   const builtAsset = path.join(dist, assetPath);
   if (!fs.existsSync(builtAsset)) {
     failures.push(`ARSA ${lang}: OWNER'S NOTE PNG missing from build output`);
@@ -171,7 +188,7 @@ for (const watch of watches) {
     const previewHtml = fs.readFileSync(previewRoute, 'utf8');
     if (!previewHtml.includes('noindex,nofollow,noarchive')) failures.push('ARSA preview lost search-engine exclusion');
     if (!previewHtml.includes('④ アラームON/OFF')) failures.push('ARSA preview lost corrected guide');
-    if (!previewHtml.includes('/images/arsa-blind-alarm/owners-note-ja-20261019.png')) failures.push('ARSA preview does not reference the Japanese OWNER\'S NOTE PNG');
+    if (!previewHtml.includes('/images/arsa-blind-alarm/owners-note-ja-20261214.png')) failures.push('ARSA preview does not reference the Japanese OWNER\'S NOTE PNG');
     if (!previewHtml.includes('/preview/watch/arsa-blind-alarm/en/')) failures.push('ARSA preview lost EN language switch');
     if (!previewHtml.includes('/preview/watch/arsa-blind-alarm/de/')) failures.push('ARSA preview lost DE language switch');
   }
@@ -384,7 +401,7 @@ if (researchJaPublished) {
       continue;
     }
     const researchHtml = fs.readFileSync(researchPath, 'utf8');
-    for (const marker of ['RESEARCH', 'ARSA BLIND ALARM', 'ちなみに、麻酔針は出ない。', '/images/arsa-blind-alarm/owners-note-ja-20261019.png']) {
+    for (const marker of ['RESEARCH', 'ARSA BLIND ALARM', 'ちなみに、麻酔針は出ない。', '/images/arsa-blind-alarm/owners-note-ja-20261214.png']) {
       if (!researchHtml.includes(marker)) failures.push(`RESEARCH ${slug}: copied source marker missing: ${marker}`);
     }
     if (!researchHtml.includes(researchUrl)) failures.push(`RESEARCH ${slug}: canonical URL missing`);

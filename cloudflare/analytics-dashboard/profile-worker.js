@@ -81,6 +81,9 @@ export const HISTORY_GATEWAY_NAMES = Object.freeze({
 });
 
 export const RESEARCH_PAGE_NAMES = Object.freeze({
+  "/research/": "RESEARCH",
+  "/en/research/": "RESEARCH (EN)",
+  "/de/research/": "RESEARCH (DE)",
   "/research/arsa-blind-alarm/": "ARSA Blind Alarm Research",
   "/how-they-ring/": "How They Ring",
   "/en/how-they-ring/": "How They Ring (EN)",

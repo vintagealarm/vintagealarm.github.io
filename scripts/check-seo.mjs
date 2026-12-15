@@ -10,6 +10,9 @@ const englishWatchSlugs = new Set([...englishEntrySource.matchAll(/^  '([^']+)':
 const germanWatchSlugs = new Set(['pierce-duofon', 'westclox-watchlarm', 'cyma-time-o-vox', 'arsa-blind-alarm']);
 const required = {
   '/': ['WebSite'],
+  '/research/': ['CollectionPage'],
+  '/en/research/': ['CollectionPage'],
+  '/de/research/': ['CollectionPage'],
   '/history/': ['Article', 'BreadcrumbList'],
   '/en/history/': ['Article', 'BreadcrumbList'],
   '/de/history/': ['Article', 'BreadcrumbList'],

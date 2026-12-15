@@ -73,8 +73,8 @@ VINTAGE ALARMは、機械式アラーム腕時計の歴史・実機・音・一�
 - OWNER'S NOTEの新規 `catch` / `ownersNote.lead` 開発・大幅改稿は `SITE_RULES.md` の**全WATCH共通Catch / Lead開発プロトコル**を必須とする。比較母集団は固定の代表数本ではなく、作業時点で `published: true` の日本語WATCHすべて。候補ごとに発案者 / 派生元、VA温度比較、採否・現在状態を保持し、Catch / Leadの実ファイル変更時はCIのcopy provenance gateを通す。
 - WATCH末尾「次の一本」の正本は `src/data/watch-recommendations.ts`
 - WATCH研究メタデータ / 修正履歴の正本は `src/data/watch-research/` と `src/data/watch-research.ts`
-- RESEARCH表示は `src/data/research-settings.json` の `published` で公開可否、`locales` で公開言語を制御する
-- 独立RESEARCHは [`research-settings.json`](src/data/research-settings.json) で `published: false`。**RESEARCH公開対象は日本語のみ。** `locales: ["ja"]` は対象言語で、公開中ではない。通常のARSA WATCHはJA `/arsa-blind-alarm/`、EN `/en/arsa-blind-alarm/`、DE `/de/arsa-blind-alarm/` で公開。`src/content/watches/arsa-blind-alarm.md` の `published: true` が3言語共通release gateで、EN / DE本文は `src/data/watch-locales/arsa-en.json` / `arsa-de.json` のPages CMS編集データを参照。3言語プレビューは `noindex,nofollow,noarchive`・sitemap外。本編04の別録は日英独で公開。
+- 公開済みの別録を案内するRESEARCH索引は `/research/`、`/en/research/`、`/de/research/` で公開。CYMAとARSAの既存記事に案内し、記事のURLは変えない。
+- 上記の索引とは別に、旧「調査中の個体」枠は [`research-settings.json`](src/data/research-settings.json) の `published: false` で非公開。「RESEARCH公開対象は日本語のみ」は旧枠の `locales: ["ja"]` のことで、索引の公開言語には適用しない。通常のARSA WATCHはJA `/arsa-blind-alarm/`、EN `/en/arsa-blind-alarm/`、DE `/de/arsa-blind-alarm/` で公開。`src/content/watches/arsa-blind-alarm.md` の `published: true` が3言語共通release gateで、EN / DE本文は `src/data/watch-locales/arsa-en.json` / `arsa-de.json` のPages CMS編集データを参照。3言語プレビューは `noindex,nofollow,noarchive`・sitemap外。本編04の別録は日英独で公開。
 - 視聴者画面には制作・編集・公開状態のメタ説明を出さない。認証付きプレビューも同様で、保護は認証と `noindex` で行う
 - HOW THEY RING上段の代表機はHISTORY正本の著名機を使う。現行の所有・掲載個体一覧を代表機として転記しない
 - HOW THEY RINGの現行分類は **GONG / CASEBACK の2種類だけ**。詳細機構を第三・第四カテゴリへ増やさない。
@@ -95,7 +95,7 @@ VINTAGE ALARMは、機械式アラーム腕時計の歴史・実機・音・一�
 - active queueと履歴の境界: **open PR = 現在の作業候補、closed / superseded PRとPRなしbranch = 原則HISTORY**。例外は会話または正本で明示的に作業中指定されたbranchのみ。これによりbranch数が増えても、履歴保存と現在作業の発見性を両立する。
 - Manager Control Plane pilot: `.codex/MANAGER_CONTROL_PLANE.md`。Task Envelope field正本は `.codex/TASK_ENVELOPE_TEMPLATE.md`。lifecycle / Chat Audit / VerifierはManager、分野固有CURRENT / write contractは各domain ownerを正とし、このStateへ再定義しない
 - Fail-Closed Inference Guard: `.codex/FAIL_CLOSED_INFERENCE_GUARDS.md` + `.codex/inference-guard-cases.json`。推論規則本文はGuardを正とし、このStateはpointerのみ
-- OWNER'S NOTE Slides PNG exporter: `tools/owner-note-slides/README.md` + `tools/owner-note-slides/manifest.json` + `scripts/export-owner-note-slides.mjs`。制作正本はprivate Google Slides `1Lcz0CEZncDw1GncI4RMY6qDmfO4Fknq4NvpGtBZAaLk`、現行6 WATCH × JA / EN / DE = 18 slideをmanifestで固定し、派生PNGは1600×2233を実ピクセル検査してartifact化する。GitHub Actions自動書き出しは `GOOGLE_SERVICE_ACCOUNT_JSON` secretと当該deckへのViewer共有が必要で、公開リンク化はしない
+- OWNER'S NOTE Slides PNG exporter: `tools/owner-note-slides/README.md` + `tools/owner-note-slides/manifest.json` + `scripts/export-owner-note-slides.mjs`。制作正本はGoogle Slides `1Lcz0CEZncDw1GncI4RMY6qDmfO4Fknq4NvpGtBZAaLk`、現行7 WATCH × JA / EN / DE = 21 slideをmanifestで固定し、派生PNGは1600×2233を実ピクセル検査してartifact化する。GitHub Actions自動書き出しは `GOOGLE_SERVICE_ACCOUNT_JSON` secretと当該deckへのViewer共有が必要で、公開リンク化はしない
 - `.codex/config.toml` では multi-agent は無効。Manager Control Plane pilotでも明示指示なしに有効化しない
 - CouncilのCURRENT仕様本文はこのStateへ複製しない。`## 6. ACTIVE WORK / CURRENT OBSERVATION POINTERS` の **Council現行仕様** pointerから `council-worker/V3.md` / `council-worker/README.md` / `council-worker/src/v3.ts` / `council-worker/src/index.ts` を必要時だけ取得する。`焼いて` / 番号のlauncherは `PROJECT.md` §1を正とする。
 

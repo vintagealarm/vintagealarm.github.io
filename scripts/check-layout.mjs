@@ -6,7 +6,7 @@ const root = process.env.LAYOUT_BASE_URL || 'http://127.0.0.1:4321/';
 const watchStates = readWatchPublicationState();
 const researchSettings = JSON.parse(readFileSync(new URL('../src/data/research-settings.json', import.meta.url), 'utf8'));
 const englishEntrySource = readFileSync(new URL('../src/data/en-watch-entry.ts', import.meta.url), 'utf8');
-const englishWatchSlugs = new Set([...englishEntrySource.matchAll(/^  '([^']+)': \\{/gm)].map((match) => match[1]));
+const englishWatchSlugs = new Set([...englishEntrySource.matchAll(/^  '([^']+)': (?:\{|[A-Za-z_$][\w$]*\.entry\b)/gm)].map((match) => match[1]));
 const publishedWatchRoutes = watchStates
   .filter((watch) => watch.published)
   .map((watch) => `${watch.slug}/`);
@@ -34,6 +34,7 @@ const routes = [
   ...(publishedWatchRoutes.includes('arsa-blind-alarm/')
     ? ['', 'en/', 'de/'].map(prefix => prefix + 'arsa-blind-alarm/tactile-dials/')
     : []),
+  ...['', 'en/', 'de/'].map(prefix => prefix + 'research/'),
   ...researchRoutes,
   ...publishedWatchRoutes,
   'en/',
@@ -98,6 +99,39 @@ try {
       }
       if (result.brokenImages.length) {
         failures.push(`${width}px ${route || '/'}: broken images: ${result.brokenImages.join(', ')}`);
+      }
+
+      if (/(^|\/)research\/$/.test(route)) {
+        const cards = page.locator('main article');
+        for (const card of await cards.all()) {
+          const zoom = card.locator('.zoom');
+          const entry = card.locator('.study-link');
+          if (await entry.count() !== 1 || await zoom.count() !== 1) {
+            failures.push(`${width}px ${route}: missing study link or photo zoom`);
+            continue;
+          }
+          for (const [selector, target] of [['.plate', '.study-link'], ['.dek', '.study-link'], ['.photo', '.toggle'], ['.mag', '.toggle']]) {
+            const region = card.locator(selector);
+            await region.scrollIntoViewIfNeeded();
+            const hit = await region.evaluate((node, target) => {
+              const b = node.getBoundingClientRect();
+              const card = node.closest('article');
+              const bounds = card.getBoundingClientRect();
+              const atCenter = document.elementFromPoint(b.left + b.width / 2, b.top + b.height / 2);
+              return card.querySelector(target).contains(atCenter) && b.left >= bounds.left - 1 &&
+                b.right <= bounds.right + 1 && b.width > 0 && b.height > 0;
+            }, target);
+            if (!hit) failures.push(`${width}px ${route}: ${selector} is clipped or opens the wrong control`);
+          }
+          await zoom.focus();
+          await page.keyboard.press('Space');
+          const expanded = await zoom.isChecked();
+          await page.keyboard.press('Space');
+          await page.keyboard.press('Tab');
+          if (!expanded || await zoom.isChecked() || !await entry.evaluate(node => document.activeElement === node)) {
+            failures.push(`${width}px ${route}: keyboard zoom and study link must be separate`);
+          }
+        }
       }
 
       if (route.endsWith('arsa-blind-alarm/tactile-dials/') && width <= 390) {
@@ -191,7 +225,7 @@ try {
           languageLinks: [...document.querySelectorAll('.section-language-link')].map((link) => link.getAttribute('href') || '')
         }));
         const expectedLang = route.endsWith('/en/') ? 'en' : route.endsWith('/de/') ? 'de' : 'ja';
-        const expectedImage = `/images/arsa-blind-alarm/owners-note-${expectedLang}-20261019.png`;
+        const expectedImage = `/images/arsa-blind-alarm/owners-note-${expectedLang}-20261214.png`;
         if (previewState.lang !== expectedLang) failures.push(`${width}px ${route}: html lang is not ${expectedLang}`);
         if (previewState.robots !== 'noindex,nofollow,noarchive') failures.push(`${width}px ${route}: preview robots drifted`);
         if (previewState.image !== expectedImage) failures.push(`${width}px ${route}: localized OWNER'S NOTE image missing (${previewState.image})`);

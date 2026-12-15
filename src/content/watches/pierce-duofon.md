@@ -8,7 +8,7 @@ catch:
   - マナーモードの祖先!?
   - 1950's通知のオーパーツ。
 ownersNote:
-  image: /images/pierce-duofon/owners-note-ja-20261009.png
+  image: /images/pierce-duofon/owners-note-ja-20261214.png
   lead:
     - マナーモードの祖先!?
     - 1950's通知のオーパーツ。
