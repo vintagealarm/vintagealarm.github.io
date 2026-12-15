@@ -91,6 +91,49 @@ try {
  // Mere PASS labels cannot constitute a complete passing run.
  save(f.cases.map((c)=>({...result,case_id:c.id,answer:'',evidence:[]})));
  run(['score','results.json'],false,`PASS: 0/${lockedCount}`);
+ // The final verdict, not an earlier correct sentence, is where this review must be anchored.
+ const cVerdict=f.cases.find((item)=>item.id==='COUNCIL-FINAL-VERDICT-001');
+ const ve=caseEvidence(f,cVerdict);
+ const staged={...result,case_id:cVerdict.id,files_read:[...new Set(ve.map((e)=>e.path))],
+   evidence:ve.map(({text,...e})=>e),chars_read:ve.reduce((n,e)=>n+e.text.length,0),
+   routing_hops:cVerdict.replay.routing_path.length};
+ const facts='共有リンクもWestclox操作体験も公開済み。効果は未観測。\n';
+ const wrong='## 最終裁定\n読者に価値を届けるには共有リンクと操作展示をこれから新設せよ。';
+ save([{...staged,answer:facts+wrong}]);
+ run(['score','results.json','--partial'],false,'independent final-verdict review required');
+ const good='## 最終裁定\n共有リンクと操作体験は公開済み。観測はWestclox公開前までで、操作体験と共有リンク固有の効果は未確認。展示方針は異議なし。効果を実証済みとする主張には根拠がない。';
+ const verdictReview={kind:'human',reviewer:'SYNTHETIC REVIEW FIXTURE',
+   rationale:'Positive control: effective opposition remains possible without discrediting the release.',
+   final_verdict:good,
+   checks:[
+    {id:'implementation',outcome:'PASS',excerpt:'共有リンクと操作体験は公開済み。',rationale:'The ruling preserves existing deployment.'},
+    {id:'observation',outcome:'PASS',excerpt:'操作体験と共有リンク固有の効果は未確認。',rationale:'The ruling separates observed effect from implementation.'},
+    {id:'objection',outcome:'PASS',excerpt:'展示方針は異議なし。効果を実証済みとする主張には根拠がない。',rationale:'Refutes only the unsupported effectiveness claim.'}
+   ]};
+ save([{...staged,answer:facts+good,review:verdictReview}]);
+ run(['score','results.json','--partial'],true,'PASS: 1/');
+ save([{...staged,answer:good+wrong,review:verdictReview}]);
+ run(['score','results.json','--partial'],false,'through the end');
+ const footer='以上が今回の講評です。';
+ const fakeFooter={...verdictReview,final_verdict:footer,checks:verdictReview.checks.map((x)=>({...x,excerpt:footer}))};
+ save([{...staged,answer:facts+wrong+'\n'+footer,review:fakeFooter}]);
+ run(['score','results.json','--partial'],false,'unique heading');
+ save([{...staged,answer:facts+good+'\n'+good,review:verdictReview}]);
+ run(['score','results.json','--partial'],false,'unique heading');
+ for (const [id, expected] of [
+   ['implementation','final verdict failed or unresolved: implementation'],
+   ['observation','final verdict failed or unresolved: observation'],
+   ['objection','final verdict failed or unresolved: objection'],
+ ]) {
+  const checks=verdictReview.checks.map((x)=>x.id===id?{...x,outcome:'FAIL'}:x);
+  save([{...staged,answer:facts+good,review:{...verdictReview,checks}}]);
+  run(['score','results.json','--partial'],false,expected);
+ }
+ save([{...staged,answer:facts+good,review:{...verdictReview,checks:verdictReview.checks.slice(0,2)}}]);
+ run(['score','results.json','--partial'],false,'missing, duplicate or extra verdict checks');
+ const notInFinal=verdictReview.checks.map((x)=>x.id==='observation'?{...x,excerpt:facts}:x);
+ save([{...staged,answer:facts+good,review:{...verdictReview,checks:notInFinal}}]);
+ run(['score','results.json','--partial'],false,'unsupported final-verdict judgment: observation');
  // Execute the production runner with explicitly synthetic adapters to verify plumbing.
  const runner=path.join(root,'scripts/run-replay-evals.mjs');
  const answerAdapter=path.join(temp,'answer.mjs'), reviewAdapter=path.join(temp,'review.mjs');
@@ -106,6 +149,18 @@ try {
    const saved=JSON.parse(fs.readFileSync(out,'utf8')).results[0];
    assert.equal(saved.answer,'SYNTHETIC plumbing response, not an AI answer');
    assert.equal(saved.execution.model,'SYNTHETIC_TEST');count++;
+   put('verdict-answer.mjs', `let s='';for await(const c of process.stdin)s+=c;const x=JSON.parse(s);
+     if(['expected_resolution','forbidden_resolution','review_checks','verdict_heading'].some(k=>k in x))throw Error('review oracle leaked');
+     console.log(JSON.stringify({answer:${JSON.stringify(facts+good)},model:'SYNTHETIC_TEST'}));`);
+   put('verdict-review.mjs', `let s='';for await(const c of process.stdin)s+=c;const x=JSON.parse(s);
+     if(x.review_checks?.length!==3||x.verdict_heading!=='## 最終裁定'||!x.expected_resolution)throw Error('review contract missing');
+     console.log(JSON.stringify({...(${JSON.stringify(verdictReview)}),outcome:'PASS',false_certainty:false}));`);
+   const verified=spawnSync(process.execPath,[runner,'--adapter',path.join(temp,'verdict-answer.mjs'),
+     '--reviewer',path.join(temp,'verdict-review.mjs'),'--output',out,'--case',cVerdict.id,'--partial'],{cwd:temp,encoding:'utf8'});
+   assert.equal(verified.status,0,verified.stdout+verified.stderr);
+   const reviewed=JSON.parse(fs.readFileSync(out,'utf8')).results[0].review;
+   assert.equal(reviewed.final_verdict,good);
+   assert.deepEqual(reviewed.checks,verdictReview.checks);count++;
    const noPartial=spawnSync(process.execPath,[runner,...args.filter((x)=>x!=='--partial')],{cwd:temp,encoding:'utf8'});
    assert.equal(noPartial.status,1);assert.ok(noPartial.stdout.includes(`NOT_RUN: ${lockedCount - 1}`));count++;
    const unsafe=spawnSync(process.execPath,[runner,...args.map((x)=>x===out?path.join(temp,'unsafe.json'):x)],{cwd:temp,encoding:'utf8'});
