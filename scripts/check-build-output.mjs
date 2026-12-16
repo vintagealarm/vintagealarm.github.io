@@ -131,6 +131,22 @@ for (const [lang, route, expectedSha] of [
     failures.push(`Wittnauer ${lang}: OWNER'S NOTE page does not reference correct language PNG`);
   }
 }
+// The ARSA era wrap belongs only to the Japanese public SPEC cell, not other editions.
+const arsaEraRoute = 'arsa-blind-alarm/index.html';
+const arsaEraText = '1958年（専門書掲載例）／掲載個体の製造年は未確認';
+for (const file of fs.readdirSync(dist, { recursive: true }).map(String).filter((file) => file.endsWith('.html'))) {
+  const html = fs.readFileSync(path.join(dist, file), 'utf8');
+  const wraps = Array.from(html.matchAll(/<dd data-arsa-era-wrap[^>]*>(.*?)<\/dd>/g));
+  if (file !== arsaEraRoute) {
+    if (wraps.length) failures.push(`${file}: ARSA era wrap appears outside the Japanese public watch page`);
+    continue;
+  }
+  if (wraps.length !== 1 || wraps[0][1].replace(/<[^>]+>/g, '').trim() !== arsaEraText
+      || !/<span style="white-space:nowrap">製造年は未確認<\/span>/.test(wraps[0][1])) {
+    failures.push('ARSA ja: the SPEC era no longer keeps 製造年は未確認 together without changing its text');
+  }
+}
+
 // ARSA Blind Alarm OWNER'S NOTE: preserve all three approved PNGs byte-for-byte.
 // While the normal WATCH routes remain unpublished, verify all three localized previews;
 // once published, verify each generated route instead.
