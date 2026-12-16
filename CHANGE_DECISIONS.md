@@ -22,7 +22,7 @@
 - **旧状態・棄却**：従来は12項目ともリンクなし。非公開の企業資料・回答・購入書類や内部観測記録へのリンク、第三者画像の転載は行わない。
 - **影響範囲**：/cyma-time-o-vox/chronometre/ の日英独と検査のみ。CYMA本編、全体のSOURCES、観測内容、開閉動作は変更しない。
 - **検証状態**：日英独の生成・公開HTMLを検査し、12個の参照先、8件の公開先と表示名を照合する。外部サイトへの接続をCIの条件にしない。
-- **関連**：#319、src/components/CymaFooterSourceLink.astro、scripts/check-cyma-chronometre-footer.mjs。
+- **関連**：#319、実装コミット `122d6a5778293180c0c1d4f8d4f2e399e060ecff`、src/components/CymaFooterSourceLink.astro、scripts/check-cyma-chronometre-footer.mjs。
 - **日時根拠**：下書きPR作成時刻 2026-12-16T07:19:32Z → 2026-12-16 16:19 JST。
 
 ### 2026-12-16 16:16 JST — ARSA日本語本編SPECの年代欄の改行を調整
