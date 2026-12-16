@@ -326,7 +326,7 @@
     {
       "id": "cyma-chronometre-evidence-state",
       "slug": "cyma-time-o-vox/chronometre",
-      "canonicalValue": "Chronometre specification documented; 17 observed specimens; surviving specimens not yet connected to specific period certification records",
+      "canonicalValue": "Chronometre specification documented; 18 observed specimens; surviving specimens not yet connected to specific period certification records",
       "note": "Preserve the distinction between documented existence, observed specimen variation and the unresolved link to period certification records.",
       "sourceChecks": [
         {
@@ -344,10 +344,10 @@
             "Es existiert ein Eintrag über eine Chronometerzertifizierung für eine goldene Time-O-Vox",
             "Welches erhaltene Exemplar zu welchem damaligen Zertifizierungsdatensatz gehört",
             "Observed Examples and Certification Records",
-            "Seventeen examples were documented across sale pages, literature, service articles, video and social media.",
+            "${englishCount} examples were documented across sale pages, literature, service articles, video and social media.",
             "movement numbers are partially masked (e.g. 10xx)",
             "dokumentierte Exemplare und Zertifizierungsunterlagen",
-            "Aus Verkaufsseiten, Fachliteratur, Reparaturberichten, Videos und sozialen Medien konnten 17 Exemplare dokumentiert werden.",
+            "Aus Verkaufsseiten, Fachliteratur, Reparaturberichten, Videos und sozialen Medien konnten ${totalSpecimens} Exemplare dokumentiert werden.",
             "WERKNR. (MASKIERT)"
           ],
           "mustNotContain": [
@@ -362,17 +362,17 @@
         {
           "path": "dist/cyma-time-o-vox/chronometre/index.html",
           "mustContain": [
-            "17件",
+            "18件",
             "未解決"
           ]
         },
         {
           "path": "dist/en/cyma-time-o-vox/chronometre/index.html",
           "mustContain": [
-            "Seventeen examples",
+            "Eighteen examples",
             "UNRESOLVED",
             "Observed Examples and Certification Records",
-            "Seventeen examples were documented",
+            "Eighteen examples were documented",
             "MOV. No. BAND"
           ],
           "mustNotContain": [
@@ -383,10 +383,10 @@
         {
           "path": "dist/de/cyma-time-o-vox/chronometre/index.html",
           "mustContain": [
-            "17 Exemplare",
+            "18 Exemplare",
             "OFFEN",
             "dokumentierte Exemplare und Zertifizierungsunterlagen",
-            "17 Exemplare dokumentiert",
+            "18 Exemplare dokumentiert",
             "WERKNR. (MASKIERT)"
           ],
           "mustNotContain": [

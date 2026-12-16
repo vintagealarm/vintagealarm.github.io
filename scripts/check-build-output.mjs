@@ -492,6 +492,8 @@ for (const [route, heading] of [
   if (!html.includes(heading) || !html.includes('href="#source-7"') || !html.includes('8 6525') || !html.includes('2 6526')) failures.push(`Cyma: ${route} section 06 or citations missing`);
 }
 
+const chronometreResearch = JSON.parse(fs.readFileSync(path.join(root, 'src/data/cyma-chronometre-research.json'), 'utf8'));
+const obs18PublishedOn = chronometreResearch.observed.revisions.find((entry) => entry.id === 'OBS-18')?.date;
 const chronometreJaPath = path.join(dist, 'cyma-time-o-vox', 'chronometre', 'index.html');
 const chronometreEnPath = path.join(dist, 'en', 'cyma-time-o-vox', 'chronometre', 'index.html');
 const chronometreDePath = path.join(dist, 'de', 'cyma-time-o-vox', 'chronometre', 'index.html');
@@ -507,6 +509,9 @@ for (const [name, filePath, lang, markerText] of [
   const html = fs.readFileSync(filePath, 'utf8');
   if (!html.includes(`lang="${lang}"`)) failures.push(`${name}: html lang missing`);
   if (!html.includes(markerText)) failures.push(`${name}: localized research marker missing`);
+  const history = html.match(/<details\b[^>]*class="[^"]*\bcyma-observation-history\b[^"]*"[^>]*>/)?.[0] || '';
+  if (!history || /\sopen(?:\s|=|>)/.test(history)) failures.push(name + ': observation history missing or initially open');
+  if (!html.includes('OBS-18') || !obs18PublishedOn || !html.includes('datetime="' + obs18PublishedOn + '"')) failures.push(name + ': new masked observation or dated revision missing');
 }
 for (const url of [
   'https://vintagealarm.github.io/cyma-time-o-vox/chronometre/',

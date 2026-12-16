@@ -2,6 +2,7 @@
 import SectionMast from './SectionMast.astro';
 import OwnerFonts from './OwnerFonts.astro';
 import CymaSpecimenTables from './CymaSpecimenTables.astro';
+import CymaObservationHistory from './CymaObservationHistory.astro';
 import CymaResearchConclusion from './CymaResearchConclusion.astro';
 import SeoHead from './SeoHead.astro';
 import JapaneseProse from './JapaneseProse.astro';
@@ -22,7 +23,9 @@ const siteRoot='https://vintagealarm.github.io/';
 const productionPath='cyma-time-o-vox/chronometre/';
 const productionUrl=new URL(productionPath,siteRoot).href;
 const productionTitle='Cyma Time-O-Vox Chronomètre｜観測個体と認定記録｜VINTAGE ALARM';
-const productionDescription='Cyma Time-O-Vox Chronomètreを、文献・17件の観測個体・外部照会・UNADJUSTED刻印・実機観察から整理する。';
+const totalSpecimens = data.observed.specimens.length;
+const observedIntro = data.observed.intro.replace('{count}', String(totalSpecimens));
+const productionDescription=`Cyma Time-O-Vox Chronomètreを、文献・${totalSpecimens}件の観測個体・外部照会・UNADJUSTED刻印・実機観察から整理する。`;
 const productionImage='/images/cyma-time-o-vox/gallery/cyma-front.jpg';
 const dateModified=latestDate(
   getGitLastmod('src/data/cyma-chronometre-research.json'),
@@ -55,9 +58,6 @@ const productionSchema={
     }
   ]
 };
-const goldSpecimens = data.observed.specimens.filter((item) => /YG|GOLD|14K|18K/i.test(item.case));
-const steelSpecimens = data.observed.specimens.filter((item) => /SS|STEEL/i.test(item.case));
-const totalSpecimens = goldSpecimens.length + steelSpecimens.length;
 
 const logic = [
   {
@@ -68,7 +68,7 @@ const logic = [
   {
     label: '観測',
     title: 'Time-O-VoxにもUNADJUSTED刻印がある',
-    body: '観測17件のうち、金色ケースとステンレスケースの双方でUNADJUSTED刻印を確認した。別の個体では、文字盤にChronomètre表記がなくても、ムーブメントに5姿勢・温度調整の刻印がある。'
+    body: `観測${totalSpecimens}件のうち、金色ケースとステンレスケースの双方でUNADJUSTED刻印を確認した。別の個体では、文字盤にChronomètre表記がなくても、ムーブメントに5姿勢・温度調整の刻印がある。`
   },
   {
     label: '推論',
@@ -132,7 +132,7 @@ const failureImages=data.failure.images?.filter((item)=>item.image)??[];
         <nav class="proto-owner-index" aria-label="このページの内容">
           <div class="shell">
             <a href="#owners-documented"><span>01</span><strong>文献</strong></a>
-            <a href="#owners-observed"><span>02</span><strong>観測17件</strong></a>
+            <a href="#owners-observed"><span>02</span><strong>観測{totalSpecimens}件</strong></a>
             <a href="#owners-unadjusted"><span>03</span><strong>UNADJUSTED</strong></a>
             <a href="#owners-archive"><span>04</span><strong>外部照会</strong></a>
             <a href="#owners-field-note"><span>05</span><strong>不具合</strong></a>
@@ -169,7 +169,7 @@ const failureImages=data.failure.images?.filter((item)=>item.image)??[];
           <section class="proto-owner-section" id="owners-observed">
             <header><span>02</span><div><small>観測個体</small><h2>{data.observed.title}</h2></div><button class="proto-owner-section-toggle" type="button" aria-label="02 観測個体を開閉" aria-controls="owners-observed-content" aria-expanded="true"></button></header>
             <div class="proto-owner-copy" id="owners-observed-content">
-              <p><JapaneseProse text={data.observed.intro}/> <sup class="proto-cite"><a href="#source-9">[9]</a></sup></p>
+              <p><JapaneseProse text={observedIntro}/> <sup class="proto-cite"><a href="#source-9">[9]</a></sup></p>
               {data.observed.refNote&&<p><JapaneseProse text={data.observed.refNote}/> <sup class="proto-cite"><a href="#source-9">[9]</a><a href="#source-10">[10]</a><a href="#source-11">[11]</a><a href="#source-12">[12]</a></sup></p>}
               <dl class="proto-source-ledger">
                 {data.mismatch.cards.map((card)=>(
@@ -180,6 +180,7 @@ const failureImages=data.failure.images?.filter((item)=>item.image)??[];
                 {data.observed.images.filter((item)=>item.image).map((item)=><figure><img src={resolveMedia(item.image)} alt={item.alt||'CYMA Time-O-Vox 観測個体'}/><figcaption>{item.caption}</figcaption></figure>)}
               </div>}
               <CymaSpecimenTables />
+              <CymaObservationHistory locale="ja" />
             </div>
           </section>
 
@@ -262,10 +263,10 @@ const failureImages=data.failure.images?.filter((item)=>item.image)??[];
           <div class="shell">
             <div class="proto-history-meta"><span>CASE HISTORY / 1955–2025</span><span>CYMA R.464</span></div>
             <h1><span>TIME-O-VOX</span><em>CHRONOMÈTRE</em><small>記録と現存個体</small></h1>
-            <p>存在の記録から、17件の観測、UNADJUSTEDの制度背景、未接続の認定記録まで。</p>
+            <p>存在の記録から、{totalSpecimens}件の観測、UNADJUSTEDの制度背景、未接続の認定記録まで。</p>
           </div>
         </header>
-        <nav class="proto-history-nav" aria-label="章ナビゲーション"><div class="shell"><a href="#history-01">1955</a><a href="#history-02">17 OBJECTS</a><a href="#history-03">UNADJUSTED</a><a href="#history-04">ARCHIVE</a><a href="#history-05">FIELD NOTE</a></div></nav>
+        <nav class="proto-history-nav" aria-label="章ナビゲーション"><div class="shell"><a href="#history-01">1955</a><a href="#history-02">{totalSpecimens} OBJECTS</a><a href="#history-03">UNADJUSTED</a><a href="#history-04">ARCHIVE</a><a href="#history-05">FIELD NOTE</a></div></nav>
 
         <article class="proto-history-chapters">
           <details id="history-01" open>
@@ -277,8 +278,8 @@ const failureImages=data.failure.images?.filter((item)=>item.image)??[];
           </details>
 
           <details id="history-02">
-            <summary><span>02</span><div><small>CURRENTLY OBSERVED</small><h2>17件を並べる</h2><p>18K / YGからSSへ。番号は帯域で見る。</p></div><i aria-hidden="true"></i></summary>
-            <div class="shell proto-history-body"><div class="proto-history-copy"><p>{data.observed.intro}</p></div><CymaSpecimenTables open /></div>
+            <summary><span>02</span><div><small>CURRENTLY OBSERVED</small><h2>{totalSpecimens}件を並べる</h2><p>18K / YGからSSへ。番号は帯域で見る。</p></div><i aria-hidden="true"></i></summary>
+            <div class="shell proto-history-body"><div class="proto-history-copy"><p>{observedIntro}</p></div><CymaSpecimenTables open /></div>
           </details>
 
           <details id="history-03" open>
@@ -321,7 +322,7 @@ const failureImages=data.failure.images?.filter((item)=>item.image)??[];
 
           <section class="proto-archive-section" id="archive-observed">
             <header><span>FILE 02</span><h2>OBSERVED OBJECTS / {totalSpecimens}</h2></header>
-            <p>{data.observed.intro}</p>
+            <p>{observedIntro}</p>
             <CymaSpecimenTables />
           </section>
 

@@ -1,0 +1,34 @@
+---
+import research from '../data/cyma-chronometre-research.json';
+
+type Locale = 'ja' | 'en' | 'de';
+const { locale } = Astro.props as { locale: Locale };
+const headings = { ja: '更新履歴', en: 'Update history', de: 'Änderungsverlauf' };
+const format = new Intl.DateTimeFormat(locale, { dateStyle: 'medium', timeZone: 'UTC' });
+const validDate = (value: unknown): value is string => {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+  const time = new Date(value);
+  return Number.isFinite(time.getTime()) && time.toISOString().slice(0, 10) === value;
+};
+const entries: Array<{ date: string | null; note: Record<Locale, string> }> = research.observed.revisions;
+const revisions = entries
+  .flatMap((entry) => validDate(entry.date) ? [{ date: entry.date, note: entry.note[locale] }] : [])
+  .sort((a, b) => b.date.localeCompare(a.date));
+---
+{revisions.length > 0 && (
+  <details class="proto-specimens cyma-observation-history">
+    <summary><span>{headings[locale]}</span></summary>
+    <ol>
+      {revisions.map(({ date, note }) => (
+        <li><time datetime={date}>{format.format(new Date(date))}</time><span>{note}</span></li>
+      ))}
+    </ol>
+  </details>
+)}
+<style>
+  .cyma-observation-history{margin-top:14px;border-bottom-color:var(--rule)}
+  .cyma-observation-history > summary::after{margin-left:auto}
+  ol{margin:0;padding:0;list-style:none}
+  li{display:flex;flex-wrap:wrap;gap:4px 16px;padding:9px 0;border-top:1px solid var(--rule);font:13px/1.7 var(--jp)}
+  time{color:var(--soft);font-variant-numeric:tabular-nums}
+</style>
