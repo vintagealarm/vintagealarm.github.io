@@ -9,7 +9,7 @@
         {
           "path": "src/content/watches/citizen-alarm.md",
           "mustContain": [
-            "caseSize: 約34mm（同一ケース番号資料、リューズ除く）",
+            "caseSize: 約34 mm（同一ケース番号資料、リューズ除く）",
             "caliber: Citizen 980（同型資料）",
             "jewels: 19石（掲載個体で確認）",
             "frequency: 18,000振動／時（同型資料）",
@@ -21,6 +21,7 @@
           "mustNotContain": [
             "jewels: 17石",
             "caseSize: 37mm",
+            "caseSize: 37 mm",
             "CITIZEN / 17 JEWELS / 3 ADJ",
             "caliber: Citizen 980（掲載個体で確認）",
             "初期の980には17石、Parashock付きの仕様が確認できる。"
