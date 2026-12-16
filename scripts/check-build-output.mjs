@@ -132,6 +132,20 @@ for (const [lang, route, expectedSha] of [
     failures.push(`Wittnauer ${lang}: OWNER'S NOTE page does not reference correct language PNG`);
   }
 }
+// On narrow owner articles the language links must be kept together, not painted over the label.
+for (const watch of watches.filter((watch) => watch.published)) {
+  for (const locale of ['', 'en/', 'de/']) {
+    const route = `${locale}${watch.slug}/index.html`;
+    const htmlPath = path.join(dist, route);
+    if (!fs.existsSync(htmlPath)) continue;
+    const mast = fs.readFileSync(htmlPath, 'utf8').split('</header>', 1)[0];
+    if (mast.includes('class="section-language-link"') && (/>OWNER(?:'|&#39;)S NOTE<\/span>/.test(mast))
+        && !mast.includes('section-mast-right--owner-languages')) {
+      failures.push(`${route}: OWNER'S NOTE language links lack their narrow layout`);
+    }
+  }
+}
+
 // The ARSA era wrap belongs only to the Japanese public SPEC cell, not other editions.
 const arsaEraRoute = 'arsa-blind-alarm/index.html';
 const arsaEraText = '1958年（専門書掲載例）／掲載個体の製造年は未確認';
