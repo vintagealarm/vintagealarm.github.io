@@ -36,9 +36,9 @@
         "id": "OBS-18",
         "date": "2026-12-16",
         "note": {
-          "ja": "OBS-18（18YG）を追加。観測個体は18件。",
-          "en": "Added OBS-18 (18YG), bringing the total to 18.",
-          "de": "OBS-18 (18YG) ergänzt. Damit sind 18 Exemplare erfasst."
+          "ja": "18KYG個体を追加し、第4分類追加　観測例は18件。",
+          "en": "Added an 18K yellow-gold example and a fourth category. The total is now 18.",
+          "de": "Ein Exemplar in 18 Karat Gelbgold und eine vierte Kategorie ergänzt. Damit sind 18 Exemplare dokumentiert."
         }
       }
     ],
@@ -274,7 +274,7 @@
       },
       {
         "label": "5姿勢",
-        "title": "表記なし、5姿勢・温度調整",
+        "title": "表記なし、5姿勢・温度調整刻印",
         "body": "文字盤にChronomètre表記はないが、ムーブメントに「ADJUSTED TO FIVE POSITION(S) AND TEMPERATURE」と刻まれた金色ケース個体がある。"
       },
       {
@@ -283,9 +283,9 @@
         "body": "逆に、金色ケースでムーブメントにUNADJUSTEDと刻まれた個体もある。"
       },
       {
-        "label": "OBS-18",
-        "title": "表記なし、5姿勢調整の刻印なし",
-        "body": "文字盤にクロノメーターがなく、ムーブメントにも5姿勢調整の刻印がない。"
+        "label": "PLAIN",
+        "title": "表記なし、刻印なし",
+        "body": "文字盤にChronomètre表記がなく、ムーブメントに「ADJUSTED TO FIVE POSITION(S) AND TEMPERATURE」の刻印もない。"
       }
     ]
   },

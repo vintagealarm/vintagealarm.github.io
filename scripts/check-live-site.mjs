@@ -322,13 +322,13 @@ for (let attempt = 1; attempt <= 12; attempt += 1) {
   if (chronometreResearch.published) {
     const chronometreCases = [
       ['cyma-time-o-vox/chronometre/', 'ja',
-        ['表記なし、5姿勢調整の刻印なし', '更新履歴'],
+        ['表記なし、5姿勢・温度調整刻印', '表記なし、刻印なし', '更新履歴', '18KYG個体を追加し、第4分類追加　観測例は18件。'],
         []],
       ['en/cyma-time-o-vox/chronometre/', 'en',
-        ['Observed Examples and Certification Records', `${chronometreResearch.observed.specimens.length === 18 ? 'Eighteen' : chronometreResearch.observed.specimens.length} examples were documented`, 'MOV. No. BAND'],
+        ['Observed Examples and Certification Records', `${chronometreResearch.observed.specimens.length === 18 ? 'Eighteen' : chronometreResearch.observed.specimens.length} examples were documented`, 'MOV. No. BAND', 'No dial inscription, no engraving', 'Added an 18K yellow-gold example and a fourth category. The total is now 18.'],
         ['Observed Specimens and Certification Records', 'could be checked across sale pages']],
       ['de/cyma-time-o-vox/chronometre/', 'de',
-        ['dokumentierte Exemplare und Zertifizierungsunterlagen', `${chronometreResearch.observed.specimens.length} Exemplare dokumentiert`, 'WERKNR. (MASKIERT)'],
+        ['dokumentierte Exemplare und Zertifizierungsunterlagen', `${chronometreResearch.observed.specimens.length} Exemplare dokumentiert`, 'WERKNR. (MASKIERT)', 'Keine Aufschrift, keine Gravur', 'Ein Exemplar in 18 Karat Gelbgold und eine vierte Kategorie ergänzt. Damit sind 18 Exemplare dokumentiert.'],
         ['beobachtete Exemplare und Zertifizierungsunterlagen', 'WERKNR.-BEREICH']]
     ];
     for (const [route, lang, currentMarkers, staleMarkers] of chronometreCases) {
@@ -344,6 +344,7 @@ for (let attempt = 1; attempt <= 12; attempt += 1) {
       const history = result.text.match(/<details\b[^>]*class="[^"]*\bcyma-observation-history\b[^"]*"[^>]*>/)?.[0] || '';
       if (!history || /\sopen(?:\s|=|>)/.test(history)) failures.push(route + ': observation history missing or initially open');
       if (!result.text.includes('OBS-18')) failures.push(route + ': new masked observation missing');
+      if (!/<dt\b[^>]*>PLAIN<\/dt>/.test(result.text)) failures.push(route + ': PLAIN comparison label missing');
       for (const marker of currentMarkers) {
         if (!result.text.includes(marker)) failures.push(`${route}: current localized correction missing: ${marker}`);
       }

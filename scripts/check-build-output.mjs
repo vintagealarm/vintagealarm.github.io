@@ -497,10 +497,10 @@ const obs18PublishedOn = chronometreResearch.observed.revisions.find((entry) => 
 const chronometreJaPath = path.join(dist, 'cyma-time-o-vox', 'chronometre', 'index.html');
 const chronometreEnPath = path.join(dist, 'en', 'cyma-time-o-vox', 'chronometre', 'index.html');
 const chronometreDePath = path.join(dist, 'de', 'cyma-time-o-vox', 'chronometre', 'index.html');
-for (const [name, filePath, lang, markerText] of [
-  ['JA CHRONOMETRE', chronometreJaPath, 'ja', 'Time-O-Vox Chronomètre'],
-  ['EN CHRONOMETRE', chronometreEnPath, 'en', 'The markings do not line up'],
-  ['DE CHRONOMETRE', chronometreDePath, 'de', 'Die Kennzeichnungen passen nicht in ein einziges Schema']
+for (const [name, filePath, lang, markerText, fourthTitle, historyCopy] of [
+  ['JA CHRONOMETRE', chronometreJaPath, 'ja', 'Time-O-Vox Chronomètre', '表記なし、刻印なし', '18KYG個体を追加し、第4分類追加　観測例は18件。'],
+  ['EN CHRONOMETRE', chronometreEnPath, 'en', 'The markings do not line up', 'No dial inscription, no engraving', 'Added an 18K yellow-gold example and a fourth category. The total is now 18.'],
+  ['DE CHRONOMETRE', chronometreDePath, 'de', 'Die Kennzeichnungen passen nicht in ein einziges Schema', 'Keine Aufschrift, keine Gravur', 'Ein Exemplar in 18 Karat Gelbgold und eine vierte Kategorie ergänzt. Damit sind 18 Exemplare dokumentiert.']
 ]) {
   if (!fs.existsSync(filePath)) {
     failures.push(`${name}: route missing`);
@@ -509,6 +509,7 @@ for (const [name, filePath, lang, markerText] of [
   const html = fs.readFileSync(filePath, 'utf8');
   if (!html.includes(`lang="${lang}"`)) failures.push(`${name}: html lang missing`);
   if (!html.includes(markerText)) failures.push(`${name}: localized research marker missing`);
+  if (!/<dt\b[^>]*>PLAIN<\/dt>/.test(html) || !html.includes(fourthTitle) || !html.includes(historyCopy)) failures.push(name + ': fourth example or update wording missing');
   const history = html.match(/<details\b[^>]*class="[^"]*\bcyma-observation-history\b[^"]*"[^>]*>/)?.[0] || '';
   if (!history || /\sopen(?:\s|=|>)/.test(history)) failures.push(name + ': observation history missing or initially open');
   if (!html.includes('OBS-18') || !obs18PublishedOn || !html.includes('datetime="' + obs18PublishedOn + '"')) failures.push(name + ': new masked observation or dated revision missing');
