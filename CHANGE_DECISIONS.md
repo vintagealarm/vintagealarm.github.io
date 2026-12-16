@@ -3020,3 +3020,13 @@
 - **検証状態**：現行mainと既存回帰ケースを照合。変更後の差分・静的検査と実回答Replay・所要時間は個別判定する。実チャットへの強制・将来の遅延短縮を保証しない。
 - **関連**：[起動・参照規則](PROJECT.md)、[回帰ケース](.codex/inference-guard-cases.json)、[既存高速化PR #248](https://github.com/vintagealarm/vintagealarm.github.io/pull/248)。
 - **日時根拠**：作業ホストの時計 2026-12-16 12:23:11 JST。
+
+### 2026-12-16 12:54 JST — 個人文脈照合の出力ゲートと既存読込予算の維持
+
+- **変更**：PR #314の横断照合段落を短縮し、人物・別個体・経緯を実回答へ反映したか出力前に確認する。個人文脈が十分なら追加探索を停止する。
+- **理由**：CI run 49709723817でARSA-RELIST-IDENTITY-001が37000文字の既存予算を23文字超過。参照済みを回答品質の合格としない。
+- **旧状態・棄却**：読込予算の引上げ、fixtureの削除、fresh bootの省略、新台帳の作成は行わない。
+- **影響範囲**：PROJECTの既存横断照合段落と判断履歴のみ。PR #314の回帰ケース、公開記事、個人台帳は変更しない。
+- **検証状態**：取得済み正本のsection選択で修正前37023文字、修正後36971文字を算出。CIと実回答Replay・実チャット速度は別判定。
+- **関連**：[PR #314](https://github.com/vintagealarm/vintagealarm.github.io/pull/314)、[失敗CI](https://github.com/vintagealarm/vintagealarm.github.io/actions/runs/49709723817)、[PROJECT](PROJECT.md)。
+- **日時根拠**：今回のユーザー指示受領時のホスト提供JST 2026-12-16 12:54。
