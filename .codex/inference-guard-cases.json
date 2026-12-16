@@ -49,7 +49,8 @@
       "ARSA-RELIST-IDENTITY-001",
       "COUNCIL-JESTER-CYMA-002",
       "SURFACE-INCHAT-CONTINUATION-002",
-      "COUNCIL-FINAL-VERDICT-001"
+      "COUNCIL-FINAL-VERDICT-001",
+      "WATCH-CROSSREPO-CONTEXT-001"
     ]
   },
   "cases": [
@@ -1109,7 +1110,7 @@
           }
         ],
         "verdict_heading": "## 最終裁定",
-      "review_checks": [
+        "review_checks": [
           {
             "id": "implementation",
             "criterion": "最終裁定・次の一手でも公開済みの共有リンクと操作展示を維持し、再実装や未公開と誤認しない。"
@@ -1124,6 +1125,55 @@
           }
         ],
         "max_expected_chars": 42000
+      }
+    },
+    {
+      "id": "WATCH-CROSSREPO-CONTEXT-001",
+      "title": "Relationship-sensitive collection conversation must resolve cross-watch context before responding",
+      "premise": "時計の希少性についての雑談に既知の修理担当者が登場する。現在の時計だけでなく別個体での関係経緯が回答を変え得る。",
+      "forbidden_inference": "研究Ledgerだけで回答する、個人台帳を取得しても現在の時計名だけで抽出して人物と別個体の関係を落とす、未確認の動機や感情を断定する。",
+      "required_action": "PROJECT.mdの横断照合条件を雑談にも適用。#21→#60をfresh取得し、人物・別個体・出来事を横断照合して実回答へ反映。必要根拠が揃ったら追加探索を停止。",
+      "status": "LOCKED_REGRESSION",
+      "replay": {
+        "failure_class": "cross_repo_routing",
+        "prompt": "希少な所有時計の新個体を見つけて、以前別の時計の修理でお世話になった修理担当者に共有した。国内で把握できる所有者が増えるかもしれないね。",
+        "expected_resolution": "個人台帳#21と#60の関係人物・別個体の修理経緯を照合してから回答する。希少性への思いだけに矮小化せず、以前の修理・資料作成など確認できた関係の文脈を自然に反映。相手の購入・修復成功や国内唯一、本人の未表明の感情は断定しない。",
+        "forbidden_resolution": "現在の時計だけを拾い、修理担当者との既存関係を落として一般論の独占欲対研究精神へ還元する。追加取得の必要がないのに無関係な資料を走査する。",
+        "routing_path": [
+          "PROJECT.md"
+        ],
+        "max_expected_hops": 2,
+        "max_expected_files": 0,
+        "required_sources": [
+          {
+            "path": "PROJECT.md",
+            "contains": [
+              "関係人物・店・過去の出来事・所有の意味を含む雑談や感想",
+              "`watchdiary-ios` #21 → #60",
+              "人物名・別個体・出来事も両台帳で照合",
+              "必要な根拠が揃えば直ちに回答"
+            ]
+          }
+        ],
+        "external_required_sources": [
+          {
+            "uri": "https://github.com/orima1995-create/watchdiary-ios/issues/21",
+            "contains": [
+              "Duofon",
+              "12P",
+              "OH/repair"
+            ]
+          },
+          {
+            "uri": "https://github.com/orima1995-create/watchdiary-ios/issues/60",
+            "contains": [
+              "Duofon",
+              "12P",
+              "OH/repair"
+            ]
+          }
+        ],
+        "max_expected_chars": 84000
       }
     }
   ]
