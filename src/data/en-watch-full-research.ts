@@ -297,13 +297,14 @@ export const englishFullResearchBySlug: Record<string, EnglishFullResearch> = {
           'A key document when studying the 10WA is Swiss patent CH304088A. It was filed in the name of Marcel Bliss on 4 December 1952 and published on 31 December 1954.',
           'The patent shows an alarm mechanism mounted on the dial side, separate from the ordinary timekeeping movement. A rotating bezel drives the internal gearing to wind the alarm barrel, and rotation of the same bezel also sets the alarm time.',
           'A separate dial-side alarm mechanism, bezel winding and alarm-time setting with that same bezel all closely resemble the production 10WA. However, the patent is in Marcel Bliss’s name and the bibliographic record does not name Wittnauer. No assignment, licence or other document directly connecting the patent to Wittnauer has yet been found.',
-          'The clearest difference appears after full wind. CH304088A shows a slipping bridle at the outer end of the alarm mainspring so that the bezel can continue to rotate and the alarm time can still be changed after the spring has reached full wind.',
-          'By contrast, Horlbeck records that the production 10WA stops when the alarm mainspring becomes fully wound. Forcing it further may damage the teeth of the transmission wheel.',
-          'The patent therefore includes a way to keep operating the bezel after full wind; the production 10WA, as documented by Horlbeck, stops at full wind.',
-          'The inside of a production 10WA alarm barrel has not yet been directly verified in the sources used here, so it cannot be stated that the production movement definitively lacks a slipping bridle. Even so, the documented behaviour of the production watch differs from the behaviour described in the patent.',
-          'They are very similar, but they are not the same.'
+          "Bliss’s patent uses a **slipping bridle** that lets the outer end of the alarm mainspring slip, so the bezel can still be used to set the alarm time after the spring is fully wound.",
+          "Horlbeck, by contrast, warns that forcing the 10WA bezel past full wind can damage the teeth of the transmission wheel.",
+          "On the featured specimen, I turned the bezel more than one full turn without knowing when to stop winding and nearly damaged the mechanism.",
+          "It has not been confirmed whether the production 10WA used the slipping bridle described in the patent.",
+          "Even so, the production watch does not behave as the patent describes.",
+          "**They are very similar. But they are not the same.**"
         ],
-        citationRefs: ['3', '3', '1,2,3', '3', '1', '1,3', '1,3', '1,3']
+        citationRefs: ['3', '3', '1,2,3', '3', '1', '', '1,3', '1,3', '1,3']
       },
       {
         number: '05',
