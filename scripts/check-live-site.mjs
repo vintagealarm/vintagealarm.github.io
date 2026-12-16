@@ -1,3 +1,4 @@
+import { checkCymaChronometreFooter } from './check-cyma-chronometre-footer.mjs';
 import { checkTopB2 } from './top-b2.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -344,6 +345,7 @@ for (let attempt = 1; attempt <= 12; attempt += 1) {
       const history = result.text.match(/<details\b[^>]*class="[^"]*\bcyma-observation-history\b[^"]*"[^>]*>/)?.[0] || '';
       if (!history || /\sopen(?:\s|=|>)/.test(history)) failures.push(route + ': observation history missing or initially open');
       if (!result.text.includes('OBS-18')) failures.push(route + ': new masked observation missing');
+      for (const error of checkCymaChronometreFooter(result.text, lang)) failures.push(`${route}: ${error}`);
       if (!/<dt\b[^>]*>PLAIN<\/dt>/.test(result.text)) failures.push(route + ': PLAIN comparison label missing');
       for (const marker of currentMarkers) {
         if (!result.text.includes(marker)) failures.push(`${route}: current localized correction missing: ${marker}`);

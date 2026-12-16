@@ -24,6 +24,9 @@ import { resolveSourceLibraryId } from '../data/source-library';
 import { getGitLastmod, latestDate } from '../lib/git-lastmod';
 
 const { watch, preview = false, research = false } = Astro.props;
+const eraWrapParts = !preview && !research && watch.slug === 'arsa-blind-alarm'
+  ? watch.spec.era.match(/^(.+)／(.+?)(製造年は未確認)$/u)?.slice(1)
+  : undefined;
 const siteRoot = 'https://vintagealarm.github.io/';
 const defaultPageTitle = watch.slug === 'pierce-duofon'
   ? 'Pierce Duofon｜Cal. 135・2段階アラーム・実機音｜VINTAGE ALARM'
@@ -192,7 +195,7 @@ const schema = {
       <WatchHero brand={watch.brand} model={watch.model} catchLines={watch.catch} ownerNumber={watch.ownerNumber} />
       <div class="shell owners-grid">
         <OwnersNote data={watch.ownersNote} alt={`${watch.brand} ${watch.model} OWNER'S NOTE`} />
-        <WatchSpec spec={watch.spec} />
+        <WatchSpec spec={watch.spec} eraWrapParts={eraWrapParts} />
       </div>
       {watch.video && <AlarmVideo video={watch.video} title={`${watch.brand} ${watch.model}`} />}
       {watch.specimenGallery?.length > 0 && <SpecimenGallery items={watch.specimenGallery} title={`${watch.brand} ${watch.model}`} uncropped={watch.slug === "arsa-blind-alarm"} />}
