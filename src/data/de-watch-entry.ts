@@ -432,13 +432,14 @@ export const germanWatchEntries: Record<string, GermanWatchEntry> = {
           'Ein wichtiges Dokument für die Untersuchung des 10WA ist das Schweizer Patent CH304088A. Es wurde am 4. Dezember 1952 auf den Namen Marcel Bliss angemeldet und am 31. Dezember 1954 veröffentlicht.',
           'Das Patent zeigt einen Alarmmechanismus, der unabhängig vom normalen Gehwerk auf der Zifferblattseite sitzt. Über eine Drehlünette wird das interne Räderwerk bewegt, um das Alarmfederhaus aufzuziehen; dieselbe Lünettendrehung stellt auch die Alarmzeit ein.',
           'Ein eigenständiger Alarmmechanismus auf der Zifferblattseite, Aufzug über die Lünette und Zeiteinstellung mit derselben Lünette stimmen in mehreren Punkten mit dem Serien-10WA überein. Das Patent läuft jedoch auf Marcel Bliss; in den bibliografischen Angaben erscheint Wittnauer nicht. Eine Abtretung, Lizenz oder ein anderes Dokument, das Patent und Wittnauer direkt verbindet, wurde bisher nicht gefunden.',
-          'Der deutlichste Unterschied zeigt sich nach Vollaufzug. CH304088A beschreibt am äußeren Ende der Alarmzugfeder einen slipping bridle, der nach Vollaufzug weitergleiten kann. Dadurch lässt sich die Lünette weiterdrehen und die Alarmzeit auch nach Erreichen des Vollaufzugs noch verändern.',
-          'Bei dem von Horlbeck dokumentierten Serien-10WA stoppt die Lünette dagegen, sobald die Alarmzugfeder voll aufgezogen ist. Wird sie gewaltsam weitergedreht, können die Zähne des Übertragungsrades beschädigt werden.',
-          'Das Patent enthält damit eine Lösung für die weitere Bedienung nach Vollaufzug; das Serien-10WA stoppt nach Horlbecks Beschreibung bei Vollaufzug.',
-          'Das Innere des Alarmfederhauses eines Serien-10WA wurde in den für diese Seite verwendeten Quellen noch nicht direkt bestätigt. Deshalb lässt sich nicht behaupten, dass das Serienwerk definitiv keinen slipping bridle besitzt. Das dokumentierte Verhalten der Serienuhr unterscheidet sich dennoch vom im Patent beschriebenen Verhalten.',
-          'Sehr ähnlich — aber nicht identisch.'
+          "Bliss’ Patent sieht einen **Gleitzaum (slipping bridle)** vor, der das äußere Ende der Alarmzugfeder gleiten lässt. So lässt sich die Alarmzeit auch nach dem Vollaufzug mit der Lünette einstellen.",
+          "Horlbeck warnt dagegen: Wer die Lünette des 10WA nach Vollaufzug mit Gewalt weiterdreht, kann die Zähne des Übertragungsrads beschädigen.",
+          "Beim hier gezeigten Exemplar drehte ich die Lünette um mehr als eine volle Umdrehung, ohne zu wissen, wann ich mit dem Aufziehen aufhören sollte. Dabei hätte ich den Mechanismus beinahe beschädigt.",
+          "Ob das Serien-10WA ebenfalls den im Patent beschriebenen Gleitzaum hatte, ist nicht geklärt.",
+          "Trotzdem verhält sich die Serienuhr anders, als es das Patent beschreibt.",
+          "**Sehr ähnlich. Aber nicht dasselbe.**"
         ],
-        citationRefs: ['3', '3', '1,2,3', '3', '1', '1,3', '1,3', '1,3']
+        citationRefs: ['3', '3', '1,2,3', '3', '1', '', '1,3', '1,3', '1,3']
       },
       {
         number: '05',

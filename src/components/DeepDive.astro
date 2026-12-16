@@ -98,10 +98,13 @@ const nextLabel = isEnglish ? 'Next image' : isGerman ? 'Nächstes Bild' : '次�
                 .split(',')
                 .map((ref: string) => ref.trim())
                 .filter(Boolean);
+              const inlineParts = watchSlug === 'wittnauer-10wa' && String(item.number) === '04'
+                ? paragraph.split(/\*\*([^*\n]+)\*\*/g)
+                : [paragraph];
               return (
                 <>
                   <p>
-                    {paragraph}
+                    {inlineParts.map((part: string, i: number) => i % 2 === 1 ? <strong>{part}</strong> : part)}
                     {refs.length > 0 && (
                       <sup class="cite-refs" aria-label={`${sourceLabel} ${refs.join(', ')}`}>
                         {refs.map((ref: string, refIndex: number) => (
