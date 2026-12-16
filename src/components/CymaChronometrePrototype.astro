@@ -1,6 +1,7 @@
 ---
 import SectionMast from './SectionMast.astro';
 import OwnerFonts from './OwnerFonts.astro';
+import CymaFooterSourceLink from './CymaFooterSourceLink.astro';
 import CymaSpecimenTables from './CymaSpecimenTables.astro';
 import CymaObservationHistory from './CymaObservationHistory.astro';
 import CymaResearchConclusion from './CymaResearchConclusion.astro';
@@ -350,7 +351,7 @@ const failureImages=data.failure.images?.filter((item)=>item.image)??[];
     )}
 
     <footer class="proto-footer shell">
-      <details open={variant === 'owners'}><summary>使用資料</summary><ol>{data.sources.map((source, index) => <li id={`source-${index + 1}`}><span class="proto-source-no">[{index + 1}]</span>{source}</li>)}</ol></details>
+      <details open={variant === 'owners'}><summary>使用資料</summary><ol>{data.sources.map((source, index) => <li id={`source-${index + 1}`}><span class="proto-source-no">[{index + 1}]</span>{source}{production && <CymaFooterSourceLink sourceNumber={index + 1} locale="ja" />}</li>)}</ol></details>
       {production ? (
         <a href={`${base}cyma-time-o-vox/`}>CYMA TIME-O-VOX 本編へ戻る →</a>
       ) : (

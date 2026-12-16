@@ -1,3 +1,4 @@
+import { checkCymaChronometreFooter } from './check-cyma-chronometre-footer.mjs';
 import './check-owner-photo-attribution.mjs';
 import './check-research-index.mjs';
 import './check-westclox-alarm-demo.mjs';
@@ -525,6 +526,7 @@ for (const [name, filePath, lang, markerText, fourthTitle, historyCopy] of [
   const html = fs.readFileSync(filePath, 'utf8');
   if (!html.includes(`lang="${lang}"`)) failures.push(`${name}: html lang missing`);
   if (!html.includes(markerText)) failures.push(`${name}: localized research marker missing`);
+  for (const error of checkCymaChronometreFooter(html, lang)) failures.push(`${name}: ${error}`);
   if (!/<dt\b[^>]*>PLAIN<\/dt>/.test(html) || !html.includes(fourthTitle) || !html.includes(historyCopy)) failures.push(name + ': fourth example or update wording missing');
   const history = html.match(/<details\b[^>]*class="[^"]*\bcyma-observation-history\b[^"]*"[^>]*>/)?.[0] || '';
   if (!history || /\sopen(?:\s|=|>)/.test(history)) failures.push(name + ': observation history missing or initially open');

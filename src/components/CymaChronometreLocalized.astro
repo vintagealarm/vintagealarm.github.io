@@ -1,6 +1,7 @@
 ---
 import SectionMast from './SectionMast.astro';
 import OwnerFonts from './OwnerFonts.astro';
+import CymaFooterSourceLink from './CymaFooterSourceLink.astro';
 import SeoHead from './SeoHead.astro';
 import CymaSpecimenTablesLocalized from './CymaSpecimenTablesLocalized.astro';
 import CymaObservationHistory from './CymaObservationHistory.astro';
@@ -225,7 +226,7 @@ const fieldImageCopy = locale === 'en'
     </main>
 
     <footer class="proto-footer shell">
-      <details open><summary>{copy.sourceHeading}</summary><ol>{copy.sources.map((source, index) => <li id={'source-' + (index + 1)}><span class="proto-source-no">[{index + 1}]</span>{source}</li>)}</ol></details>
+      <details open><summary>{copy.sourceHeading}</summary><ol>{copy.sources.map((source, index) => <li id={'source-' + (index + 1)}><span class="proto-source-no">[{index + 1}]</span>{source}{<CymaFooterSourceLink sourceNumber={index + 1} locale={locale} />}</li>)}</ol></details>
       <a href={backHref}>{copy.backLabel} →</a>
     </footer>
 
