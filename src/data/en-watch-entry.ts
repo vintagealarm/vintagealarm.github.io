@@ -87,7 +87,7 @@ export const englishWatchEntries: Record<string, EnglishWatchEntry> = {
         '① Winding — crown in normal position: turn clockwise to wind both the timekeeping and alarm mainsprings',
         '② Time setting — pull the crown and set the hands',
         '③ Alarm setting — rotate the bezel counter-clockwise to set the alarm time',
-        '④ Alarm ON / OFF — 9 o’clock slider: up = OFF / down = ON',
+        '④ Alarm ON/OFF — 9 o’clock slider: up = OFF / down = ON',
         '⑤ Winding windows — 1 o’clock for the time barrel, 5 o’clock for the alarm barrel; the red/white/blue discs rotate while winding'
       ],
       noteTitle: 'NOTE',
@@ -131,7 +131,7 @@ export const englishWatchEntries: Record<string, EnglishWatchEntry> = {
         '① Winding — press the upper pusher and turn the crown',
         '② Time setting — press the upper pusher, pull the crown and turn',
         '③ Alarm setting — press the lower pusher and turn the crown',
-        '④ ON / OFF — both pushers centered = ON; press either pusher = OFF',
+        '④ ON/OFF — both pushers centred = ON; press either pusher = OFF',
         'The alarm time can be set in either direction; counter-clockwise setting is recommended when prioritizing precision.'
       ],
       noteTitle: 'NOTE',
@@ -157,13 +157,13 @@ export const englishWatchEntries: Record<string, EnglishWatchEntry> = {
   'citizen-alarm': {
     slug: 'citizen-alarm',
     title: 'Citizen Alarm Cal. 980 — English entry | VINTAGE ALARM',
-    description: 'English entry to the 1958 Citizen Alarm, Japan’s first bell-ringing alarm wristwatch: Cal. 980, two barrels, rotating center alarm disc, twin crowns and original alarm video.',
-    indexBlurb: 'Japan’s first bell-ringing wristwatch: two barrels, two crowns and a rotating alarm disc at the center of the dial.',
+    description: 'English entry to the 1958 Citizen Alarm, Japan’s first bell-ringing alarm wristwatch: Cal. 980, two barrels, rotating centre alarm disc, twin crowns and original alarm video.',
+    indexBlurb: 'Japan’s first bell-ringing wristwatch: two barrels, two crowns and a rotating alarm disc at the centre of the dial.',
     catch: ['Japan’s first bell-ringing wristwatch — and the start of a lineage.'],
     ownersNote: {
       lead: [
         '1958: Japan’s first bell-ringing wristwatch.',
-        'A rotating center alarm disc and two crowns define the earliest form.',
+        'A rotating centre alarm disc and two crowns define the earliest form.',
         'Its face recalls the earlier Memovox layout.',
         'A later story says Jaeger-LeCoultre complained that it looked too similar; the cited research sources do not confirm that story.'
       ],
@@ -174,7 +174,7 @@ export const englishWatchEntries: Record<string, EnglishWatchEntry> = {
       ],
       noteTitle: 'NOTE',
       note: [
-        'The first center-disc design was followed by four-hand alarm models.',
+        'The first centre-disc design was followed by four-hand alarm models.',
         'The line later expanded into Alarm Date, College Alarm, sports and diver-style versions, and women’s alarm watches.',
         'What began as Japan’s first bell-ringing wristwatch became a broader Citizen alarm-watch family.'
       ]
@@ -212,7 +212,7 @@ export const englishWatchEntries: Record<string, EnglishWatchEntry> = {
         '① Winding — crown in normal position winds the single mainspring shared by timekeeping and alarm',
         '② Time setting — pull the crown and set the hands',
         '③ Alarm setting — press the 2 o’clock pusher; on this specimen each press advances the alarm hand counter-clockwise by about 12 minutes, 60 presses for one full 12-hour circuit',
-        '④ Alarm ON / OFF — 9 o’clock slider: up = ON / down = OFF; an “ON” marking appears on the case when engaged'
+        '④ Alarm ON/OFF — 9 o’clock slider: up = ON / down = OFF; an “ON” marking appears on the case when engaged'
       ],
       noteTitle: 'NOTE',
       note: [
@@ -251,7 +251,7 @@ export const englishWatchEntries: Record<string, EnglishWatchEntry> = {
         '② Time setting — pull the 3 o’clock crown to the second position and turn clockwise',
         '③ Alarm setting — pull the 3 o’clock crown to the first position and turn clockwise',
         '④ Alarm mode — rotate the 4 o’clock crown about a quarter turn: clockwise = WECKER (red) / counter-clockwise = SIGNAL (white)',
-        '⑤ Alarm ON / OFF — 4 o’clock crown: pull = ON / push in = OFF'
+        '⑤ Alarm ON/OFF — 4 o’clock crown: pull = ON / push in = OFF'
       ],
       noteTitle: 'NOTE',
       note: [

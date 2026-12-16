@@ -15,10 +15,10 @@ export const howTheyRingLocalizations = {
     action: { gong: '輪状の音バネを叩く', caseback: 'ケースバックを共鳴させて鳴らす' },
     figureLabel: { '01': '輪状の音バネを叩く', '02': '振動板型', '03': 'ピン伝達型', '04': 'BELL-BASE型' },
     evidence: {
-      '01': 'Cal.980は、ムーブメントに固定された音バネをハンマーが打撃する。',
+      '01': 'Cal. 980は、ムーブメントに固定された音バネをハンマーが打撃する。',
       '02': 'ハンマーが、振動板（membrane）に設けられたピンを打撃する。',
       '03': '量産型J89は、ハンマーがピンを打撃し、その振動を底部のベルへ伝えて鳴らす。',
-      '04': 'Cal.1241は、ハンマーがベル（Glocke）を打撃する。'
+      '04': 'Cal. 1241は、ハンマーがベル（Glocke）を打撃する。'
     },
     evidenceSummary: '機構図の根拠・資料を見る',
     sourcePrefix: '出典：',
@@ -65,7 +65,7 @@ export const howTheyRingLocalizations = {
       label === 'WECKER / 音あり' ? 'WECKER / SOUND'
       : label === 'SIGNAL / 振動のみ（静音）' ? 'SIGNAL / Vibration only (quiet mode)'
       : label === 'シチズンアラーム' ? 'Citizen Alarm'
-      : label === 'Basis alarm（BFG90)' ? 'Basis Alarm (BFG 90)'
+      : label === 'Basis Alarm（BFG 90）' ? 'Basis Alarm (BFG 90)'
       : label
   },
   de: {
@@ -101,7 +101,7 @@ export const howTheyRingLocalizations = {
       label === 'WECKER / 音あり' ? 'WECKER / TON'
       : label === 'SIGNAL / 振動のみ（静音）' ? 'SIGNAL / Nur Vibration (Leisemodus)'
       : label === 'シチズンアラーム' ? 'Citizen Alarm'
-      : label === 'Basis alarm（BFG90)' ? 'Basis Alarm (BFG 90)'
+      : label === 'Basis Alarm（BFG 90）' ? 'Basis Alarm (BFG 90)'
       : label
   }
 } as const;

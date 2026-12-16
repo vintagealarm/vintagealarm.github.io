@@ -76,7 +76,7 @@ export const englishCymaFullResearch: LinkedEnglishFullResearch = {
       subtitle: 'Switching what the crown is connected to',
       paragraphs: [
         'The first thing that stands out on Cal. R.464 is the pair of pushers above and below the crown. They are not simply alarm ON/OFF buttons.',
-        'The two pushers are interlinked: pressing one pushes the other outward. Pressing the upper pusher selects winding, the centered position leaves the alarm armed, and pressing the lower pusher selects alarm-time setting. Time setting is performed by pressing the upper pusher and pulling the crown.',
+        'The two pushers are interlinked: pressing one pushes the other outward. Pressing the upper pusher selects winding, the centred position leaves the alarm armed, and pressing the lower pusher selects alarm-time setting. Time setting is performed by pressing the upper pusher and pulling the crown.',
         'The switching is handled by a mechanism centred on the Wippe, or rocking lever. Depending on the pusher and crown position, it directs the crown to winding, time setting or alarm-time setting. One crown is therefore reassigned to different functions as needed.'
       ],
       citationRefs: ['1', '1', '1'],

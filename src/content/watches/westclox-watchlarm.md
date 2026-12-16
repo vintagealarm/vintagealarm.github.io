@@ -29,7 +29,7 @@ ownersNote:
     - 元Westclox社員Ellworth Danzは、W5にW4の部品が一部使われた可能性を挙げている。一方でDanzは、Watchlarmについて「製造が難しかった」とし、利益も出なかったと思うと振り返った。
 spec:
   era: 1950年代末〜1960年代初頭
-  caseSize: 34mm
+  caseSize: 34 mm
   caliber: Westclox W5
   jewels: 0石
   frequency: 18,000振動／時
@@ -102,8 +102,8 @@ deepDive:
   - number: "05"
     title: ドイツ製ケースと音の構造
     paragraphs:
-      - Beitlは、Westclox Alarmのケースと文字盤がドイツ製だったと記録し、掲載例をクローム仕上げの真鍮ケース、圧入式裏蓋、直径32.88mmとしている。
-      - 本ページの掲載個体はケース径34mmとして記録している。Beitl掲載例の32.88mmとは一致しないため、同一ケース仕様とは断定しない。
+      - Beitlは、Westclox Alarmのケースと文字盤がドイツ製だったと記録し、掲載例をクローム仕上げの真鍮ケース、圧入式裏蓋、直径32.88 mmとしている。
+      - 本ページの掲載個体はケース径34 mmとして記録している。Beitl掲載例の32.88 mmとは一致しないため、同一ケース仕様とは断定しない。
       - Horlbeckは、わずかに膨らんだ裏蓋、中央のリベット、内側の小さなブリッジなど、Junghans Minivoxの底部構造との類似を指摘している。
       - ただし、JunghansがW5のケースを直接製造した、あるいはW5を設計したと断定できる資料は確認できない。Horlbeckも、両者に協力関係または部品供給を通じた近い関係があった可能性として述べている。
     citationRefs:

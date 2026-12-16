@@ -2986,3 +2986,17 @@
 - **検証状態**：旧版で検査の失敗を再現。更新後の版とAPIの一致を隔離環境で検査。実機での試聴と本番の受け入れ条件は別途確認する。
 - **関連**：[Analytics検査](.github/workflows/check-analytics-worker.yml)、[管理画面](cloudflare/analytics-dashboard/worker.js)、[画面テスト](cloudflare/analytics-dashboard/recording-ui.test.mjs)。
 - **日時根拠**：作業端末の時計 2026-12-15T07:50:09Z → 2026-12-15 16:50 JST。
+
+### 2026-12-16 09:54 JST — 日英独の公開表記監査・採択済み軽微校正
+
+- **変更**：採択された6項目に限定。Basisの試聴ラベルを `Basis Alarm（BFG 90）` とし、EN/DEの変換キーを同期。BFG 90、巻き上げ確認窓、通常本文のCal.の空白、英語のcentre/centred、ON/OFFと数値・mm間の空白を確認箇所で揃える。対応する既存fact-syncとbuild/live検査の期待文字列も同期する。
+- **理由**：2026-12-16の三言語表記揺れ監査に対するユーザーの最終裁定採択・修正指示。意味・事実確度を維持した軽微な校正。
+- **旧状態・棄却**：旧Basisラベルの大小文字・括弧不一致、BFG90、巻上げ表示窓、上記の体裁揺れを修正。Westclox DEの音響説明は現行のピン伝達表記を維持、ARSAのSPECとCASEBACK分類は別階層として維持。所有/掲載個体、同義語、見出し・引用・刻印・URL・音源ID・現物観測値の機械的一括置換はしない。未確認の指摘はHOLD。
+- **影響範囲**：確認した公開WATCH、試聴室、HISTORY、SOURCES、OWNER'S NOTES一覧の文字表記と対応する既存検査。OWNER'S NOTEの趣旨、機構説明、公開フラグ、分類、録音・画像ファイル、研究上の証拠範囲は変更しない。
+- **対象WATCH**：basis-alarm（leadの表記のみ）、wittnauer-10wa、citizen-alarm、cyma-time-o-vox、pierce-duofon、westclox-watchlarm、arsa-blind-alarm。
+- **起点・帰属**：ユーザー提示の監査候補 → AIによる現行ソース照合・限定裁定 → U採択。新規キャッチの発案ではない。
+- **VA温度比較**：語義・文体・比喩・行構成は変更せず、軽微な用字・空白のみ。既存原文の温度を維持。
+- **採否・現在状態**：採択範囲のみ実装。未確認の固有名称と意味変更はHOLD。
+- **検証状態**：現行mainの対象ソース照合済み。候補差分・PR CI・本番確認は別段階。公開の明示指示がないためmain統合・デプロイは行わない。
+- **関連**：`src/content/watches/`、`src/content/how-they-ring/basis-alarm.md`、`src/data/how-they-ring-localizations.ts`、`src/data/localization-fact-sync.json`、`scripts/check-build-output.mjs`、`scripts/check-live-site.mjs`。
+- **日時根拠**：現時刻取得 2026-12-16T09:54:16+09:00（JST）。
