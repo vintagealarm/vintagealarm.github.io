@@ -3000,3 +3000,13 @@
 - **検証状態**：現行mainの対象ソース照合済み。候補差分・PR CI・本番確認は別段階。追加照合で見つかったCYMA別録の通常本文および日本語WATCHの検索表示用タイトル・説明も同じ採択済み表記に同期する（刻印・書誌・構造は維持）。公開の明示指示がないためmain統合・デプロイは行わない。
 - **関連**：`src/content/watches/`、`src/content/how-they-ring/basis-alarm.md`、`src/data/how-they-ring-localizations.ts`、`src/data/localization-fact-sync.json`、`scripts/check-build-output.mjs`、`scripts/check-live-site.mjs`。
 - **日時根拠**：現時刻取得 2026-12-16T09:54:16+09:00（JST）。
+
+### 2026-12-16 10:43 JST — 表記校正 PR #313 の本番公開承認
+
+- **変更**：ユーザーの「公開までどうぞ」により、PR #313の採択済み校正をmain統合・GitHub Pages公開の対象とする。
+- **理由**：実装・差分監査後、PR CI（run 49692117819、head `937a05275f633c60ef73bfd4b44e7306a8f36b49`）の全工程が成功した。今回の明示承認で公開権限を確認した。
+- **旧状態・棄却**：前項の実装段階における公開保留を解除する。採択外の候補、他のopen PR、研究・分類・URL・音源の変更は対象外。
+- **影響範囲**：PR #313の22ファイルの校正・検査・判断履歴のみ。今回の追記は公開承認の記録で、公開本文の追加変更はない。
+- **検証状態**：上記headのCI成功、公開対象差分を確認済み。承認追記後のCI、main統合、deploy、live parity、live publication stateは実行結果で個別に確認する。
+- **関連**：[PR #313](https://github.com/vintagealarm/vintagealarm.github.io/pull/313)、[PR CI](https://github.com/vintagealarm/vintagealarm.github.io/actions/runs/49692117819)、`.github/workflows/deploy-pages.yml`。
+- **日時根拠**：今回のユーザー指示受領時のホスト提供JST 2026-12-16 10:43。
