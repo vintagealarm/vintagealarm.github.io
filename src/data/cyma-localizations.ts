@@ -122,18 +122,20 @@ export const englishCymaFullResearch: LinkedEnglishFullResearch = {
     },
     {
       number: '06',
-      title: 'Time-O-Vox cases and lugs',
+      title: 'Time-O-Vox variants',
       paragraphs: [
-        'The Time-O-Vox is documented with multiple case configurations as well as variations in the movement’s presentation.',
+        "Variations in the Time-O-Vox are documented in its movement markings, cases and dials.",
         'The solid-gold model illustrated in Alarm am Arm has a 34 mm 14K case. Its most distinctive feature is a pair of fully open-worked lugs extending strongly from the case, and this solid-gold version is presented as a Chronomètre.',
         'A stainless-steel model from around 1955 has a very similar overall lug outline, but the openings are not complete.',
         'Another stainless-steel version retains the same general family of shapes while using completely smooth lugs without the open-worked treatment.',
-        'By around 1957, the case design had changed further, with Time-O-Vox examples appearing in gold-plated cases with more conventional lugs.',
+        "By around 1957, Time-O-Vox examples with gold-plated cases and conventional lugs can also be found.",
         'At minimum, the sources therefore document a solid-gold version with fully open-worked lugs, stainless-steel versions with partial or no open-work, and a later version with conventional lugs.',
+        "The dials also show several differences, including the shape of the hour markers and the presence or absence of an Arabic numeral at six o’clock.",
+        "The references used in sales listings are also of interest. Examples listed under the same Ref. 1283 include both 18K solid gold and stainless steel, with different numbers inside the cases: 8 6525 and 2 6526, respectively. The sales records currently available do not establish how the references correspond to the individual specifications.",
         'The OWNER’S NOTE specimen shown here is recorded in its purchase documents as circa 1956, 34 mm, 18K yellow gold, with a case made by Weber & Cie.',
         'It is therefore a documented 18K example with the same family of open-worked lugs seen on the 14K specimen in the literature.'
       ],
-      citationRefs: ['2,3', '2', '2', '2', '2', '2,3', '4', '2,4']
+      citationRefs: ['2,3,7', '2', '2', '2', '2', '2,3', '2,7', '4,7', '4', '2,4']
     }
   ],
   sourceMeta: [
@@ -142,7 +144,8 @@ export const englishCymaFullResearch: LinkedEnglishFullResearch = {
     { id: '3', type: 'reference' },
     { id: '4', type: 'provenance' },
     { id: '5', type: 'owner' },
-    { id: '6', type: 'owner' }
+    { id: '6', type: 'owner' },
+    { id: '7', type: 'reference' }
   ],
   sources: [
     'B. Humbert, Die Armband-Weckeruhr, Calibre TIME-O-VOX No. 464 — Cal. R.464 single barrel, two pushers, Wippe, wheel train and alarm-stop mechanism.',
@@ -150,7 +153,8 @@ export const englishCymaFullResearch: LinkedEnglishFullResearch = {
     'Michael Philip Horlbeck, The Alarm Wristwatch (Schiffer Publishing, 2007), Cyma section, pp. 96–99.',
     'Chrono24 purchase certificate / Plus Ultra AG invoice — Cyma Time-O-Vox Chronomètre ref. 1283, 18K yellow gold, circa 1956.',
     'Specimen measurement record — one alarm operation consumed roughly nine hours of power reserve.',
-    'Specimen video — the timing wheel runs for about eight seconds during alarm operation.'
+    'Specimen video — the timing wheel runs for about eight seconds during alarm operation.',
+    "[Pamono — Cyma Time-O-Vox Watch from Cymaflex, 1950s (Ref. 1283)](https://www.pamono.com/cyma-time-o-vox-watch-from-cymaflex-1950s)\n[Lot-Art / Lawsons — Cyma Time-O-Vox, Ref. 1261, Lot 344 (22 Dec 2022)](https://www.lot-art.com/auction-lots/A-VINTAGE-CYMA-TIME-O-VOX-ALARM-WRISTWATCH-ref-1261-in-stainless/344-vintage_cyma_time_1261-22.12.22-lawson)"
   ],
   related: {
     href: '/en/pierce-duofon/',
@@ -305,18 +309,20 @@ export const germanCymaEntry: LinkedGermanWatchEntry = {
     },
     {
       number: '06',
-      title: 'Gehäuse und Anstöße der Time-O-Vox',
+      title: 'Varianten der Time-O-Vox',
       paragraphs: [
-        'Für die Time-O-Vox sind neben dem Werk mehrere unterschiedliche Gehäuseausführungen dokumentiert.',
+        "Bei der Time-O-Vox sind verschiedene Ausführungen der Werkgravuren, Gehäuse und Zifferblätter dokumentiert.",
         'Das in Alarm am Arm gezeigte Massivgoldmodell besitzt ein 34-mm-Gehäuse aus 14K Gold. Besonders auffällig sind die weit aus dem Gehäuse herausgezogenen, vollständig durchbrochenen Anstöße; diese Massivgoldausführung wird als Chronomètre vorgestellt.',
         'Bei einem Edelstahlmodell um 1955 ähnelt die äußere Form der Anstöße stark der Goldausführung, die Durchbrechung ist jedoch nicht vollständig.',
         'Eine weitere Edelstahlausführung behält die gleiche Formfamilie bei, besitzt aber vollständig glatte Anstöße ohne Durchbruch.',
-        'Um 1957 verändert sich die Gehäusegestaltung weiter; dokumentiert sind nun auch vergoldete Time-O-Vox-Gehäuse mit konventioneller geformten Anstößen.',
+        "Um 1957 sind auch Time-O-Vox mit vergoldetem Gehäuse und konventionell geformten Anstößen belegt.",
         'Mindestens dokumentiert sind damit eine Massivgoldausführung mit vollständig durchbrochenen Anstößen, Edelstahlvarianten mit teilweiser oder ohne Durchbrechung sowie eine spätere Ausführung mit konventionellen Anstößen.',
+        "Auch die Zifferblätter weisen mehrere Unterschiede auf, etwa bei der Form der Indizes und beim Vorhandensein oder Fehlen einer arabischen Ziffer bei 6 Uhr.",
+        "Interessant sind auch die in Verkaufsangeboten angegebenen Referenzen. Unter derselben Ref. 1283 finden sich Exemplare aus 18K Massivgold und aus Edelstahl, deren Nummern im Gehäuseinneren sich ebenfalls unterscheiden: 8 6525 beziehungsweise 2 6526. Aus den derzeit verfügbaren Verkaufsunterlagen geht nicht hervor, wie die Referenzen den einzelnen Ausführungen zuzuordnen sind.",
         'Das hier gezeigte OWNER’S-NOTE-Exemplar ist in den Kaufunterlagen mit circa 1956, 34 mm, 18K Gelbgold und einem Gehäuse von Weber & Cie dokumentiert.',
         'Es ist damit ein dokumentiertes 18K-Beispiel mit derselben Familie durchbrochener Anstöße wie das 14K-Exemplar in der Literatur.'
       ],
-      citationRefs: ['2,3', '2', '2', '2', '2', '2,3', '4', '2,4']
+      citationRefs: ['2,3,7', '2', '2', '2', '2', '2,3', '2,7', '4,7', '4', '2,4']
     }
   ],
   sourceMeta: [
@@ -325,7 +331,8 @@ export const germanCymaEntry: LinkedGermanWatchEntry = {
     { id: '3', type: 'reference' },
     { id: '4', type: 'provenance' },
     { id: '5', type: 'owner' },
-    { id: '6', type: 'owner' }
+    { id: '6', type: 'owner' },
+    { id: '7', type: 'reference' }
   ],
   sources: [
     'B. Humbert, Die Armband-Weckeruhr, Calibre TIME-O-VOX No. 464 — ein Federhaus, zwei Drücker, Wippe, Räderwerk und Begrenzung der Alarmdauer.',
@@ -333,7 +340,8 @@ export const germanCymaEntry: LinkedGermanWatchEntry = {
     'Michael Philip Horlbeck, The Alarm Wristwatch (Schiffer Publishing, 2007), Abschnitt Cyma, S. 96–99.',
     'Chrono24-Kaufzertifikat / Rechnung von Plus Ultra AG — Cyma Time-O-Vox Chronomètre Ref. 1283, 18K Gelbgold, circa 1956.',
     'Messprotokoll des gezeigten Exemplars — ein Alarmvorgang verbrauchte ungefähr neun Stunden Gangreserve.',
-    'Video des gezeigten Exemplars — das Steuerrad arbeitet während des Alarmvorgangs ungefähr acht Sekunden.'
+    'Video des gezeigten Exemplars — das Steuerrad arbeitet während des Alarmvorgangs ungefähr acht Sekunden.',
+    "[Pamono — Cyma Time-O-Vox Watch from Cymaflex, 1950s (Ref. 1283)](https://www.pamono.com/cyma-time-o-vox-watch-from-cymaflex-1950s)\n[Lot-Art / Lawsons — Cyma Time-O-Vox, Ref. 1261, Lot 344 (22 Dec 2022)](https://www.lot-art.com/auction-lots/A-VINTAGE-CYMA-TIME-O-VOX-ALARM-WRISTWATCH-ref-1261-in-stainless/344-vintage_cyma_time_1261-22.12.22-lawson)"
   ],
   related: {
     href: '/de/pierce-duofon/',

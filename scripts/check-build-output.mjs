@@ -476,6 +476,22 @@ if (fs.existsSync(cymaHtmlPath)) {
   }
 }
 
+// CYMA section 06: all languages keep the two sales records under one source number.
+for (const [route, heading] of [
+  ['cyma-time-o-vox/index.html', 'Time-O-Voxのバリエーション'],
+  ['en/cyma-time-o-vox/index.html', 'Time-O-Vox variants'],
+  ['de/cyma-time-o-vox/index.html', 'Varianten der Time-O-Vox']
+]) {
+  const file = path.join(dist, route);
+  if (!fs.existsSync(file)) { failures.push(`Cyma: missing ${route}`); continue; }
+  const html = fs.readFileSync(file, 'utf8');
+  const source = html.match(/<li\b[^>]*\bid="source-7"[^>]*>[\s\S]*?<\/li>/)?.[0] || '';
+  for (const href of ["https://www.pamono.com/cyma-time-o-vox-watch-from-cymaflex-1950s","https://www.lot-art.com/auction-lots/A-VINTAGE-CYMA-TIME-O-VOX-ALARM-WRISTWATCH-ref-1261-in-stainless/344-vintage_cyma_time_1261-22.12.22-lawson"]) {
+    if (!source.includes(`href="${href}"`)) failures.push(`Cyma: ${route} source 7 missing ${href}`);
+  }
+  if (!html.includes(heading) || !html.includes('href="#source-7"') || !html.includes('8 6525') || !html.includes('2 6526')) failures.push(`Cyma: ${route} section 06 or citations missing`);
+}
+
 const chronometreJaPath = path.join(dist, 'cyma-time-o-vox', 'chronometre', 'index.html');
 const chronometreEnPath = path.join(dist, 'en', 'cyma-time-o-vox', 'chronometre', 'index.html');
 const chronometreDePath = path.join(dist, 'de', 'cyma-time-o-vox', 'chronometre', 'index.html');

@@ -135,25 +135,29 @@ deepDive:
       - "3"
       - 1,3
   - number: "06"
-    title: Time-O-Voxのケースとラグ
+    title: Time-O-Voxのバリエーション
     paragraphs:
-      - Time-O-Voxは、ムーブメントだけでなくケースにも複数の仕様が確認されている。
+      - Time-O-Voxは、ムーブメントの刻印やケース、ダイヤルにも複数の仕様が確認されている。
       - 『Alarm am Arm』に掲載される金無垢モデルは、直径34 mmの14Kケース。最も特徴的なのは、ケースから大きく伸びた完全に透かされたラグで、この金無垢仕様はChronomètreとして紹介されている。
       - 一方、1955年頃のステンレスモデルでは、ラグの外形自体は金無垢仕様によく似ているものの、透かしは完全ではない。
       - さらに別のステンレス仕様では、同じ系統の形状を残しながら、ラグは完全に滑らかで透かし表現そのものがなくなっている。
-      - 1957年頃になるとケースデザインはさらに変化し、金メッキケースに一般的な形状のラグを備えるTime-O-Voxも登場する。
+      - 1957年頃には、金メッキケースに一般的な形状のラグを備えるTime-O-Voxも確認できる。
       - 少なくとも、透かしラグの金無垢、部分的な透かしを持つステンレス、滑らかなラグのステンレス、後期の通常ラグという仕様差が確認できる。
-      - 今回掲載するOWNER'S NOTE個体は、購入書類上では約1956年、34 mm、18Kイエローゴールド、Weber & Cie製ケースとして記録されている。
+      - ダイヤルにも、インデックスの形状や6時位置のアラビア数字の有無など、複数の違いが見られる。
+      - 販売時のRef.にも興味深い点がある。同じRef.1283として掲載されている個体でも、18K金無垢とステンレスが存在し、ケース内の番号もそれぞれ8 6525、2 6526と異なる。現在確認できる販売記録だけでは、Ref.と各仕様の対応関係は明らかになっていない。
+      - 今回掲載するOWNER’S NOTE個体は、購入書類上では約1956年、34 mm、18Kイエローゴールド、Weber & Cie製ケースとして記録されている。
       - 文献に掲載される14K個体と同じ系統の透かしラグを持ちながら、18Kで仕立てられた実例になる。
     citationRefs:
-      - 2,3
+      - "2,3,7"
       - "2"
       - "2"
       - "2"
       - "2"
-      - 2,3
+      - "2,3"
+      - "2,7"
+      - "4,7"
       - "4"
-      - 2,4
+      - "2,4"
 sourceMeta:
   - id: "1"
     type: reference
@@ -167,6 +171,8 @@ sourceMeta:
     type: owner
   - id: "6"
     type: owner
+  - id: "7"
+    type: reference
 sources:
   - B. Humbert, 『Die Armband-Weckeruhr』Calibre TIME-O-VOX No.464（R.464の単一香箱、2プッシャー、Wippe、輪列・鳴動停止機構）
   - Leonhard Beitl, 『Alarm am Arm』(2009), pp.134–136（Cyma Time-O-Voxの金無垢・ステンレス・ラグ仕様、クロノメーター例）
@@ -174,4 +180,7 @@ sources:
   - Chrono24 Kaufzertifikat / Plus Ultra AG invoice, Cyma Time-O-Vox Chronomètre ref.1283, 18K yellow gold, circa 1956
   - 掲載個体の実測記録（1回の鳴動で約9時間分のパワーリザーブ消費）
   - 掲載個体の実機動画（タイミングホイールが約8秒間作動する様子）
+  - |-
+    [Pamono — Cyma Time-O-Vox Watch from Cymaflex, 1950s (Ref. 1283)](https://www.pamono.com/cyma-time-o-vox-watch-from-cymaflex-1950s)
+    [Lot-Art / Lawsons — Cyma Time-O-Vox, Ref. 1261, Lot 344 (22 Dec 2022)](https://www.lot-art.com/auction-lots/A-VINTAGE-CYMA-TIME-O-VOX-ALARM-WRISTWATCH-ref-1261-in-stainless/344-vintage_cyma_time_1261-22.12.22-lawson)
 ---
