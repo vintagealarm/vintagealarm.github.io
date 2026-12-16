@@ -1,0 +1,46 @@
+---
+type Locale = 'ja' | 'en' | 'de';
+interface Props {
+  sourceNumber: number;
+  locale: Locale;
+}
+
+const { sourceNumber, locale } = Astro.props;
+const links: Partial<Record<number, { href: string; label: Record<Locale, string> }>> = {
+  2: {
+    href: "https://schifferbooks.com/products/alarm-wristwatch",
+    label: { ja: "出版社の書誌", en: "Publisher’s book record", de: "Buchangaben des Verlags" }
+  },
+  3: {
+    href: "https://www.uhrenmuseum-glashuette.com/wp-content/uploads/2020/01/DUMG_Bestand-Bibliothek_10-2019.pdf#page=89",
+    label: { ja: "時計博物館の蔵書目録", en: "Watch museum library catalogue", de: "Bibliothekskatalog des Uhrenmuseums" }
+  },
+  4: {
+    href: "https://watchlibrary.org/en/details/MIH-JSH_1963_208?searchQuery=time-o-vox",
+    label: { ja: "誌面（The Watch Library）", en: "Digitized issue (The Watch Library)", de: "Digitalisiertes Heft (The Watch Library)" }
+  },
+  5: {
+    href: "https://collections.si.edu/search/detail/edanmdm:siris_sil_520442",
+    label: { ja: "スミソニアンの書誌", en: "Smithsonian catalogue record", de: "Katalogeintrag der Smithsonian Libraries" }
+  },
+  6: {
+    href: "https://www.govinfo.gov/content/pkg/GOVPUB-GP3-1c95fb3ebbc3ebc23b8b90c62ffb0608/pdf/GOVPUB-GP3-1c95fb3ebbc3ebc23b8b90c62ffb0608.pdf#page=69",
+    label: { ja: "米政府刊行物目録の書誌", en: "U.S. government catalogue entry", de: "Eintrag im US-Regierungskatalog" }
+  },
+  10: {
+    href: "https://www.plus-ultra.ch/en/watches/cyma/time-o-vox-cymaflex-chronometre-rare-debethune-lugs-18k-memovox",
+    label: { ja: "Plus Ultraの出品ページ", en: "Plus Ultra listing", de: "Angebot bei Plus Ultra" }
+  },
+  11: {
+    href: "https://shop.hodinkee.com/collections/vintage-watches/products/1950s-cyma-time-o-vox",
+    label: { ja: "HODINKEEの出品ページ", en: "HODINKEE listing", de: "Angebot bei HODINKEE" }
+  },
+  12: {
+    href: "https://www.pamono.com/cyma-time-o-vox-watch-from-cymaflex-1950s",
+    label: { ja: "Pamonoの出品ページ", en: "Pamono listing", de: "Angebot bei Pamono" }
+  }
+};
+const link = links[sourceNumber];
+---
+
+{link && <>{' '}<a href={link.href} style="margin-inline-start:.65em;text-decoration:underline;text-underline-offset:.2em">{link.label[locale]}</a></>}
