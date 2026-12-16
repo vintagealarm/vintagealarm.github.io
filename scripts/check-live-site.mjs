@@ -321,11 +321,14 @@ for (let attempt = 1; attempt <= 12; attempt += 1) {
 
   if (chronometreResearch.published) {
     const chronometreCases = [
+      ['cyma-time-o-vox/chronometre/', 'ja',
+        ['表記なし、5姿勢調整の刻印なし', '更新履歴'],
+        []],
       ['en/cyma-time-o-vox/chronometre/', 'en',
-        ['Observed Examples and Certification Records', 'Seventeen examples were documented', 'MOV. No. BAND'],
+        ['Observed Examples and Certification Records', `${chronometreResearch.observed.specimens.length === 18 ? 'Eighteen' : chronometreResearch.observed.specimens.length} examples were documented`, 'MOV. No. BAND'],
         ['Observed Specimens and Certification Records', 'could be checked across sale pages']],
       ['de/cyma-time-o-vox/chronometre/', 'de',
-        ['dokumentierte Exemplare und Zertifizierungsunterlagen', '17 Exemplare dokumentiert', 'WERKNR. (MASKIERT)'],
+        ['dokumentierte Exemplare und Zertifizierungsunterlagen', `${chronometreResearch.observed.specimens.length} Exemplare dokumentiert`, 'WERKNR. (MASKIERT)'],
         ['beobachtete Exemplare und Zertifizierungsunterlagen', 'WERKNR.-BEREICH']]
     ];
     for (const [route, lang, currentMarkers, staleMarkers] of chronometreCases) {
@@ -338,6 +341,9 @@ for (let attempt = 1; attempt <= 12; attempt += 1) {
       for (const marker of ['owners-documented', 'owners-observed', 'owners-unadjusted', 'owners-archive', 'owners-field-note', 'proto-conclusion']) {
         if (!result.text.includes(marker)) failures.push(`${route}: full research section missing: ${marker}`);
       }
+      const history = result.text.match(/<details\b[^>]*class="[^"]*\bcyma-observation-history\b[^"]*"[^>]*>/)?.[0] || '';
+      if (!history || /\sopen(?:\s|=|>)/.test(history)) failures.push(route + ': observation history missing or initially open');
+      if (!result.text.includes('OBS-18')) failures.push(route + ': new masked observation missing');
       for (const marker of currentMarkers) {
         if (!result.text.includes(marker)) failures.push(`${route}: current localized correction missing: ${marker}`);
       }

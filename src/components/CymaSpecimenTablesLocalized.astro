@@ -17,6 +17,9 @@ const localize = (value: string) => {
   if (/^不明$/.test(value)) return labels.unknown;
   if (/^画像無し$/.test(value)) return labels.imageUnavailable;
   if (/^刻印を確認できず$/.test(value)) return labels.markingNotVisible;
+  if (value === '5姿勢調整刻印なし') return locale === 'en' ? 'No five-position adjustment marking' : 'Keine Gravur zur Regulierung in fünf Lagen';
+  if (value === '1桁') return locale === 'en' ? '1 digit' : '1-stellig';
+  if (value === '6時インデックスなし') return locale === 'en' ? 'No 6 o’clock marker' : 'Keine Stundenmarkierung bei 6 Uhr';
   if (/^6インデックスあり$/.test(value)) return labels.sixIndex;
   if (/^6インデックスなし$/.test(value)) return labels.noSixIndex;
   if (/^削除済み記録$/.test(value)) return labels.deletedRecord;

@@ -3,6 +3,7 @@ import SectionMast from './SectionMast.astro';
 import OwnerFonts from './OwnerFonts.astro';
 import SeoHead from './SeoHead.astro';
 import CymaSpecimenTablesLocalized from './CymaSpecimenTablesLocalized.astro';
+import CymaObservationHistory from './CymaObservationHistory.astro';
 import research from '../data/cyma-chronometre-research.json';
 import { cymaChronometreLocalized, type CymaChronometreLocale } from '../data/cyma-chronometre-localized';
 import { getGitLastmod, latestDate } from '../lib/git-lastmod';
@@ -166,6 +167,7 @@ const fieldImageCopy = locale === 'en'
               {copy.mismatch.cards.map((card) => <div><dt>{card.label}</dt><dd><strong>{card.title}</strong><p>{card.body}</p></dd></div>)}
             </dl>
             <CymaSpecimenTablesLocalized locale={locale} />
+            <CymaObservationHistory locale={locale} />
           </div>
         </section>
 

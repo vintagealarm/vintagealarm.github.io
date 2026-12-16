@@ -1,3 +1,8 @@
+import research from './cyma-chronometre-research.json';
+
+const totalSpecimens = research.observed.specimens.length;
+const englishCount = totalSpecimens === 18 ? 'Eighteen' : String(totalSpecimens);
+
 export type CymaChronometreLocale = 'en' | 'de';
 
 export const cymaChronometreLocalized = {
@@ -6,13 +11,13 @@ export const cymaChronometreLocalized = {
     locale: 'en_US',
     path: 'en/cyma-time-o-vox/chronometre/',
     title: 'Cyma Time-O-Vox Chronomètre — Observed Examples and Certification Records | VINTAGE ALARM',
-    description: 'Cyma Time-O-Vox Chronomètre research combining specialist literature, 17 observed examples, external archive inquiries, UNADJUSTED markings and observations from the watch shown here.',
+    description: `Cyma Time-O-Vox Chronomètre research combining specialist literature, ${totalSpecimens} observed examples, external archive inquiries, UNADJUSTED markings and observations from the watch shown here.`,
     heading: 'Time-O-Vox Chronomètre',
     lead: [
       'An 18K Time-O-Vox with “CHRONOMÈTRE” on the dial.',
       'This page examines how that dial marking relates to the markings found on surviving examples.'
     ],
-    nav: ['Literature', '17 observed', 'UNADJUSTED', 'Archive inquiries', 'Field note'],
+    nav: ['Literature', `${totalSpecimens} observed`, 'UNADJUSTED', 'Archive inquiries', 'Field note'],
     sectionLabels: ['DOCUMENTATION', 'OBSERVED EXAMPLES', 'UNADJUSTED MARKING', 'EXTERNAL INQUIRIES', 'OWNER OBSERVATION'],
     documented: {
       title: 'A Chronomètre version is documented',
@@ -25,14 +30,15 @@ export const cymaChronometreLocalized = {
     },
     observed: {
       title: 'The markings do not line up',
-      intro: 'Seventeen examples were documented across sale pages, literature, service articles, video and social media.',
+      intro: `${englishCount} examples were documented across sale pages, literature, service articles, video and social media.`,
       note: 'To avoid counting reposted or relisted watches twice, the underlying research identifies examples primarily by movement number. In the public table, movement numbers are partially masked (e.g. 10xx).'
     },
     mismatch: {
       cards: [
         { label: 'WATCH SHOWN HERE', title: 'Chronomètre on the dial', body: 'The watch shown here has an 18K case and CHRONOMÈTRE on the dial. No marking indicating adjustment to five positions and temperature is visible on its movement.' },
         { label: 'FIVE POSITIONS', title: 'No dial marking, but adjusted to five positions and temperature', body: 'A gold-coloured example without Chronomètre on the dial has “ADJUSTED TO FIVE POSITION(S) AND TEMPERATURE” engraved on the movement.' },
-        { label: 'UNADJUSTED', title: 'Gold-coloured case, UNADJUSTED', body: 'Conversely, a gold-coloured example also survives with UNADJUSTED engraved on the movement.' }
+        { label: 'UNADJUSTED', title: 'Gold-coloured case, UNADJUSTED', body: 'Conversely, a gold-coloured example also survives with UNADJUSTED engraved on the movement.' },
+        { label: 'OBS-18', title: 'No Chronomètre marking, no five-position engraving', body: 'The dial has no “CHRONOMÈTRE” marking, and the movement has no engraving indicating five-position adjustment.' }
       ]
     },
     tariff: {
@@ -115,13 +121,13 @@ export const cymaChronometreLocalized = {
     locale: 'de_DE',
     path: 'de/cyma-time-o-vox/chronometre/',
     title: 'Cyma Time-O-Vox Chronomètre — dokumentierte Exemplare und Zertifizierungsunterlagen | VINTAGE ALARM',
-    description: 'Recherche zur Cyma Time-O-Vox Chronomètre auf Grundlage von Fachliteratur, 17 dokumentierten Exemplaren, Archivanfragen, UNADJUSTED-Gravuren und Beobachtungen am gezeigten Exemplar.',
+    description: `Recherche zur Cyma Time-O-Vox Chronomètre auf Grundlage von Fachliteratur, ${totalSpecimens} dokumentierten Exemplaren, Archivanfragen, UNADJUSTED-Gravuren und Beobachtungen am gezeigten Exemplar.`,
     heading: 'Time-O-Vox Chronomètre',
     lead: [
       'Eine Time-O-Vox im 18K-Gehäuse mit „CHRONOMÈTRE“ auf dem Zifferblatt.',
       'Diese Seite untersucht das Verhältnis zwischen dieser Zifferblattaufschrift und den Kennzeichnungen erhaltener Exemplare.'
     ],
-    nav: ['Literatur', '17 Exemplare', 'UNADJUSTED', 'Archivanfragen', 'Beobachtung'],
+    nav: ['Literatur', `${totalSpecimens} Exemplare`, 'UNADJUSTED', 'Archivanfragen', 'Beobachtung'],
     sectionLabels: ['DOKUMENTATION', 'DOKUMENTIERTE EXEMPLARE', 'UNADJUSTED-GRAVUR', 'EXTERNE ANFRAGEN', 'BEOBACHTUNG AM EXEMPLAR'],
     documented: {
       title: 'Die Time-O-Vox gab es auch als Chronomètre',
@@ -134,14 +140,15 @@ export const cymaChronometreLocalized = {
     },
     observed: {
       title: 'Die Kennzeichnungen passen nicht in ein einziges Schema',
-      intro: 'Aus Verkaufsseiten, Fachliteratur, Reparaturberichten, Videos und sozialen Medien konnten 17 Exemplare dokumentiert werden.',
+      intro: `Aus Verkaufsseiten, Fachliteratur, Reparaturberichten, Videos und sozialen Medien konnten ${totalSpecimens} Exemplare dokumentiert werden.`,
       note: 'Um Doppelzählungen durch weiterverwendete Fotos oder erneute Angebote zu vermeiden, werden die Exemplare in den Arbeitsdaten vor allem über die Werknummer unterschieden. In der öffentlichen Tabelle sind die Werknummern teilweise maskiert (z. B. 10xx).'
     },
     mismatch: {
       cards: [
         { label: 'GEZEIGTES EXEMPLAR', title: 'Chronomètre auf dem Zifferblatt', body: 'Das gezeigte Exemplar besitzt ein 18K-Gehäuse und CHRONOMÈTRE auf dem Zifferblatt. Eine Gravur für Regulierung in fünf Lagen und bei Temperatur ist am Werk nicht zu erkennen.' },
         { label: 'FÜNF LAGEN', title: 'Keine Zifferblattaufschrift, aber in fünf Lagen und bei Temperatur reguliert', body: 'Bei einem goldfarbenen Exemplar ohne Chronomètre auf dem Zifferblatt trägt das Werk die Gravur „ADJUSTED TO FIVE POSITION(S) AND TEMPERATURE“.' },
-        { label: 'UNADJUSTED', title: 'Goldfarbenes Gehäuse, UNADJUSTED', body: 'Umgekehrt ist auch ein goldfarbenes Exemplar mit der Werkgravur UNADJUSTED dokumentiert.' }
+        { label: 'UNADJUSTED', title: 'Goldfarbenes Gehäuse, UNADJUSTED', body: 'Umgekehrt ist auch ein goldfarbenes Exemplar mit der Werkgravur UNADJUSTED dokumentiert.' },
+        { label: 'OBS-18', title: 'Keine Chronomètre-Aufschrift, keine Fünf-Lagen-Gravur', body: 'Auf dem Zifferblatt fehlt die Aufschrift „CHRONOMÈTRE“, und das Werk trägt keine Gravur zur Regulierung in fünf Lagen.' }
       ]
     },
     tariff: {

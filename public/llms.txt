@@ -156,7 +156,7 @@ Distinctive research and primary routes:
   https://vintagealarm.github.io/how-they-ring/
   English: https://vintagealarm.github.io/en/how-they-ring/
   Deutsch: https://vintagealarm.github.io/de/how-they-ring/
-- CYMA Time-O-Vox Chronomètre research — 17 surviving examples compared by dial marking, adjustment marking, movement-number band, case/ref and source, plus archive inquiries:
+- CYMA Time-O-Vox Chronomètre research — 18 surviving examples compared by dial marking, adjustment marking, movement-number band, case/ref and source, plus archive inquiries:
   https://vintagealarm.github.io/cyma-time-o-vox/chronometre/
   English: https://vintagealarm.github.io/en/cyma-time-o-vox/chronometre/
   Deutsch: https://vintagealarm.github.io/de/cyma-time-o-vox/chronometre/

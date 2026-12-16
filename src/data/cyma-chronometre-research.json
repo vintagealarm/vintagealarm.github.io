@@ -29,8 +29,19 @@
   },
   "observed": {
     "title": "表記が揃わない",
-    "intro": "販売ページ、文献、整備記事、動画、SNSから確認できた17件を並べた。",
-    "note": "17件は転載・再出品の重複を防ぐため、元資料ではMovement No.を中心に個体識別を行っている。公開版ではMovement No.を番号帯へマスキングしている。",
+    "intro": "販売ページ、文献、整備記事、動画、SNSから確認できた{count}件を並べた。",
+    "note": "18件は転載・再出品の重複を防ぐため、元資料ではMovement No.を中心に個体識別を行っている。公開版ではMovement No.を番号帯へマスキングしている。",
+    "revisions": [
+      {
+        "id": "OBS-18",
+        "date": "2026-12-16",
+        "note": {
+          "ja": "OBS-18（18YG）を追加。観測個体は18件。",
+          "en": "Added OBS-18 (18YG), bringing the total to 18.",
+          "de": "OBS-18 (18YG) ergänzt. Damit sind 18 Exemplare erfasst."
+        }
+      }
+    ],
     "specimens": [
       {
         "id": "OBS-03",
@@ -115,6 +126,18 @@
         "movementBand": "4桁・不明瞭",
         "caseCode": "—",
         "source": "Alarm am Arm"
+      },
+      {
+        "id": "OBS-18",
+        "sellerRef": "—",
+        "era": "不明",
+        "case": "18YG",
+        "dial": "6時インデックスなし",
+        "chronometre": "—",
+        "adjustment": "5姿勢調整刻印なし",
+        "movementBand": "1桁",
+        "caseCode": "8 6525",
+        "source": "eBay"
       },
       {
         "id": "OBS-01",
@@ -258,6 +281,11 @@
         "label": "UNADJUSTED",
         "title": "金色ケース、UNADJUSTED",
         "body": "逆に、金色ケースでムーブメントにUNADJUSTEDと刻まれた個体もある。"
+      },
+      {
+        "label": "OBS-18",
+        "title": "表記なし、5姿勢調整の刻印なし",
+        "body": "文字盤にクロノメーターがなく、ムーブメントにも5姿勢調整の刻印がない。"
       }
     ]
   },
