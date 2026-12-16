@@ -67,7 +67,7 @@ const homeHref = isEnglish ? `${base}en/` : isGerman ? `${base}de/` : base;
     </details>
     <a class="mast-link" href={homeHref}>VINTAGE ALARM</a>
   </div>
-  <div class="section-mast-right">
+  <div class:list={['section-mast-right', { 'section-mast-right--owner-languages': rightLabel === "OWNER'S NOTE" && resolvedLanguageLinks.length > 0 }]}>
     {resolvedLanguageLinks.length > 0 && (
       <div class="section-language-links" aria-label={isGerman ? 'Sprachauswahl' : isEnglish ? 'Language switcher' : '言語切替'}>
         {resolvedLanguageLinks.map((item: any) => (
@@ -101,6 +101,8 @@ const homeHref = isEnglish ? `${base}en/` : isGerman ? `${base}de/` : base;
   @media(max-width:480px){
     .section-mast-left{gap:5px}
     .section-mast-right{gap:8px}
+    .section-mast-right--owner-languages{flex-wrap:wrap;row-gap:4px}
+    .section-mast-right--owner-languages .section-language-links{flex:none}
     .section-language-links{gap:6px}
     .section-language-link{font-size:9px}
     .section-menu>summary{width:44px;height:44px;font-size:17px}
