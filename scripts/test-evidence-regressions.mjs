@@ -59,10 +59,12 @@ try {
     "jewels: '19 Steine (am gezeigten Exemplar bestätigt)'",
     "jewels: '17 Steine (am gezeigten Exemplar bestätigt)'",
     () => run('spec', false, 'citizen'));
-  replaceOne('src/content/watches/citizen-alarm.md',
-    'caseSize: 約34mm（同一ケース番号資料、リューズ除く）',
-    'caseSize: 37mm（同型資料）',
-    () => run('spec', false, 'citizen'));
+  for (const wrongSize of ['37mm', '37 mm']) {
+    replaceOne('src/content/watches/citizen-alarm.md',
+      'caseSize: 約34 mm（同一ケース番号資料、リューズ除く）',
+      `caseSize: ${wrongSize}（同型資料）`,
+      () => run('spec', false, 'citizen'));
+  }
   const instagramPath = 'measurement/.internal/.virtual/social/instagram-insights-timeseries.md';
   const snap = '### Snapshot — 2026-10-07 07:06–07:07 JST';
   replaceOne(instagramPath, snap,

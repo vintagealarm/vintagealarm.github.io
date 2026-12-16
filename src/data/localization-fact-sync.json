@@ -6,7 +6,7 @@
     {
       "id": "basis-owners-note-meaning-completeness",
       "slug": "basis-alarm",
-      "canonicalValue": "Practical BFG90, five names, luxury contrast, looking/touching/sounding",
+      "canonicalValue": "Practical BFG 90, five names, luxury contrast, looking/touching/sounding",
       "note": "Prevent restoration of the shortened EN/DE summary; no change to Japanese FINAL.",
       "sourceChecks": [
         {
@@ -268,14 +268,14 @@
     {
       "id": "citizen-1958-first-alarm",
       "slug": "citizen-alarm",
-      "canonicalValue": "1958 / Japan's first bell-ringing alarm wristwatch / Cal.A to 980 / two barrels",
+      "canonicalValue": "1958 / Japan's first bell-ringing alarm wristwatch / Cal. A to 980 / two barrels",
       "note": "Keep the strong historical first claim tied to Citizen's own documentation and preserve the unconfirmed JLC-complaint story as legend, not fact.",
       "sourceChecks": [
         {
           "path": "src/content/watches/citizen-alarm.md",
           "mustContain": [
             "国産初のベルが鳴るアラーム腕時計だった。",
-            "初期のCal.Aを経て、Cal.980へ移行した。",
+            "初期のCal. Aを経て、Cal. 980へ移行した。",
             "その経緯を裏付ける記述は確認できない。"
           ]
         },
@@ -301,8 +301,8 @@
           "path": "dist/citizen-alarm/index.html",
           "mustContain": [
             "国産初",
-            "Cal.A",
-            "Cal.980"
+            "Cal. A",
+            "Cal. 980"
           ]
         },
         {
@@ -503,7 +503,7 @@
     {
       "id": "how-they-ring-fig01-omega-tone-spring",
       "slug": "how-they-ring",
-      "canonicalValue": "OMEGA MEMOMATIC / Cal.980 / ring-shaped sound spring struck by hammer",
+      "canonicalValue": "OMEGA MEMOMATIC / Cal. 980 / ring-shaped sound spring struck by hammer",
       "note": "FIG.01 is resolved. Keep the sound spring shape as ring-shaped; do not restore the obsolete rod-shaped wording or the old unresolved caveat.",
       "sourceChecks": [
         {
@@ -554,7 +554,7 @@
       "id": "how-they-ring-fig03-j89-pin-bell-path",
       "slug": "how-they-ring",
       "canonicalValue": "Junghans J89 hammer strikes pin; impact is transmitted to bottom bell",
-      "note": "FIG.03 is the pin-transmission example. The lever is not part of the sounding transmission label. Keep direct bell strike (Basis / Lanco-Fon Cal.1241) distinct from J89 pin-mediated bell sounding.",
+      "note": "FIG.03 is the pin-transmission example. The lever is not part of the sounding transmission label. Keep direct bell strike (Basis / Lanco-Fon Cal. 1241) distinct from J89 pin-mediated bell sounding.",
       "sourceChecks": [
         {
           "path": "src/data/how-they-ring-localizations.ts",
@@ -732,7 +732,7 @@
       "id": "citizen-specimen-movement-evidence",
       "slug": "citizen-alarm",
       "canonicalValue": "shown specimen confirms 19 jewels, PHYNOX dial marking, movement marking CITIZEN / NINETEEN JEWELS / 3 ADJ, and case reference 1407067; same-reference documentation gives approximately 34 mm excluding crowns",
-      "note": "Keep JA / EN / DE aligned to the corrected reading of the specimen photographs. Do not promote Cal.980 itself to specimen-confirmed because the visible movement photos do not show a 980 caliber stamp; keep the approximately 34 mm diameter qualified as same-reference documentation. Public SPEC notes remain limited to the rotating disc and two crowns; detailed markings are retained as provenance, not repeated in SPEC or DEEP DIVE 02.",
+      "note": "Keep JA / EN / DE aligned to the corrected reading of the specimen photographs. Do not promote Cal. 980 itself to specimen-confirmed because the visible movement photos do not show a 980 caliber stamp; keep the approximately 34 mm diameter qualified as same-reference documentation. Public SPEC notes remain limited to the rotating disc and two crowns; detailed markings are retained as provenance, not repeated in SPEC or DEEP DIVE 02.",
       "sourceChecks": [
         {
           "path": "src/content/watches/citizen-alarm.md",

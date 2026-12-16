@@ -63,7 +63,7 @@ export const sourceLibrary: SourceLibraryItem[] = [
     language: 'de',
     matchTerms: ['Leonhard Beitl', 'Alarm am Arm'],
     usedFor: [
-      'Eterna Cal.68とPatent 42,203',
+      'Eterna Cal. 68とPatent 42,203',
       '各社・各モデルの実例と年代比較',
       'A. Schild / Baumgartner / Westcloxなどの搭載例',
       'Vulcain、Cyma、Pierceほか多数の個体資料'

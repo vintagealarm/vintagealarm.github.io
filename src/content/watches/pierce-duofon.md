@@ -28,8 +28,8 @@ ownersNote:
     - アラーム腕時計なのに、未来の空気を先読みしすぎていた。
 spec:
   era: 1960年代初頭
-  caseSize: 36mm
-  caliber: Pierce Cal.135
+  caseSize: 36 mm
+  caliber: Pierce Cal. 135
   jewels: 21石
   frequency: 18,000振動／時
   barrels: 2香箱
@@ -59,13 +59,13 @@ deepDive:
       - Pierceの前身となるLéon Lévy & Frèreは1883年、Léon LévyとThéodore
         Lévyによってスイス・ビエンヌで設立された。創業当初は外部からムーブメントを調達していたが、1930年代初頭には自社でムーブメントの開発・製造を行うようになった。
       - 自社製ムーブメントには13リーニュのクロノグラフCal.130／134があり、1950年代にはCorrectomaticを投入している。Correctomaticは、ケース側の2つのボタンで緩急針を動かし、時計の進み・遅れを調整する機構だった。
-      - Duofonに搭載されたCal.135もPierceが自社開発したムーブメントである。
+      - Duofonに搭載されたCal. 135もPierceが自社開発したムーブメントである。
     citationRefs:
       - "10"
       - "4"
       - "4"
   - number: "02"
-    title: Pierce Cal.135
+    title: Pierce Cal. 135
     subtitle: なぜ赤／白で鳴り方が変わるのか
     paragraphs:
       - Duofonでは、4時位置のリューズ兼プッシャーを操作してWECKERとSIGNALを切り替える。選択された状態は、6時位置下の小窓に赤または白で表示される。
@@ -80,32 +80,32 @@ deepDive:
       src: /videos/pierce-duofon/wecker-signal-switch.mov
       title: 動画で見る
       afterParagraph: 2
-      ariaLabel: Pierce Cal.135 WECKER / SIGNAL切り替えの実機動画
+      ariaLabel: Pierce Cal. 135 WECKER / SIGNAL切り替えの実機動画
     images:
       - src: /images/pierce-duofon/mechanism/05-crown-linkage.webp
         caption: ① 4時位置のリューズを回すと、連動するバーと打撃ピンの位置が動く。
-        alt: Pierce Cal.135 4時位置リューズ操作に連動するバーと打撃ピン
+        alt: Pierce Cal. 135 4時位置リューズ操作に連動するバーと打撃ピン
         afterParagraph: 2
         fullRow: true
       - src: /images/pierce-duofon/mechanism/01-signal-hammer.webp
         caption: ②
           SIGNAL（白・静音側）。青で示した部分がハンマー。打撃ピンがハンマーの打撃位置から外れ、ハンマーは音響体（ゴング）を打たずに自由振動する。
-        alt: Pierce Cal.135 SIGNAL状態 青で示したハンマーと、打撃位置から外れた打撃ピン
+        alt: Pierce Cal. 135 SIGNAL状態 青で示したハンマーと、打撃位置から外れた打撃ピン
         afterParagraph: 2
         fullRow: false
       - src: /images/pierce-duofon/mechanism/02-wecker-hammer.webp
         caption: ③ WECKER（赤・ベル音側）。青で示した部分がハンマー。打撃ピンがハンマーの打撃位置へ入り、ハンマーが音響体（ゴング）を打つ状態になる。
-        alt: Pierce Cal.135 WECKER状態 青で示したハンマーと、打撃位置に入った打撃ピン
+        alt: Pierce Cal. 135 WECKER状態 青で示したハンマーと、打撃位置に入った打撃ピン
         afterParagraph: 2
         fullRow: false
       - src: /images/pierce-duofon/mechanism/03-signal-indicator.webp
         caption: ④ SIGNAL（白）。バーの移動に連動して、6時位置の表示窓が白へ切り替わる。
-        alt: Pierce Cal.135 SIGNAL 白表示へ切り替わる可動バー
+        alt: Pierce Cal. 135 SIGNAL 白表示へ切り替わる可動バー
         afterParagraph: 2
         fullRow: false
       - src: /images/pierce-duofon/mechanism/04-wecker-indicator.webp
         caption: ⑤ WECKER（赤）。同じバーの移動に連動して、6時位置の表示窓が赤へ切り替わる。
-        alt: Pierce Cal.135 WECKER 赤表示へ切り替わる可動バー
+        alt: Pierce Cal. 135 WECKER 赤表示へ切り替わる可動バー
         afterParagraph: 2
         fullRow: false
   - number: "03"
@@ -114,7 +114,7 @@ deepDive:
     paragraphs:
       - 3時位置のリューズは、回す方向によって巻き上げる香箱が変わる。
       - リューズを回すと、切替用のクラウンホイールを載せた揺動レバーが動き、噛み合うラチェット車を切り替える。画像上では、上側に噛み合うと時計側、下側に噛み合うとアラーム側が巻き上がる。
-      - つまりCal.135は、1本のリューズを正逆に回し分けるだけで、時計用とアラーム用の2つの香箱を別々に巻くことができる。
+      - つまりCal. 135は、1本のリューズを正逆に回し分けるだけで、時計用とアラーム用の2つの香箱を別々に巻くことができる。
     citationRefs:
       - "1"
       - "1"
@@ -123,7 +123,7 @@ deepDive:
       src: /videos/pierce-duofon/time-alarm-winding.mov
       title: 動画で見る
       afterParagraph: 3
-      ariaLabel: Pierce Cal.135 3時位置リューズによる時計側／アラーム側の巻き上げ切り替え実機動画
+      ariaLabel: Pierce Cal. 135 3時位置リューズによる時計側／アラーム側の巻き上げ切り替え実機動画
     images:
       - src: /images/IMG_2762-1.jpeg
         caption: メインの香箱（上側）に接続し巻き上げ
@@ -136,12 +136,12 @@ deepDive:
   - number: "04"
     title: Duofonのモデル変遷
     paragraphs:
-      - 1952年のプロトタイプとして記録されている個体は、35mmの金色ケースと圧入式のスチール裏蓋を備える。文字盤にはPierceのブランド表記がなく、掲載資料では販売を目的とした完成品ではなかった可能性が示されている。また、この個体については時刻機構とアラームを1つの香箱で駆動すると記載されている。
+      - 1952年のプロトタイプとして記録されている個体は、35 mmの金色ケースと圧入式のスチール裏蓋を備える。文字盤にはPierceのブランド表記がなく、掲載資料では販売を目的とした完成品ではなかった可能性が示されている。また、この個体については時刻機構とアラームを1つの香箱で駆動すると記載されている。
       - 一方、1955年のPierce技術資料では、完成型のムーブメントは時刻用とアラーム用に独立した2つの香箱を持つと記載されている。1952年プロトタイプに記録された1香箱仕様とは異なる。
-      - 1956年の掲載個体は34mmのステンレスケースと圧入式裏蓋を備え、アラーム時刻を読むための専用スケールを持つ。同時期の別個体には、分目盛まで届く長いアラーム針を備えた仕様も記録されている。
-      - 後期にはケース仕様も変化している。1962年の掲載個体は36mmのステンレスケースとねじ込み式裏蓋を備え、裏蓋は防水仕様とされる。このケースは、それ以前のPierce製アラーム腕時計とは大きく異なるものとして記録されている。また、この個体はCal.135を搭載したPierce最後のモデルとされている。
+      - 1956年の掲載個体は34 mmのステンレスケースと圧入式裏蓋を備え、アラーム時刻を読むための専用スケールを持つ。同時期の別個体には、分目盛まで届く長いアラーム針を備えた仕様も記録されている。
+      - 後期にはケース仕様も変化している。1962年の掲載個体は36 mmのステンレスケースとねじ込み式裏蓋を備え、裏蓋は防水仕様とされる。このケースは、それ以前のPierce製アラーム腕時計とは大きく異なるものとして記録されている。また、この個体はCal. 135を搭載したPierce最後のモデルとされている。
       - 掲載個体は、この後期型に分類される可能性がある。
-      - Duofonのケースについては文献間に記述差がある。一方では、各モデルは主に文字盤で区別され、ケースは共通しているように見えるとされる。別の資料では、34mm・圧入式裏蓋の個体と、36mm・ねじ込み式裏蓋の個体が明確に異なる仕様として掲載されている。
+      - Duofonのケースについては文献間に記述差がある。一方では、各モデルは主に文字盤で区別され、ケースは共通しているように見えるとされる。別の資料では、34 mm・圧入式裏蓋の個体と、36 mm・ねじ込み式裏蓋の個体が明確に異なる仕様として掲載されている。
     citationRefs:
       - "2"
       - "1"
@@ -152,11 +152,11 @@ deepDive:
   - number: "05"
     title: Gruen Duotoneとの関係
     paragraphs:
-      - Pierce Cal.135はGruenにも供給された。
-      - GruenではPierce Cal.135をベースとするムーブメントをCal.920 SSとして採用し、Duo-Tone
-        Precisionに搭載している。記録されている一例は33.1mmの金色ケースと圧入式スチール裏蓋を備え、ムーブメントにはGruenによる追加仕上げと署名が施されている。
+      - Pierce Cal. 135はGruenにも供給された。
+      - GruenではPierce Cal. 135をベースとするムーブメントをCal. 920 SSとして採用し、Duo-Tone
+        Precisionに搭載している。記録されている一例は33.1 mmの金色ケースと圧入式スチール裏蓋を備え、ムーブメントにはGruenによる追加仕上げと署名が施されている。
       - Duo-Toneでも、4時位置のリューズから二段階のアラームを切り替える構造が使われている。ムーブメントの基礎はPierce
-        Cal.135で、GruenではCal.920 SSとして扱われた。
+        Cal. 135で、GruenではCal. 920 SSとして扱われた。
     citationRefs:
       - 3,4
       - 3,4
@@ -170,7 +170,7 @@ deepDive:
         fullRow: false
       - src: /images/gruenduotone2.png
         caption: Duotone ムーブメント
-        alt: Gruen Duo-Tone Precision Cal.920 SS ムーブメント
+        alt: Gruen Duo-Tone Precision Cal. 920 SS ムーブメント
         afterParagraph: 2
         fullRow: false
 sourceMeta:

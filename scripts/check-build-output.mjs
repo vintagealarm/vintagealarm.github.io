@@ -611,7 +611,7 @@ if (howTheyRingRelease.productionPublished) {
   ]) {
     if (!html.includes(marker)) failures.push(`${name}: corrected J89 pin-transmission wording missing`);
   }
-  for (const marker of ['音で見る、', 'アラーム腕時計。', '輪状の音バネを叩く', 'category-tap', 'TAP', '機構図の根拠・資料を見る', 'Cal.980は、ムーブメントに固定された音バネをハンマーが打撃する。', 'Cal.1241は、ハンマーがベル（Glocke）を打撃する。', 'VINTAGE ALARMでの整理です。', 'section-menu', 'href=\"/\"']) {
+  for (const marker of ['音で見る、', 'アラーム腕時計。', '輪状の音バネを叩く', 'category-tap', 'TAP', '機構図の根拠・資料を見る', 'Cal. 980は、ムーブメントに固定された音バネをハンマーが打撃する。', 'Cal. 1241は、ハンマーがベル（Glocke）を打撃する。', 'VINTAGE ALARMでの整理です。', 'section-menu', 'href=\"/\"']) {
     if (!soundProdHtml.includes(marker)) failures.push(`HOW THEY RING: current production marker missing: ${marker}`);
   }
   for (const [name, html, lang, marker, action] of [

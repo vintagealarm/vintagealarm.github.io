@@ -2986,3 +2986,27 @@
 - **検証状態**：旧版で検査の失敗を再現。更新後の版とAPIの一致を隔離環境で検査。実機での試聴と本番の受け入れ条件は別途確認する。
 - **関連**：[Analytics検査](.github/workflows/check-analytics-worker.yml)、[管理画面](cloudflare/analytics-dashboard/worker.js)、[画面テスト](cloudflare/analytics-dashboard/recording-ui.test.mjs)。
 - **日時根拠**：作業端末の時計 2026-12-15T07:50:09Z → 2026-12-15 16:50 JST。
+
+### 2026-12-16 09:54 JST — 日英独の公開表記監査・採択済み軽微校正
+
+- **変更**：採択された6項目に限定。Basisの試聴ラベルを `Basis Alarm（BFG 90）` とし、EN/DEの変換キーを同期。BFG 90、巻き上げ確認窓、通常本文のCal.の空白、英語のcentre/centred、ON/OFFと数値・mm間の空白を確認箇所で揃える。対応する既存fact-syncとbuild/live検査の期待文字列も同期する。Citizen SPECの証拠保護検査は34 mmの限定条件を保持し、旧37mmと37 mmの両誤表記を拒否する。初回CIの失敗（旧34mm要求、run 49687933509）に対する同期。回帰試験の旧fixtureもrun 49688190525で失敗を確認し、現行34 mmを起点に37mmと37 mmの双方の誤値を注入して拒否を試験する。検査の証拠条件は緩和しない。
+- **理由**：2026-12-16の三言語表記揺れ監査に対するユーザーの最終裁定採択・修正指示。意味・事実確度を維持した軽微な校正。
+- **旧状態・棄却**：旧Basisラベルの大小文字・括弧不一致、BFG90、巻上げ表示窓、上記の体裁揺れを修正。Westclox DEの音響説明は現行のピン伝達表記を維持、ARSAのSPECとCASEBACK分類は別階層として維持。所有/掲載個体、同義語、見出し・引用・刻印・URL・音源ID・現物観測値の機械的一括置換はしない。未確認の指摘はHOLD。
+- **影響範囲**：確認した公開WATCH、試聴室、HISTORY、SOURCES、OWNER'S NOTES一覧の文字表記と対応する既存検査。OWNER'S NOTEの趣旨、機構説明、公開フラグ、分類、録音・画像ファイル、研究上の証拠範囲は変更しない。
+- **対象WATCH**：basis-alarm（leadの表記のみ）、wittnauer-10wa、citizen-alarm、cyma-time-o-vox、pierce-duofon、westclox-watchlarm、arsa-blind-alarm。
+- **起点・帰属**：ユーザー提示の監査候補 → AIによる現行ソース照合・限定裁定 → U採択。新規キャッチの発案ではない。
+- **VA温度比較**：語義・文体・比喩・行構成は変更せず、軽微な用字・空白のみ。既存原文の温度を維持。
+- **採否・現在状態**：採択範囲のみ実装。未確認の固有名称と意味変更はHOLD。
+- **検証状態**：現行mainの対象ソース照合済み。候補差分・PR CI・本番確認は別段階。追加照合で見つかったCYMA別録の通常本文および日本語WATCHの検索表示用タイトル・説明も同じ採択済み表記に同期する（刻印・書誌・構造は維持）。公開の明示指示がないためmain統合・デプロイは行わない。
+- **関連**：`src/content/watches/`、`src/content/how-they-ring/basis-alarm.md`、`src/data/how-they-ring-localizations.ts`、`src/data/localization-fact-sync.json`、`scripts/check-build-output.mjs`、`scripts/check-live-site.mjs`。
+- **日時根拠**：現時刻取得 2026-12-16T09:54:16+09:00（JST）。
+
+### 2026-12-16 10:43 JST — 表記校正 PR #313 の本番公開承認
+
+- **変更**：ユーザーの「公開までどうぞ」により、PR #313の採択済み校正をmain統合・GitHub Pages公開の対象とする。
+- **理由**：実装・差分監査後、PR CI（run 49692117819、head `937a05275f633c60ef73bfd4b44e7306a8f36b49`）の全工程が成功した。今回の明示承認で公開権限を確認した。
+- **旧状態・棄却**：前項の実装段階における公開保留を解除する。採択外の候補、他のopen PR、研究・分類・URL・音源の変更は対象外。
+- **影響範囲**：PR #313の22ファイルの校正・検査・判断履歴のみ。今回の追記は公開承認の記録で、公開本文の追加変更はない。
+- **検証状態**：上記headのCI成功、公開対象差分を確認済み。承認追記後のCI、main統合、deploy、live parity、live publication stateは実行結果で個別に確認する。
+- **関連**：[PR #313](https://github.com/vintagealarm/vintagealarm.github.io/pull/313)、[PR CI](https://github.com/vintagealarm/vintagealarm.github.io/actions/runs/49692117819)、`.github/workflows/deploy-pages.yml`。
+- **日時根拠**：今回のユーザー指示受領時のホスト提供JST 2026-12-16 10:43。
