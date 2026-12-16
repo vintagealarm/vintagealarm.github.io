@@ -2997,6 +2997,6 @@
 - **起点・帰属**：ユーザー提示の監査候補 → AIによる現行ソース照合・限定裁定 → U採択。新規キャッチの発案ではない。
 - **VA温度比較**：語義・文体・比喩・行構成は変更せず、軽微な用字・空白のみ。既存原文の温度を維持。
 - **採否・現在状態**：採択範囲のみ実装。未確認の固有名称と意味変更はHOLD。
-- **検証状態**：現行mainの対象ソース照合済み。候補差分・PR CI・本番確認は別段階。公開の明示指示がないためmain統合・デプロイは行わない。
+- **検証状態**：現行mainの対象ソース照合済み。候補差分・PR CI・本番確認は別段階。追加照合で見つかったCYMA別録の通常本文および日本語WATCHの検索表示用タイトル・説明も同じ採択済み表記に同期する（刻印・書誌・構造は維持）。公開の明示指示がないためmain統合・デプロイは行わない。
 - **関連**：`src/content/watches/`、`src/content/how-they-ring/basis-alarm.md`、`src/data/how-they-ring-localizations.ts`、`src/data/localization-fact-sync.json`、`scripts/check-build-output.mjs`、`scripts/check-live-site.mjs`。
 - **日時根拠**：現時刻取得 2026-12-16T09:54:16+09:00（JST）。
