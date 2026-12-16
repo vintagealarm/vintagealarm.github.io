@@ -312,7 +312,7 @@
   .proto-specimen-cards{display:block}
   .proto-specimen-subgroup>summary{min-height:48px}
   .proto-specimen-subgroup .proto-specimen-cards{border-top:0}
-  .proto-specimen-card summary{grid-template-columns:42px minmax(0,1fr) 42px}
+  .proto-specimen-card summary{grid-template-columns:42px minmax(0,1fr) minmax(42px,max-content)}
   .proto-specimen-card dl>div{grid-template-columns:80px minmax(0,1fr)}
 
   .proto-owner-index{overflow-x:auto;scrollbar-width:none}
