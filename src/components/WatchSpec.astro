@@ -1,5 +1,5 @@
 ---
-const { spec, lang = 'ja' } = Astro.props;
+const { spec, lang = 'ja', eraWrapParts } = Astro.props;
 const labels = lang === 'en'
   ? ['Era', 'Case size', 'Cal', 'Jewels', 'Frequency', 'Barrels', 'Winding', 'Acoustic system', 'Notes']
   : lang === 'de'
@@ -20,6 +20,8 @@ const rows = [
 <section class="section spec-section" aria-labelledby="spec" lang={lang}>
   <h2 id="spec">SPEC</h2>
   <dl class="specs">
-    {rows.map(([label, value]) => <div><dt>{label}</dt><dd>{value}</dd></div>)}
+    {rows.map(([label, value], index) => <div><dt>{label}</dt>{index === 0 && lang === 'ja' && eraWrapParts
+      ? <dd data-arsa-era-wrap style="text-wrap:balance"><span style="white-space:nowrap">{eraWrapParts[0]}</span>／<span style="white-space:nowrap">{eraWrapParts[1]}</span><wbr/><span style="white-space:nowrap">{eraWrapParts[2]}</span></dd>
+      : <dd>{value}</dd>}</div>)}
   </dl>
 </section>
