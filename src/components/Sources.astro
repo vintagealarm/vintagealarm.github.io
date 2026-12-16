@@ -72,7 +72,7 @@ const parseInlineLink = (source: string) => {
           const sourceType = resolvedSourceType(source, itemMeta?.type);
           const label = typeLabel[sourceType as keyof typeof typeLabel];
           const displaySource = stripDuplicatedTypePrefix(source, itemMeta?.type, label);
-          const linkedSource = parseInlineLink(displaySource);
+          const sourceLines = displaySource.split('\n');
           const libraryId = resolveSourceLibraryId(displaySource);
 
           return (
@@ -81,13 +81,21 @@ const parseInlineLink = (source: string) => {
               <div class="source-copy">
                 {label && <span class="source-kind">{label}</span>}
                 <span>
-                  {linkedSource ? (
-                    <>
-                      {linkedSource.before}
-                      <a href={linkedSource.href} target="_blank" rel="noopener noreferrer">{linkedSource.label}</a>
-                      {linkedSource.after}
-                    </>
-                  ) : displaySource}
+                  {sourceLines.map((line: string, lineIndex: number) => {
+                    const linkedSource = parseInlineLink(line);
+                    return (
+                      <>
+                        {lineIndex > 0 && <br />}
+                        {linkedSource ? (
+                          <>
+                            {linkedSource.before}
+                            <a href={linkedSource.href} target="_blank" rel="noopener noreferrer">{linkedSource.label}</a>
+                            {linkedSource.after}
+                          </>
+                        ) : line}
+                      </>
+                    );
+                  })}
                 </span>
                 {!isEnglish && !isGerman && libraryId && (
                   <a class="source-library-link" href={`/sources/#${libraryId}`}>資料カード</a>

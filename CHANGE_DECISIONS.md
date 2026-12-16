@@ -3030,3 +3030,14 @@
 - **検証状態**：取得済み正本のsection選択で修正前37023文字、修正後36971文字を算出。CIと実回答Replay・実チャット速度は別判定。
 - **関連**：[PR #314](https://github.com/vintagealarm/vintagealarm.github.io/pull/314)、[失敗CI](https://github.com/vintagealarm/vintagealarm.github.io/actions/runs/49709723817)、[PROJECT](PROJECT.md)。
 - **日時根拠**：今回のユーザー指示受領時のホスト提供JST 2026-12-16 12:54。
+
+### 2026-12-16 13:52 JST — CYMA第06節のバリエーション・Ref.比較を統合
+
+- **変更**：ユーザー指定の第06節原文10段落を採用し、日英独を同期。出典[7]はPamonoとLot-Art / Lawsonsの販売記録2件を1番号内の別行リンクとして追加し、金無垢とのRef.比較は既存購入書類[4]も併記する。既存出典表示は複数行リンクに限り拡張し、WATCHのREVISIONへ追記。
+- **理由**：既存のRef.研究・文字盤の差を本編に反映しつつ、観測個体表の公開範囲を拡大しない。販売店の表記はメーカー公式Ref.と同一視しない。
+- **旧状態・棄却**：第06節のケース・ラグのみの見出し、観測個体表自体の新規公開、画像閲覧が失われたHODINKEEを新規出典とする案は採らない。本文の表現はユーザー指定を保持する。
+- **影響範囲**：CYMA WATCH第06節、出典[7]、引用番号、既存日本語REVISION、日英独出典レンダリングとbuild検査のみ。別録、Movement No.のマスキング、個体データ、画像、他章は変更しない。
+- **検証状態**：既存Ledger・観測データと公開販売ページのRef.およびケース素材の記載を照合。PamonoとLot-Artの現行画像ファイルは直接取得できず、ケース内番号と文字盤の詳細は既存観測記録に基づく。生成HTMLとCIの結果、実ブラウザ表示は別判定。公開承認なしにつきmain統合は行わない。
+- **関連**：`src/content/watches/cyma-time-o-vox.md`、`src/data/cyma-localizations.ts`、`src/components/Sources.astro`、`scripts/check-build-output.mjs`、`src/data/watch-research/cyma-time-o-vox.json`。
+- **起点・帰属**：U原稿・出典構成の指定 → U採用、翻訳・複数行レンダリング・引用番号[4]の併記はAI実装。
+- **日時根拠**：ホスト確認 2026-12-16T13:52:23+09:00（JST）。
