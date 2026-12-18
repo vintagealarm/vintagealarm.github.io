@@ -33,6 +33,15 @@
     "note": "18件は転載・再出品の重複を防ぐため、元資料ではMovement No.を中心に個体識別を行っている。公開版ではMovement No.を番号帯へマスキングしている。",
     "revisions": [
       {
+        "id": "OBS-11",
+        "date": "2026-12-18",
+        "note": {
+          "ja": "裏蓋刻印を確認し、OBS-11のケース素材を18KYGに訂正。観測例は18件のまま。",
+          "en": "The case-back hallmark confirms 18K yellow gold for OBS-11. The total remains 18.",
+          "de": "Die Punze im Gehäuseboden bestätigt für OBS-11 Gelbgold mit 18 Karat. Die Zahl der dokumentierten Exemplare bleibt bei 18."
+        }
+      },
+      {
         "id": "OBS-18",
         "date": "2026-12-16",
         "note": {
@@ -95,7 +104,7 @@
         "id": "OBS-11",
         "sellerRef": "—",
         "era": "不明",
-        "case": "YG",
+        "case": "18YG",
         "dial": "6インデックスなし",
         "chronometre": "—",
         "adjustment": "UNADJUSTED",
@@ -273,14 +282,14 @@
         "body": "掲載個体は18Kケース。文字盤はCHRONOMÈTRE。ムーブメントには5姿勢・温度調整の刻印は見当たらない。"
       },
       {
-        "label": "5姿勢",
+        "label": "5姿勢刻印",
         "title": "表記なし、5姿勢・温度調整刻印",
         "body": "文字盤にChronomètre表記はないが、ムーブメントに「ADJUSTED TO FIVE POSITION(S) AND TEMPERATURE」と刻まれた金色ケース個体がある。"
       },
       {
         "label": "UNADJUSTED",
-        "title": "金色ケース、UNADJUSTED",
-        "body": "逆に、金色ケースでムーブメントにUNADJUSTEDと刻まれた個体もある。"
+        "title": "金無垢ケース、UNADJUSTED",
+        "body": "文字盤にChronomètre表記はなく、ムーブメントにUNADJUSTEDと刻まれた個体"
       },
       {
         "label": "PLAIN",
