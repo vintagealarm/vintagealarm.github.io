@@ -858,6 +858,94 @@
           ]
         }
       ]
+    },
+    {
+      "id": "pierce-striking-pin-and-1954-exhibition",
+      "slug": "pierce-duofon",
+      "canonicalValue": "Hammer blows transmitted through striking pin; Duo Fon presented at Basel Fair in May 1954",
+      "note": "2026-12-18 primary-source cross-check; exhibition is not a retail launch date; hold unverified patent embodiments.",
+      "sourceChecks": [
+        {
+          "path": "src/content/watches/pierce-duofon.md",
+          "mustContain": [
+            "ハンマーの打撃が打撃ピンを介してムーブメント外周の音響体（ゴング）に伝わり",
+            "打撃ピンがハンマーの打撃位置へ入り、打撃が音響体（ゴング）へ伝わる状態になる。",
+            "1954年5月のバーゼル見本市では、新作のアラーム腕時計「Pierce Duo Fon」が紹介されている。",
+            "CH313202A",
+            "US2948105A"
+          ],
+          "mustNotContain": [
+            "ハンマーがムーブメント外周に配置された音響体（ゴング）を打つことで"
+          ]
+        },
+        {
+          "path": "src/data/en-watch-full-research.ts",
+          "mustContain": [
+            "hammer’s blows are transmitted via the striking pin",
+            "The striking pin enters the hammer’s striking position, transmitting the blows to the gong.",
+            "At the Basel Fair in May 1954, the new alarm wristwatch “Pierce Duo Fon” was presented.",
+            "CH313202A",
+            "US2948105A"
+          ],
+          "mustNotContain": [
+            "In WECKER mode, the hammer strikes the acoustic body"
+          ]
+        },
+        {
+          "path": "src/data/de-watch-entry.ts",
+          "mustContain": [
+            "Schläge des Hammers über den Schlagstift",
+            "Der Schlagstift befindet sich in der Schlagposition des Hammers und überträgt die Schläge auf den Klangkörper (Gong).",
+            "Auf der Basler Messe im Mai 1954 wurde die neue Wecker-Armbanduhr „Pierce Duo Fon“ vorgestellt.",
+            "CH313202A",
+            "US2948105A"
+          ],
+          "mustNotContain": [
+            "Bei WECKER schlägt der Hammer auf den um das Werk angeordneten Klangkörper"
+          ]
+        }
+      ],
+      "renderedChecks": [
+        {
+          "path": "dist/pierce-duofon/index.html",
+          "mustContain": [
+            "ハンマーの打撃が打撃ピンを介してムーブメント外周の音響体（ゴング）に伝わり",
+            "打撃ピンがハンマーの打撃位置へ入り、打撃が音響体（ゴング）へ伝わる状態になる。",
+            "1954年5月のバーゼル見本市では、新作のアラーム腕時計「Pierce Duo Fon」が紹介されている。",
+            "CH313202A",
+            "US2948105A"
+          ],
+          "mustNotContain": [
+            "ハンマーがムーブメント外周に配置された音響体（ゴング）を打つことで"
+          ]
+        },
+        {
+          "path": "dist/en/pierce-duofon/index.html",
+          "mustContain": [
+            "hammer’s blows are transmitted via the striking pin",
+            "The striking pin enters the hammer’s striking position, transmitting the blows to the gong.",
+            "At the Basel Fair in May 1954, the new alarm wristwatch “Pierce Duo Fon” was presented.",
+            "CH313202A",
+            "US2948105A"
+          ],
+          "mustNotContain": [
+            "In WECKER mode, the hammer strikes the acoustic body"
+          ]
+        },
+        {
+          "path": "dist/de/pierce-duofon/index.html",
+          "mustContain": [
+            "Schläge des Hammers über den Schlagstift",
+            "Der Schlagstift befindet sich in der Schlagposition des Hammers und überträgt die Schläge auf den Klangkörper (Gong).",
+            "Auf der Basler Messe im Mai 1954 wurde die neue Wecker-Armbanduhr „Pierce Duo Fon“ vorgestellt.",
+            "CH313202A",
+            "US2948105A"
+          ],
+          "mustNotContain": [
+            "Bei WECKER schlägt der Hammer auf den um das Werk angeordneten Klangkörper"
+          ]
+        }
+      ]
     }
   ]
 }
