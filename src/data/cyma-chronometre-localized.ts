@@ -36,8 +36,8 @@ export const cymaChronometreLocalized = {
     mismatch: {
       cards: [
         { label: 'WATCH SHOWN HERE', title: 'Chronomètre on the dial', body: 'The watch shown here has an 18K case and CHRONOMÈTRE on the dial. No marking indicating adjustment to five positions and temperature is visible on its movement.' },
-        { label: 'FIVE POSITIONS', title: 'No Chronomètre marking, five-position and temperature engraving', body: 'A gold-coloured example without Chronomètre on the dial has “ADJUSTED TO FIVE POSITION(S) AND TEMPERATURE” engraved on the movement.' },
-        { label: 'UNADJUSTED', title: 'Gold-coloured case, UNADJUSTED', body: 'Conversely, a gold-coloured example also survives with UNADJUSTED engraved on the movement.' },
+        { label: 'FIVE-POSITION ENGRAVING', title: 'No Chronomètre marking, five-position and temperature engraving', body: 'A gold-coloured example without Chronomètre on the dial has “ADJUSTED TO FIVE POSITION(S) AND TEMPERATURE” engraved on the movement.' },
+        { label: 'UNADJUSTED', title: 'Solid gold case, UNADJUSTED', body: 'This example has no Chronomètre inscription on the dial and has UNADJUSTED engraved on the movement.' },
         { label: 'PLAIN', title: 'No dial inscription, no engraving', body: 'The dial has no “Chronomètre” inscription, and the movement has no “ADJUSTED TO FIVE POSITION(S) AND TEMPERATURE” engraving.' }
       ]
     },
@@ -146,8 +146,8 @@ export const cymaChronometreLocalized = {
     mismatch: {
       cards: [
         { label: 'GEZEIGTES EXEMPLAR', title: 'Chronomètre auf dem Zifferblatt', body: 'Das gezeigte Exemplar besitzt ein 18K-Gehäuse und CHRONOMÈTRE auf dem Zifferblatt. Eine Gravur für Regulierung in fünf Lagen und bei Temperatur ist am Werk nicht zu erkennen.' },
-        { label: 'FÜNF LAGEN', title: 'Keine Chronomètre-Aufschrift, Gravur für fünf Lagen und Temperatur', body: 'Bei einem goldfarbenen Exemplar ohne Chronomètre auf dem Zifferblatt trägt das Werk die Gravur „ADJUSTED TO FIVE POSITION(S) AND TEMPERATURE“.' },
-        { label: 'UNADJUSTED', title: 'Goldfarbenes Gehäuse, UNADJUSTED', body: 'Umgekehrt ist auch ein goldfarbenes Exemplar mit der Werkgravur UNADJUSTED dokumentiert.' },
+        { label: 'GRAVUR FÜR FÜNF LAGEN', title: 'Keine Chronomètre-Aufschrift, Gravur für fünf Lagen und Temperatur', body: 'Bei einem goldfarbenen Exemplar ohne Chronomètre auf dem Zifferblatt trägt das Werk die Gravur „ADJUSTED TO FIVE POSITION(S) AND TEMPERATURE“.' },
+        { label: 'UNADJUSTED', title: 'Massivgoldgehäuse, UNADJUSTED', body: 'Bei diesem Exemplar fehlt die Chronomètre-Aufschrift auf dem Zifferblatt; das Werk trägt die Gravur UNADJUSTED.' },
         { label: 'PLAIN', title: 'Keine Aufschrift, keine Gravur', body: 'Weder steht „Chronomètre“ auf dem Zifferblatt noch trägt das Werk die Gravur „ADJUSTED TO FIVE POSITION(S) AND TEMPERATURE“.' }
       ]
     },
