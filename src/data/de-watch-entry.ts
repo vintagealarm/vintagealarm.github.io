@@ -584,10 +584,10 @@ export const germanWatchEntries: Record<string, GermanWatchEntry> = {
         subtitle: 'Warum Rot und Weiß den Alarmklang verändern',
         paragraphs: [
           'Bei der Duofon wird mit der Krone/Drücker-Kombination bei 4 Uhr zwischen WECKER und SIGNAL umgeschaltet. Der gewählte Zustand wird im kleinen Fenster unterhalb von 6 Uhr rot oder weiß angezeigt.',
-          'Bei WECKER schlägt der Hammer auf den um das Werk angeordneten Klangkörper (Gong) und erzeugt den Alarmton. Bei SIGNAL wird der Klöppel aus der Schlagposition des Hammers bewegt; der Hammer schwingt frei, ohne den Klangkörper zu treffen. In Pierces Technikunterlage von 1955 wird beschrieben, dass diese Umschaltung durch eine Vierteldrehung des Bedienelements bei 4 Uhr erfolgt.',
+          'Bei WECKER werden die Schläge des Hammers über den Schlagstift auf den um das Werk angeordneten Klangkörper (Gong) übertragen, wodurch der Alarmton entsteht. Bei SIGNAL wird der Schlagstift aus der Schlagposition des Hammers bewegt; der Hammer schwingt frei, ohne den Klangkörper zu treffen. In Pierces Technikunterlage von 1955 wird beschrieben, dass diese Umschaltung durch eine Vierteldrehung des Bedienelements bei 4 Uhr erfolgt.',
           'Dieselbe Unterlage nennt zwei Aufgaben einer Wecker-Armbanduhr: Wecken und den Besitzer zu einer festgelegten Zeit erinnern. SIGNAL war für Situationen wie Sitzungen oder gesellschaftliche Anlässe gedacht, in denen ein lauter Alarm nicht für die Umgebung hörbar sein musste.'
         ],
-        citationRefs: ['1', '1', '1'],
+        citationRefs: ['1', '1,4,11,12', '1'],
         mediaStyle: 'compact-sequence',
         video: {
           src: '/videos/pierce-duofon/wecker-signal-switch.mov',
@@ -598,21 +598,21 @@ export const germanWatchEntries: Record<string, GermanWatchEntry> = {
         images: [
           {
             src: '/images/pierce-duofon/mechanism/05-crown-linkage.webp',
-            caption: '① Beim Drehen der Krone bei 4 Uhr bewegt sich die gekoppelte Stange, und die Position des Klöppels verändert sich.',
-            alt: 'Pierce Cal. 135, gekoppelte Stange und Klöppel bei Betätigung der Krone bei 4 Uhr',
+            caption: '① Beim Drehen der Krone bei 4 Uhr bewegt sich die gekoppelte Stange, und die Position des Schlagstifts verändert sich.',
+            alt: 'Pierce Cal. 135, gekoppelte Stange und Schlagstift bei Betätigung der Krone bei 4 Uhr',
             afterParagraph: 2,
             fullRow: true
           },
           {
             src: '/images/pierce-duofon/mechanism/01-signal-hammer.webp',
-            caption: '② SIGNAL — weiß / leise. Der blau markierte Teil ist der Hammer. Der Klöppel liegt außerhalb der Schlagposition des Hammers; der Hammer schwingt frei, ohne den Klangkörper (Gong) anzuschlagen.',
-            alt: 'Pierce Cal. 135 im SIGNAL-Zustand mit blau markiertem Hammer und Klöppel außerhalb der Schlagposition',
+            caption: '② SIGNAL — weiß / leise. Der blau markierte Teil ist der Hammer. Der Schlagstift liegt außerhalb der Schlagposition des Hammers; der Hammer schwingt frei, ohne den Klangkörper (Gong) anzuschlagen.',
+            alt: 'Pierce Cal. 135 im SIGNAL-Zustand mit blau markiertem Hammer und Schlagstift außerhalb der Schlagposition',
             afterParagraph: 2
           },
           {
             src: '/images/pierce-duofon/mechanism/02-wecker-hammer.webp',
-            caption: '③ WECKER — rot / Glockenton. Der blau markierte Teil ist der Hammer. Der Klöppel befindet sich in der Schlagposition des Hammers, sodass der Hammer den Klangkörper (Gong) anschlagen kann.',
-            alt: 'Pierce Cal. 135 im WECKER-Zustand mit blau markiertem Hammer und Klöppel in Schlagposition',
+            caption: '③ WECKER — rot / Glockenton. Der blau markierte Teil ist der Hammer. Der Schlagstift befindet sich in der Schlagposition des Hammers und überträgt die Schläge auf den Klangkörper (Gong).',
+            alt: 'Pierce Cal. 135 im WECKER-Zustand mit blau markiertem Hammer und Schlagstift in Schlagposition',
             afterParagraph: 2
           },
           {
@@ -665,13 +665,14 @@ export const germanWatchEntries: Record<string, GermanWatchEntry> = {
         title: 'Die Entwicklung der Duofon-Modelle',
         paragraphs: [
           'Ein als Prototyp von 1952 dokumentiertes Exemplar besitzt ein 35-mm-goldfarbenes Gehäuse und einen gedrückten Stahlboden. Auf dem Zifferblatt fehlt der Pierce-Schriftzug; die veröffentlichte Quelle deutet darauf hin, dass es möglicherweise kein für den Verkauf bestimmtes fertiges Produkt war. Für dieses Exemplar wird außerdem angegeben, dass Gehwerk und Wecker von nur einem Federhaus angetrieben werden.',
-          'Demgegenüber nennt Pierces Technikunterlage von 1955 für das fertige Werk zwei unabhängige Federhäuser, eines für das Gehwerk und eines für den Wecker. Das unterscheidet sich von der für den Prototyp von 1952 dokumentierten Ein-Federhaus-Ausführung.',
+          'Auf der Basler Messe im Mai 1954 wurde die neue Wecker-Armbanduhr „Pierce Duo Fon“ vorgestellt.',
+          'Pierces Technikunterlage von 1955 nennt für das fertige Werk zwei unabhängige Federhäuser, eines für das Gehwerk und eines für den Wecker. Das unterscheidet sich von der für den Prototyp von 1952 dokumentierten Ein-Federhaus-Ausführung.',
           'Das dokumentierte Exemplar von 1956 besitzt ein 34-mm-Edelstahlgehäuse, einen gedrückten Boden und eine eigene Skala zum Ablesen der Alarmzeit. Für ein weiteres Exemplar aus derselben Zeit ist ein langer Weckerzeiger dokumentiert, der bis zur Minuteneinteilung reicht.',
           'Bei späteren Ausführungen änderte sich auch das Gehäuse. Das dokumentierte Exemplar von 1962 besitzt ein 36-mm-Edelstahlgehäuse und einen geschraubten Boden; der Boden wird als wasserdicht beschrieben. Dieses Gehäuse ist als wesentlich anders als die früheren Pierce-Wecker-Armbanduhren dokumentiert. Außerdem wird dieses Exemplar als letztes Pierce-Modell mit Cal. 135 beschrieben.',
           'Das auf VINTAGE ALARM gezeigte Exemplar könnte zu dieser späteren Ausführung gehören.',
           'Bei den Beschreibungen der Duofon-Gehäuse unterscheiden sich die Quellen. Eine Darstellung legt nahe, dass die Modelle hauptsächlich über die Zifferblätter unterschieden werden und die Gehäuse weitgehend gleich erscheinen. Eine andere Quelle zeigt die 34-mm-Ausführung mit gedrücktem Boden und die 36-mm-Ausführung mit geschraubtem Boden als klar unterschiedliche Spezifikationen.'
         ],
-        citationRefs: ['2', '1', '2', '2', '2', '2,4']
+        citationRefs: ['2', '13', '1', '2', '2', '2', '2,4']
       },
       {
         number: '05',
@@ -709,7 +710,10 @@ export const germanWatchEntries: Record<string, GermanWatchEntry> = {
       { id: '7', type: 'reference' },
       { id: '8', type: 'reference' },
       { id: '9', type: 'reference' },
-      { id: '10', type: 'reference' }
+      { id: '10', type: 'reference' },
+      { id: '11', type: 'primary' },
+      { id: '12', type: 'primary' },
+      { id: '13', type: 'primary' }
     ],
     sources: [
       'Pierce AG, Biel, „Die Wecker-Armbanduhr Duofon mit zwei Lautstärken“ (30.8.1955), abgedruckt in Leonhard Beitl, Alarm am Arm (2009), S. 353–355.',
@@ -721,7 +725,10 @@ export const germanWatchEntries: Record<string, GermanWatchEntry> = {
       '[Grail Watch Wiki — Pierce](https://wiki.grail-watch.com/index.php/Pierce) — nennt die Gründung von Léon Lévy & Frère am 16. Mai 1883.',
       '[Ranfft DB — Pierce Calibers](https://ranfft.org/manufacturer/241-Pierce) — nennt 1883 als Gründungsjahr.',
       '[Watch-Wiki — Pierce](https://www.watch-wiki.net/doku.php?id=pierce) — nennt 1883 als Gründungsjahr.',
-      'Hinweis zum Gründungsjahr: Im Fließtext wird 1883 verwendet. Horlbeck S. 131 nennt 1888, während Beitl S. 670, Grail Watch Wiki, Ranfft DB und Watch-Wiki 1883 nennen. VINTAGE ALARM verwendet daher derzeit 1883 als Textwert; die abschließende Bestätigung durch ein Handelsregister oder eine vergleichbare Primärquelle bleibt offen.'
+      'Hinweis zum Gründungsjahr: Im Fließtext wird 1883 verwendet. Horlbeck S. 131 nennt 1888, während Beitl S. 670, Grail Watch Wiki, Ranfft DB und Watch-Wiki 1883 nennen. VINTAGE ALARM verwendet daher derzeit 1883 als Textwert; die abschließende Bestätigung durch ein Handelsregister oder eine vergleichbare Primärquelle bleibt offen.',
+      '[CH313202A](https://patents.google.com/patent/CH313202A/fr) — Adrien Lévy, angemeldet am 25. Juni 1953, veröffentlicht am 31. März 1956 (Mechanismus zur Umschaltung der Alarmlautstärke).',
+      '[US2948105A](https://patents.google.com/patent/US2948105A/en) — Adrien Lévy, US-Anmeldung am 24. Juni 1954, veröffentlicht am 9. August 1960 (entsprechendes Patent mit demselben Prioritätstag, 25. Juni 1953).',
+      'Journal Suisse d’Horlogerie et de Bijouterie, Mai–Juni 1954 (Nr. 5–6), Bericht über die 24. Schweizer Uhrenmesse, digitaler Scan 206 (Musée international d’horlogerie / The Watch Library).'
     ],
     related: {
       href: '/de/cyma-time-o-vox/',

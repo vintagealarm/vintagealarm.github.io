@@ -409,10 +409,10 @@ export const englishFullResearchBySlug: Record<string, EnglishFullResearch> = {
         subtitle: 'Why the red and white settings change how the alarm sounds',
         paragraphs: [
           'On the Duofon, the crown/pusher at 4 o’clock switches between WECKER and SIGNAL. The selected mode is shown in red or white in the small window below 6 o’clock.',
-          'In WECKER mode, the hammer strikes the acoustic body — the gong — arranged around the movement and produces the audible alarm. In SIGNAL mode, the striking pin moves out of the hammer’s striking position, allowing the hammer to vibrate freely without hitting the gong. Pierce’s 1955 technical document explains that the change is made by turning the 4 o’clock control by one quarter-turn.',
+          'In WECKER mode, the hammer’s blows are transmitted via the striking pin to the acoustic body — the gong — arranged around the movement, producing the audible alarm. In SIGNAL mode, the striking pin moves out of the hammer’s striking position, allowing the hammer to vibrate freely without hitting the gong. Pierce’s 1955 technical document explains that the change is made by turning the 4 o’clock control by one quarter-turn.',
           'The same document gives two uses for an alarm wristwatch: waking the wearer and notifying the owner at a predetermined time. SIGNAL was intended for situations such as meetings or social occasions, where there was no need for a loud alarm to be heard by the people nearby.'
         ],
-        citationRefs: ['1', '1', '1'],
+        citationRefs: ['1', '1,4,11,12', '1'],
         mediaStyle: 'compact-sequence',
         video: {
           src: '/videos/pierce-duofon/wecker-signal-switch.mov',
@@ -436,7 +436,7 @@ export const englishFullResearchBySlug: Record<string, EnglishFullResearch> = {
           },
           {
             src: '/images/pierce-duofon/mechanism/02-wecker-hammer.webp',
-            caption: '③ WECKER — red / audible-alarm side. The blue-marked part is the hammer. The striking pin enters the hammer’s striking position, allowing the hammer to strike the gong.',
+            caption: '③ WECKER — red / audible-alarm side. The blue-marked part is the hammer. The striking pin enters the hammer’s striking position, transmitting the blows to the gong.',
             alt: 'Pierce Cal. 135 in WECKER mode, showing the hammer in blue and the striking pin in striking position',
             afterParagraph: 2
           },
@@ -490,13 +490,14 @@ export const englishFullResearchBySlug: Record<string, EnglishFullResearch> = {
         title: 'Evolution of the Duofon',
         paragraphs: [
           'A watch recorded as a 1952 prototype has a 35 mm gold-coloured case and a press-fit steel caseback. The dial carries no Pierce branding, and the published reference suggests that it may not have been a finished product intended for sale. That prototype is also described as driving both the timekeeping mechanism and the alarm from a single barrel.',
-          'By contrast, Pierce’s 1955 technical document states that the completed movement has two independent barrels, one for timekeeping and one for the alarm. This differs from the single-barrel arrangement recorded for the 1952 prototype.',
+          'At the Basel Fair in May 1954, the new alarm wristwatch “Pierce Duo Fon” was presented.',
+          'Pierce’s 1955 technical document states that the completed movement has two independent barrels, one for timekeeping and one for the alarm. This differs from the single-barrel arrangement recorded for the 1952 prototype.',
           'A documented 1956 example has a 34 mm stainless-steel case, a press-fit caseback and a dedicated scale for reading the alarm time. Another example from the same period is recorded with a longer alarm hand that reaches the minute track.',
           'The case design also changed in later examples. A documented 1962 watch has a 36 mm stainless-steel case and a screw-down caseback described as water-resistant. The case is recorded as being substantially different from earlier Pierce alarm wristwatches. This watch is also described as the final Pierce model fitted with Cal. 135.',
           'The specimen shown on VINTAGE ALARM may belong to this later type.',
           'Published descriptions of Duofon cases do not fully agree. One account suggests that the models are distinguished mainly by their dials and that the cases appear to be shared. Another reference presents the 34 mm press-fit caseback version and the 36 mm screw-down caseback version as clearly different specifications.'
         ],
-        citationRefs: ['2', '1', '2', '2', '2', '2,4']
+        citationRefs: ['2', '13', '1', '2', '2', '2', '2,4']
       },
       {
         number: '05',
@@ -534,7 +535,10 @@ export const englishFullResearchBySlug: Record<string, EnglishFullResearch> = {
       { id: '7', type: 'reference' },
       { id: '8', type: 'reference' },
       { id: '9', type: 'reference' },
-      { id: '10', type: 'reference' }
+      { id: '10', type: 'reference' },
+      { id: '11', type: 'primary' },
+      { id: '12', type: 'primary' },
+      { id: '13', type: 'primary' }
     ],
     sources: [
       'Pierce AG, Biel, “Die Wecker-Armbanduhr Duofon mit zwei Lautstärken” (30 Aug. 1955), reproduced in Leonhard Beitl, Alarm am Arm (2009), pp. 353–355.',
@@ -546,7 +550,10 @@ export const englishFullResearchBySlug: Record<string, EnglishFullResearch> = {
       '[Grail Watch Wiki — Pierce](https://wiki.grail-watch.com/index.php/Pierce) — records the founding of Léon Lévy & Frère on 16 May 1883.',
       '[Ranfft DB — Pierce Calibers](https://ranfft.org/manufacturer/241-Pierce) — gives 1883 as the founding year.',
       '[Watch-Wiki — Pierce](https://www.watch-wiki.net/doku.php?id=pierce) — gives 1883 as the founding year.',
-      'Founding-year note: this page uses 1883. Horlbeck p. 131 gives 1888, while Beitl p. 670, Grail Watch Wiki, Ranfft DB and Watch-Wiki give 1883. VINTAGE ALARM therefore uses 1883 as the current text value while final confirmation from a company register or equivalent primary record remains open.'
+      'Founding-year note: this page uses 1883. Horlbeck p. 131 gives 1888, while Beitl p. 670, Grail Watch Wiki, Ranfft DB and Watch-Wiki give 1883. VINTAGE ALARM therefore uses 1883 as the current text value while final confirmation from a company register or equivalent primary record remains open.',
+      '[CH313202A](https://patents.google.com/patent/CH313202A/fr) — Adrien Lévy, filed 25 June 1953, published 31 March 1956 (alarm sound intensity switching mechanism).',
+      '[US2948105A](https://patents.google.com/patent/US2948105A/en) — Adrien Lévy, US filing 24 June 1954, published 9 August 1960 (corresponding patent based on the same priority date of 25 June 1953).',
+      'Journal Suisse d’Horlogerie et de Bijouterie, May–June 1954 (nos. 5–6), report on the 24th Swiss Watch Fair, digital scan 206 (Musée international d’horlogerie / The Watch Library).'
     ],
     related: {
       href: '/en/cyma-time-o-vox/',
