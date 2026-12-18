@@ -15,6 +15,16 @@
 
 ---
 
+### 2026-12-18 09:57 JST — Pierce Duofon PR #323の本番公開承認
+
+- **変更**：ユーザーの「VAの修正箇所本番まで完全に実装しきっていいからね。」により、PR #323の採択済み修正をmain統合・GitHub Pages公開の対象とする。
+- **理由**：先行CI run 50196266277（head `71359501f2b54b8deb4237cbba644cdfc84e34dc`）の全工程成功、6ファイルの差分・対象範囲を確認。公開権限を明示確認。
+- **旧状態・棄却**：前項の公開保留を解除する。未検証の摩擦バネ、別実施形態、1964年資料、通知文化の追加研究は公開しない。
+- **影響範囲**：PR #323のPierce日英独本文・出典・研究メタデータ・検査・変更履歴のみ。追加の本文修正なし。他PRは対象外。
+- **検証状態**：先行CI全工程成功。承認追記後の変更履歴検査、main統合、デプロイ、live parity・live publication stateは実行結果で判定する。
+- **関連**：[PR #323](https://github.com/vintagealarm/vintagealarm.github.io/pull/323)、[先行CI](https://github.com/vintagealarm/vintagealarm.github.io/actions/runs/50196266277)、.github/workflows/deploy-pages.yml。
+- **日時根拠**：作業環境の時計（Asia/Tokyo） 2026-12-18 09:57 JST。
+
 ### 2026-12-18 09:51 JST — Pierce Duofon外部AI査読の採択と研究保留
 
 - **変更**：本編02と写真③で打撃ピンを介したゴングへの打撃伝達を明示し、対応特許CH313202A・US2948105Aを出典[11][12]として追加。本編04に1954年5月バーゼル見本市での紹介を1文追加し、当時の専門誌を[13]として引用。日英独を同期し、既存日本語研究メタデータ・REVISIONへ反映。
