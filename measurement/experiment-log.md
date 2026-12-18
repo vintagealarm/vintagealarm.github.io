@@ -373,3 +373,32 @@ CYMA判定は、
 - **判断:** 現行Social Routerの週3〜4投稿試験、画像／動画の基本交互運用、micro-Reel検証を維持。サイト大改修・新規予約は本観測だけで実施しない。
 - **再測定:** 同時点で24h・7d・ALLを比較しサンプリングの有無を分離。英語入口→WATCHを再観測する場合も、referrer・内部PVが同期間にあるだけでは**同一訪問でのInstagram→WATCH連続行動**の証明にならない。
 
+
+
+## 2026-12-13 15:37 JST｜公開WATCH 7件：モデル名検索と公開URLの点検
+
+### 条件
+
+- 同時点の公開対象は7モデル。現行ホストの日本語・英語・ドイツ語のWATCHを区別した。
+- 使用した外部ウェブ検索の結果集合を観測。モデル名単独、および同じ語に `mechanischer Armbandwecker Uhr Geschichte` を付けた検索を別々に行った。VAのサイト名・URLは検索語に混ぜていない。
+- 検索語：`ARSA Blind Alarm`、`Basis Alarm BFG 90`、`Citizen Alarm Cal.980`、`CYMA Time-O-Vox Chronomètre`、`Pierce Duofon Cal.135`、`Westclox Watchlarm`、`Wittnauer Alarm 10WA`。
+
+### 確認できたこと
+
+- モデル名単独：7/7で現行の日本語WATCH、7/7で同じモデルの現行英語WATCHを確認。旧ホストではPierceとCYMAが結果に混在し、このツールの結果並びでは現行の対応URLより前に出た。
+- ドイツ語の語を加えた検索：7/7で現行のドイツ語WATCHを確認。旧ホストはPierceとCYMAで再び混在。他モデルの旧URLは、今回の取得結果の範囲では見つからなかった。
+- 公開URLの直接取得は21/21で成功。各URLはHTTP 200、`html lang` 一致、自分自身を指すcanonicalがヘッド内に1件、メタおよびHTTPヘッダーに `noindex` なし。各モデルの3言語で `ja / en / de / x-default` の4つの相互指定が揃っていた。
+- サイトマップは39 URL（各言語13）。WATCHはうち21 URL。意図して検索対象外にしているスマートウォッチ終章はサイトマップに含めず、`noindex,follow` を維持しており、この評価の対象外。
+
+### 判断の限界と次の切り分け
+
+- 上記は使ったウェブ検索の一時点・取得範囲内の観測。Googleの掲載順位・インデックス登録、ChatGPTの白紙会話での発見性、旧URLが残る原因は、この観測だけでは確定しない。
+- 次は現行プロパティのSearch Consoleで、PierceとCYMAから順に登録状況・Googleが選択した正規URL・最終クロールを分けて記録し、WATCHごとの検索表示回数と照合する。
+
+
+### 2026-12-13 17:08 JST — 公開変更日の流入を再測定
+
+- 公開集計 [#68](https://github.com/vintagealarm/vintagealarm.github.io/actions/runs/49085459633) は 17:08:51 JST 取得、終了時刻 17:08:42 JST。前回 [#67](https://github.com/vintagealarm/vintagealarm.github.io/actions/runs/49078010848) は 15:42 JST。直近24hは 8 Visits / 9 PV、7日は 25 / 29、両者 UNSAMPLED / PASS で前回と同じ。7日検索流入4、参照元不明14、Instagram運用7（Instagram 3 + Facebook 4）、英語 HOW THEY RING 入口8。入口と流入分類は別集計なので同じ訪問とは言わない。
+- 24hの最後の非ゼロ集計枠は11:00 JST。これは個々の訪問時刻ではない。TOPの同時再生案内 #288 は17:09 JST公開を確認しており、この取得時点は更新後比較に使えない。従来の試聴コーナー #284 はそれ以前に公開済み。成果観測は公開時刻を起点に同一期間で行う。
+- 30日 125 / 169（サンプリング最大10）、全期間 455 / 589（最大20）。公開JSONが列挙した分類の訪問小計はそれぞれ115・435（Instagramの生の内訳は重ねない）。既存分類のうち Host Migration / Internal Navigation はこの出力に無く、過去の差10・20の行き先をこのJSONだけで確定しない。前回短い未サンプリング区間をつないだ30日 108 / 145 との直接比較も不可。
+- 確認の順序：公開7日後に同じ未サンプリング7日窓で、英語 HOW THEY RING の入口数とWATCHへの回遊を分けて比較。再生ボタンを押したかは現在の集計では測れない。検索は既存 Search Console でPierceとCymaの「Googleが選択した正規URL」を確認するまでインデックスや順位を断定しない。
