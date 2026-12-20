@@ -189,7 +189,7 @@ Research owner: `research/MODERN_DE_LUXE_LEDGER.md` (not a published WATCH). G0 
 
 | ID | Angle / asset | IG state | Other social | Media | Verify | Role | Source |
 |---|---|---|---|---|---|---|---|
-| GLB-01 | HOW THEY RING：GONG / CASEBACKの実機音を入口に各WATCHへ送る | CANDIDATE_NOT_IN_IG_TEXT | X_OR_OTHER_USE_RECHECK_BEFORE_REUSE | READY_EXISTING | READY_FROM_WATCH | URL_FUNNEL | `PROJECT_STATE.md` + `/en/how-they-ring/` canonical funnel |
+| GLB-01 | HOW THEY RING：GONG / CASEBACKの実機音を入口に各WATCHへ送る | PARTIAL | X_OR_OTHER_USE_RECHECK_BEFORE_REUSE | READY_EXISTING | READY_FROM_WATCH | URL_FUNNEL | `PROJECT_STATE.md` + `/en/how-they-ring/` canonical funnel; IG-CIT-WIT-001 (2026-12-21) contrasting sounds + profile CTA and poll, without explicit HOW THEY RING wording |
 
 ## 3. Candidate Review Queue — AI分類 → ユーザー相談 → 正本化
 
@@ -301,6 +301,7 @@ PLANNED / SHOT / EDITED / SCHEDULED はactive lock。同じassetと同じ物理m
 | MR-PIE-001 | INSTAGRAM | PUBLISHED | USER_CONFIRMED | REEL | PIE-07 | PIE-05,PIE-06 | PIE:WECKER-SIGNAL-SWITCH-VIDEO | published 2026-10-05 around 08:30 JST; exact copy in instagram-published-copy; first-hour Insights in instagram-insights-timeseries |
 | IG-WIT-CYM-001 | INSTAGRAM | PUBLISHED | USER_CONFIRMED | REEL | WIT-01 | CYM-01 | IG:WIT-CYM-GONG-SOUND-COMPARISON-20261009 | 2026-10-09 11:53 Instagram Insights + Reel thumbnail; cross-watch audio comparison / CYMA starts at 0:18 by user description; exact posted caption and hashtags not yet screenshot-verified; insights-timeseries + published-copy status entry |
 | IG-CIT-ARS-001 | INSTAGRAM | PUBLISHED | USER_CONFIRMED | REEL | CIT-04 | ARS-01 | SOCIAL:IG-CIT-ARS-001-PUBLISHED-REEL | 2026-10-21 16:54 screenshot IMG_3225–IMG_3232; published caption verified in published-copy; 9s according to retention axis; precise publish minute and exact uploaded final source-file path unknown; Insights timeseries initial snapshot |
+| IG-CIT-WIT-001 | INSTAGRAM | PUBLISHED | USER_CONFIRMED | REEL | GLB-01 | — | SOCIAL:IG-CIT-WIT-001-PUBLISHED-VIDEO | 2026-12-21 07:49 JST caption/poll screenshot; owner confirms separate sound demonstrations; 5分 relative display; exact publish time, media identity, URL and Insights unknown; published-copy |
 
 現在の新規active reservationは0件。MR-PIE-001は2026-10-05にPUBLISHEDへ移行。
 
