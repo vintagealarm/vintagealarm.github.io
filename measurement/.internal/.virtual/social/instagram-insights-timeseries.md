@@ -1784,6 +1784,60 @@
 - views_facebook: 265
 - views_instagram: 105
 
+### Snapshot — 2026-12-21 20:33–20:34 JST — Citizen × Wittnauer
+- observed_at_jst: 2026-12-21 20:33–20:34
+- content_id: IG-CIT-WIT-001
+- content_type: Reel / Facebook cross-post
+- published_at_jst: unknown (publication date 2026-12-21; 07:49 post screen showed 5分)
+- age_of_post_display: 13時間前
+- elapsed_since_publish: unknown (UI relative age retained; exact publication minute unverified)
+- reel_duration: approximately 9s (like-timing axis 0:00–0:09)
+- views: 588
+- views_instagram: 315
+- views_facebook: 273
+- viewers: 218
+- average_watch_time: 5s
+- follows: 3
+- likes: 23
+- likes_instagram: 23
+- likes_facebook: 0
+- comments: 1
+- comments_instagram: 1
+- comments_facebook: 0
+- reposts: 1
+- shares: UI `--` (count unknown; own-post paper-plane icon shows 1, separately preserved)
+- saves: 1
+- profile_accesses: 9
+- bio_link_clicks: unknown
+- skip_rate: 60.8%
+- skip_rate_ui_evaluation: 高 (high)
+- share_rate: 0.4%
+- share_rate_ui_evaluation: 高
+- like_rate: 10.1%
+- like_rate_ui_evaluation: 高
+- save_rate: 0.4%
+- save_rate_ui_evaluation: 高
+- repost_rate: 0.4%
+- repost_rate_ui_evaluation: 高
+- comment_rate: 0.4%
+- comment_rate_ui_evaluation: 高
+- followers: 25.3%
+- non_followers: 74.7%
+- age: 13–17 0% / 18–24 16.7% / 25–34 27.2% / 35–44 19.7% / 45–54 16.4% / 55–64 14.8% / 65+ 5.2%
+- countries: Japan 33.1% / United States 7.9% / Spain 6.6% / Italy 6.2% / France 6.2%
+- gender: unknown
+- poll_response_count: 3 (own-post UI 回答3件)
+- poll_remaining_time: 2日後に終了
+- poll_results: unknown (option split not displayed)
+- normal_reel_graph_note: Instagram-only graph; purple near 300 at ~12h vs dashed typical-Reel curve near 1,600, both visual estimates; actual IG count 315. Typical curve is not combined Facebook/Instagram.
+- like_timing_graph: peak near 0:01 (~27% visually); smaller peaks around 0:03 and 0:07 (~14% visually); near zero at 0:08. This is timing of likes, NOT retention; denominators and exact per-second percentages unknown.
+- retention_curve_observation: unknown (not supplied)
+- top_view_sources: unknown
+- source_status: CANONICAL_LOG_SCREENSHOT
+- screenshot_evidence: IMG_3810.webp; IMG_3811.png; IMG_3812.png; IMG_3813.png; IMG_3814.png; IMG_3815.png; IMG_3816.png
+- note: Same post as 08:17 snapshot. Published caption unchanged in visible text; public post CTA directs to profile. BGM display: Luminary Lofi & Jazz Cafe · Cafe Jazz. 315+273=588. Instagram UI rates preserved as displayed; denominators not inferred. Screenshot set 20:33–34 treated as one observation; no new post, exact publication minute, link clicks, poll option outcomes or demographics beyond visible fields inferred. Raw screenshots not uploaded; durable raw custody unverified.
+
+
 ---
 
 
