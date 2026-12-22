@@ -19,6 +19,10 @@
 
 正本不足、CURRENT不明、SUCCESS CRITERIA不明、またはVerifierが成果物実体へ戻れない場合は `READY` へ進まない。
 
+### 専門担当への短縮引き継ぎ（pilot）
+
+明示的に許可された専門担当へ、既存のTask Envelopeから担当・入力・合格条件・証拠・次の行動のうち必要な情報だけを抽出する。新しい報告形式・常時分業・権限拡張は行わない。Relay v1への対応は[別のpilot](https://github.com/orima1995-create/personal-cognitive-infrastructure/pull/4)に分離する。その変更が正本へ反映されて受入確認が済むまでは、現行の通信契約を維持する。
+
 ### Pre-implementation CHAT AUDIT REPORT — mandatory
 
 非自明なrepository変更・公開変更・研究判断・複数工程では、**SCOPEDの後、実装系の書き込み操作より前に、監査結果をユーザーが見えるチャットへ報告する。**

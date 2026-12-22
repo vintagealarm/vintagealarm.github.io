@@ -17,7 +17,7 @@ VA案件の各ユーザーメッセージに対するfresh boot契約の正本�
 
 ## Manager Control Plane — pilot
 
-通常作業は `.codex/MANAGER_CONTROL_PLANE.md` を管理プロトコルとして使う。Task Envelopeのfield正本は `.codex/TASK_ENVELOPE_TEMPLATE.md`、推論gate正本は `.codex/FAIL_CLOSED_INFERENCE_GUARDS.md`。
+通常作業は `.codex/MANAGER_CONTROL_PLANE.md` を管理プロトコルとして使う（引き継ぎは§1）。Task Envelopeのfield正本は `.codex/TASK_ENVELOPE_TEMPLATE.md`、推論gate正本は `.codex/FAIL_CLOSED_INFERENCE_GUARDS.md`。
 
 - 既定はsingle-agent。非自明な変更・研究判断・複数工程では、SCOPED後・mutation前にユーザーが見えるCHAT AUDIT REPORTを出す。
 - VerifierはBuilderの自己申告ではなく、正本・diff・test / build / render / live / 実物から再判定する。
@@ -25,13 +25,12 @@ VA案件の各ユーザーメッセージに対するfresh boot契約の正本�
 - **normative rule / CURRENTはcanonical ownerを原則1箇所に置く。** PROJECT / AGENTS / PROJECT_STATE等には発見用pointerを複数置いてよいが、domain固有値を再定義しない。
 - 新しいスクリーンショット・実測・資料・ユーザー訂正を受け取った場合は、対象domain Router / canonical sourceのwrite contractを確認する。既存contractが無い場合に新保存先を勝手に作らない。
 - `.codex/config.toml` の `multi_agent = false` は維持する。
-- 明示許可済みの専門担当への引き継ぎでは、既存Task Envelopeから必要な情報だけを抽出する（pilot）。5項目の意味・Relay v1への載せ方は [Shared AI Memory PROTOCOL](https://github.com/orima1995-create/personal-cognitive-infrastructure/blob/main/ai-memory/PROTOCOL.md) の Compact specialist handoff 節を参照し、同節のmain反映を確認できるまでは既存の契約を維持する。Relay以外でも既存の担当・入力・合格条件・証拠・次の行動を短く渡すだけとし、新規形式・常時分業・権限拡張を行わない。
 
 分野別ルーティング:
 
 - 分野別routeのcanonical ownerは `PROJECT.md` §2。AGENTSへ一覧を複製しない。
 - SNS / Instagram / X / YouTube → `measurement/.internal/.virtual/social/ROUTER.md`。投稿案はその後 `measurement/.internal/.virtual/social/content-inventory.md`。
-- Council / 焼いて → `council-worker/V3.md` + `council-worker/README.md` + `council-worker/src/v3.ts` + `council-worker/src/index.ts`。
+- Council / 焼いて → [PROJECT §1](PROJECT.md#va-council)。
 - 個人時計台帳 → cross-repo `orima1995-create/watchdiary-ios` のCURRENT Issue群。
 - 対象が絞れている場合、全ルールやリポジトリ全体を理由なく読み直さない。
 
@@ -55,13 +54,12 @@ WATCH / OWNER'S NOTE用の個体研究は、特別な理由がない限り **Pie
    - 特許、軍用、障害支援、特別展示、企業内のモデル変遷等、その時計でだけ必要な論点を追加する
 
 運用ルール:
+- 研究再開 → [SITE_RULES.md](SITE_RULES.md#research-resume-pilot)。
 - archiveや制度史の資料が面白くても、上のどの箱を更新するのか説明できなければP0へ昇格しない。
 - 「契約書が見つかるまで完成しない」のように、単一の未発見資料を研究全体のblockerへしない。
 - Council / 焼いてで研究計画を作る場合も、この既存VA frameを先に適用し、その後に時計固有の論点だけ追加する。
 - 既存研究にこの順序から外れた枝がある場合、証拠は捨てずにCONTEXT / APPENDIX / HOLDへ降格して保持する。
 - **Research Evidence Ingress**: 別チャットを含む新しい画像・資料・一次資料・seller回答・ユーザー訂正を受け取った場合、対象WATCHに既存Research Ledgerがあれば**詳細証拠・出典・逐次履歴をLedgerへ追記**する。既存Research Map / Current Task Boardがある場合は、その証拠がCURRENT / OPEN / HOLD / next actionを変える時だけMapも更新する。公開WATCH本文は新証拠の受領だけで自動変更しない。既存Ledger / Mapが無いWATCHへ、AI都合で新しい台帳を作らない。
-
-- **未解決事項の再開条件（pilot）**: 重要なOPEN / HOLDを他担当へ引き継ぐ、または研究を中断する時は、既存Research Map / Current Task Boardの該当項目に `UNKNOWN`（判断対象）、`REQUIRED EVIDENCE`（何が判明すれば判断できるか・必要な原資料）、`FALSIFIER`（仮説がある場合の具体的な反証条件。該当なしはN/A）、`NEXT ACTION`（次の担当・行動、障害があれば明示）を必要な分だけ併記する。詳細出典・探索済み範囲・反証は既存Ledgerへの参照で足りる。未確認を事実へ昇格させず、探索失敗は探索範囲の否定結果として残し、単一の未解決事項で独立して進められる研究を止めない。既存項目に追記し、過去全件の書き直し・新台帳・公開本文の自動変更はしない。実共同研究で再指示回数・重複探索・再開精度・証拠脱落を比較し、効果未確認の間はpilotとする。
 
 **画像証拠の原本保存**：`research/IMAGE_EVIDENCE_CUSTODY_CONTRACT.md` を正本として必要時に読む。記録先は既存Research Ledger。新DBは作らない。
 

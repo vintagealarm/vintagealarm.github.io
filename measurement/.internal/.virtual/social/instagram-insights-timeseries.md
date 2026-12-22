@@ -1733,6 +1733,111 @@
 - screenshot_evidence: IMG_3236.jpeg; IMG_3237.png; IMG_3238.png; IMG_3239.png; IMG_3240.png; IMG_3241.png; IMG_3242.png; IMG_3243.png
 - note: Same Citizen × ARSA Reel as the 16:54 snapshot, not a new post. 16:54 Insights showed 1,168 views/764 viewers and 1 link click; this observation is later and shows 1,917/1,444 and 2 link clicks. Relative-age display does not establish exact publish minute. Instagram source distribution Reels tab + Explore = 94.8% of displayed view sources; this supports recommendation-surface distribution, NOT proof that the third-party Wittnauer 10WA feature by `little_unnecessary_machines` caused this Reel's distribution; see instagram-operations.md for attribution limitations. Post-page plane icon shows 4 while Insights share count is '--'; preserve separately.
 
+### Snapshot — 2026-12-21 08:17 JST — Citizen × Wittnauer
+- observed_at_jst: 2026-12-21 08:17
+- content_id: IG-CIT-WIT-001
+- content_type: Reel / Facebook cross-post
+- published_at_jst: unknown (publication date 2026-12-21)
+- elapsed_since_publish: unknown (earlier 07:49 screen showed 5分; already visible 28 minutes before this observation)
+- reel_duration: approximately 9s (retention axis 0:00–0:09)
+- views: 370
+- viewers: 2
+- average_watch_time: 14s
+- follows: 0
+- likes: 5
+- comments: 1
+- reposts: 0
+- shares: UI `--` (count unknown)
+- saves: 1
+- skip_rate: 1.2%
+- share_rate: 0.0%
+- like_rate: 5.8%
+- save_rate: 1.2%
+- repost_rate: 0.0%
+- comment_rate: 1.2%
+- profile_accesses: unknown
+- bio_link_clicks: unknown
+- followers: 13.7%
+- non_followers: 86.3%
+- age: unknown
+- countries: unknown
+- gender: unknown
+- source_status: CANONICAL_LOG_SCREENSHOT
+- note: Own-post UI and Insights both show 370 views, 5 likes, 1 comment. Facebook cross-post explicitly shown; 105 + 265 = 370; Facebook share of displayed views 71.62%, not unique reach or causal increment. All observed likes/comments on Instagram. Viewer count 2 and other rates preserved as displayed; denominator, reporting scope and update latency unknown, no reconciliation by assumption. Average watch time exceeds 9s axis; replay or metric scope not independently confirmed. Comment author and whether poll contributes to comment count unknown. No separate vote results or site referral shown. Raw screenshot files inspected in current conversation; durable raw custody not verified.
+- audience_detail: UI states demographic data unavailable because fewer than 100 accounts took action in selected period
+- comment_rate_ui_evaluation: 高
+- comments_facebook: 0
+- comments_instagram: 1
+- like_rate_ui_evaluation: 高
+- like_timing_graph: Single visible spike to 100% around 0:06; per-second count unknown
+- likes_facebook: 0
+- likes_instagram: 5
+- normal_reel_graph_note: Instagram-only graph (UI explicitly excludes Facebook): purple line appears above usual Reel dashed gray line at the displayed early interval; no exact comparator value extracted
+- poll_results: unknown (not displayed)
+- repost_rate_ui_evaluation: 低
+- retention_curve_observation: Graph near 100% initially, drops to 50% around first 2s and remains there through 0:09; chart visual only, denominator not established
+- save_rate_ui_evaluation: 高
+- screenshot_evidence: IMG_3766.webp; IMG_3767.png; IMG_3768.png; IMG_3769.png; IMG_3770.png; IMG_3771.png; IMG_3772.png
+- share_rate_ui_evaluation: 低
+- skip_rate_ui_evaluation: 低
+- top_source_feed_pct: 100
+- views_facebook: 265
+- views_instagram: 105
+
+### Snapshot — 2026-12-21 20:33–20:34 JST — Citizen × Wittnauer
+- observed_at_jst: 2026-12-21 20:33–20:34
+- content_id: IG-CIT-WIT-001
+- content_type: Reel / Facebook cross-post
+- published_at_jst: unknown (publication date 2026-12-21; 07:49 post screen showed 5分)
+- age_of_post_display: 13時間前
+- elapsed_since_publish: unknown (UI relative age retained; exact publication minute unverified)
+- reel_duration: approximately 9s (like-timing axis 0:00–0:09)
+- views: 588
+- views_instagram: 315
+- views_facebook: 273
+- viewers: 218
+- average_watch_time: 5s
+- follows: 3
+- likes: 23
+- likes_instagram: 23
+- likes_facebook: 0
+- comments: 1
+- comments_instagram: 1
+- comments_facebook: 0
+- reposts: 1
+- shares: UI `--` (count unknown; own-post paper-plane icon shows 1, separately preserved)
+- saves: 1
+- profile_accesses: 9
+- bio_link_clicks: unknown
+- skip_rate: 60.8%
+- skip_rate_ui_evaluation: 高 (high)
+- share_rate: 0.4%
+- share_rate_ui_evaluation: 高
+- like_rate: 10.1%
+- like_rate_ui_evaluation: 高
+- save_rate: 0.4%
+- save_rate_ui_evaluation: 高
+- repost_rate: 0.4%
+- repost_rate_ui_evaluation: 高
+- comment_rate: 0.4%
+- comment_rate_ui_evaluation: 高
+- followers: 25.3%
+- non_followers: 74.7%
+- age: 13–17 0% / 18–24 16.7% / 25–34 27.2% / 35–44 19.7% / 45–54 16.4% / 55–64 14.8% / 65+ 5.2%
+- countries: Japan 33.1% / United States 7.9% / Spain 6.6% / Italy 6.2% / France 6.2%
+- gender: unknown
+- poll_response_count: 3 (own-post UI 回答3件)
+- poll_remaining_time: 2日後に終了
+- poll_results: unknown (option split not displayed)
+- normal_reel_graph_note: Instagram-only graph; purple near 300 at ~12h vs dashed typical-Reel curve near 1,600, both visual estimates; actual IG count 315. Typical curve is not combined Facebook/Instagram.
+- like_timing_graph: peak near 0:01 (~27% visually); smaller peaks around 0:03 and 0:07 (~14% visually); near zero at 0:08. This is timing of likes, NOT retention; denominators and exact per-second percentages unknown.
+- retention_curve_observation: unknown (not supplied)
+- top_view_sources: unknown
+- source_status: CANONICAL_LOG_SCREENSHOT
+- screenshot_evidence: IMG_3810.webp; IMG_3811.png; IMG_3812.png; IMG_3813.png; IMG_3814.png; IMG_3815.png; IMG_3816.png
+- note: Same post as 08:17 snapshot. Published caption unchanged in visible text; public post CTA directs to profile. BGM display: Luminary Lofi & Jazz Cafe · Cafe Jazz. 315+273=588. Instagram UI rates preserved as displayed; denominators not inferred. Screenshot set 20:33–34 treated as one observation; no new post, exact publication minute, link clicks, poll option outcomes or demographics beyond visible fields inferred. Raw screenshots not uploaded; durable raw custody unverified.
+
+
 ---
 
 

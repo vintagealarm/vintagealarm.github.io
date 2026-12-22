@@ -533,3 +533,35 @@ Listen to the actual recordings on HOW THEY RING — link in bio.
 - **Sound demonstration evidence:** Post screenshot includes HOW THEY RING audio-player frame (ARSA row). Earlier prepublication edit videos documented the two-player operation; actual posted Reel's entire visual/audio sequence is **not** fully verifiable from this single still. Do not claim the screenshot verifies continuous overlap or an exact audiovisual editing sequence.
 - **No specifically rejected directions inferred:** Only choices visible in the full published caption are treated as adopted; reasons for omitted lines or shots remain unverified.
 - **Insights:** Observed separately in `instagram-insights-timeseries.md` under `IG-CIT-ARS-001`; not duplicated here.
+
+---
+
+## Citizen Alarm × Wittnauer 10WA — sound comparison with poll (IG-CIT-WIT-001)
+
+### Published caption — screenshot verified 2026-12-21 07:49 JST
+
+- Account: `vintagealarm` (Instagram).
+- Source: user-provided published comments/caption screenshot and owner's report that the two watches are sounded individually with a poll. Device clock 07:49; relative display `5分`. Exact publication timestamp, permalink, video duration and final media-file identity unknown. Actual audio/video not independently reviewed; screenshot establishes the caption and poll, not acoustic measurements.
+
+```text
+Two alarm watches, two completely different voices. 🔔
+First, the Citizen Alarm — a classic cicada-like buzz.
+Then, the Wittnauer 10WA — a clear, high bell tone.
+Which one do you prefer?
+Want to hear more? Head to my profile.
+#vintagewatch #alarmwatch #mechanicalwatch #citizenalarm #wittnauer
+```
+
+### Published poll — screenshot verified
+
+- Question in caption: Which one do you prefer?
+- Options in displayed order: Wittnauer 10WA / Citizen Alarm.
+- UI: `投票・3日後に終了` (poll ends in 3 days); exact closing timestamp and vote counts/results not shown.
+
+### Final creative selection / provenance
+
+- **USER / published:** owner reports sounding Citizen Alarm and Wittnauer 10WA separately and attaching a preference poll. Caption presents Citizen first (cicada-like buzz), Wittnauer second (clear, high bell tone); these are published qualitative descriptions, not independent acoustic measurements.
+- **Adopted hook:** contrasting sound characters, listener choice, and a profile CTA; no historical or movement-origin claims in the caption. No specifically rejected direction is inferred.
+- **CTA:** `Want to hear more? Head to my profile.` No direct URL or explicit HOW THEY RING name in the caption. Existing canonical route remains Instagram Reel → profile → English HOW THEY RING (`/en/how-they-ring/`); no fresh observation of profile link or site arrival from this post.
+- **Insights:** pending; no votes, views or other performance counts supplied. At subsequent observations use the existing Insights / operations logs and comparable elapsed-time windows; record poll counts/shares as available, distinguishing poll participation from representative preference or attributable site traffic. No new operating policy or series adoption inferred.
+
