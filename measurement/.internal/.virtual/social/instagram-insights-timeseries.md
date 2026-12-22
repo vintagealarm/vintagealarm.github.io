@@ -1838,6 +1838,60 @@
 - note: Same post as 08:17 snapshot. Published caption unchanged in visible text; public post CTA directs to profile. BGM display: Luminary Lofi & Jazz Cafe · Cafe Jazz. 315+273=588. Instagram UI rates preserved as displayed; denominators not inferred. Screenshot set 20:33–34 treated as one observation; no new post, exact publication minute, link clicks, poll option outcomes or demographics beyond visible fields inferred. Raw screenshots not uploaded; durable raw custody unverified.
 
 
+### Snapshot — 2026-12-22 08:01–08:02 JST — Citizen × Wittnauer
+- observed_at_jst: 2026-12-22 08:01–08:02
+- content_id: IG-CIT-WIT-001
+- content_type: Reel / Facebook cross-post
+- published_at_jst: unknown (publication date 2026-12-21; earlier 07:49 post screen showed 5分)
+- age_of_post_display: 1日前
+- elapsed_since_publish: unknown (user reports approximately one day; exact publish minute unknown)
+- reel_duration: approximately 9s (retention axis 0:00–0:09)
+- views: 655
+- views_instagram: 382
+- views_facebook: 273
+- viewers: 263
+- average_watch_time: 5s
+- follows: 3
+- likes: 30
+- likes_instagram: 30
+- likes_facebook: 0
+- comments: 2
+- comments_instagram: 2
+- comments_facebook: 0
+- reposts: 2
+- shares: UI `--` (count unknown; own-post paper-plane icon 1 preserved separately)
+- saves: 1
+- profile_accesses: 9
+- bio_link_clicks: unknown
+- skip_rate: 63.3%
+- skip_rate_ui_evaluation: 高
+- share_rate: 0.7%
+- share_rate_ui_evaluation: 高
+- like_rate: 10.8%
+- like_rate_ui_evaluation: 高
+- save_rate: 0.4%
+- save_rate_ui_evaluation: 低
+- repost_rate: 0.7%
+- repost_rate_ui_evaluation: 高
+- comment_rate: 0.7%
+- comment_rate_ui_evaluation: 高
+- followers: 26.2%
+- non_followers: 73.8%
+- age: 13–17 0% / 18–24 15.2% / 25–34 27.0% / 35–44 21.9% / 45–54 15.2% / 55–64 15.0% / 65+ 5.6%
+- countries: Japan 38.2% / United States 7.2% / Spain 6.1% / France 5.6% / India 5.3%
+- gender: unknown
+- poll_response_count: 4 (own-post UI 回答4件)
+- poll_remaining_time: 2日後に終了
+- poll_results: unknown (option split not displayed)
+- top_view_sources: Feed 53.7% / Reels tab 27.8% / Stories 8.6% / Explore 7.2% / Profile 1.3%; remaining 1.4 percentage points not shown
+- normal_reel_graph_note: Instagram-only graph; at the latest purple endpoint ~380 vs usual dashed curve ~1,690 (visual estimate, about 23% of comparator); no exact baseline value; do not use combined views
+- retention_curve_observation: visually about 100% at 0:00, 85% at 0:01, 57% at 0:02, 40% at 0:03, 31% at 0:04, 28% at 0:05, 23% at 0:06, 21% at 0:07, 18% at 0:08, 14% at 0:09; visual estimates only
+- like_timing_graph: visually ~14% at 0:00, peak ~29% at 0:01, ~11% at 0:02–03, ~7% at 0:04–06, ~11% at 0:07, ~1% at 0:08, ~4% at 0:09; not retention; exact counts unknown
+- source_status: CANONICAL_LOG_SCREENSHOT
+- screenshot_evidence: IMG_3824.webp; IMG_3825.png; IMG_3826.png; IMG_3827.png; IMG_3828.png; IMG_3829.png; IMG_3830.png; IMG_3831.png
+- note: Same IG-CIT-WIT-001, not a new post. Date inferred from prior 2026-12-21 snapshots, device clock 08:01–08:02 and user's approximately one-day description; image itself does not print the capture date. Own-post screen displays 616 views / 28 likes / 2 comments / 2 reposts / paper-plane 1; Insights displays 655 / 30 / 2 / 2 / shares --; retain both surfaces without assuming refresh order or cause. 382+273=655. Caption matches existing published-copy; BGM display Luminary Lofi & Jazz Cafe · Cafe Jazz. Raw screenshots not uploaded to GitHub; durable raw custody unverified. No poll preference, site arrival, share count or gender inferred.
+
+
 ---
 
 
