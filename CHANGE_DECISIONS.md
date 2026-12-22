@@ -15,6 +15,27 @@
 
 ---
 
+### 2026-12-22 11:52 JST — 研究再開pilotの配置修正
+
+- **変更**：研究再開条件はSITE_RULES、許可済み担当への短縮引き継ぎはManager §1へ移す。AGENTSには短い案内を残し、重複していたCouncilの案内を既存のPROJECT §1へ向ける。
+- **理由**：起動文書への追記でReplay Eval 17件が文字数上限を超えたため。起動手順・採点・上限は変えず、対象の作業だけで規約本文を読む。
+- **旧状態・棄却**：pilotの目的と過去判断は維持。上限緩和、一括規約置換、他PRとのまとめ直しはしない。
+- **影響範囲**：このDraft PRの規約・判断履歴のみ。研究事実、サイト、Council実装、送信・権限、既存Relay v1契約は変更しない。
+- **検証状態**：既存26件の証拠抽出と文字数を固定資料で再計算。CI、実AIでのReplay、共同運用の効果は別検証。
+- **関連**：[PR #325](https://github.com/vintagealarm/vintagealarm.github.io/pull/325)、旧head `245d4234`、[CI失敗の記録](https://github.com/vintagealarm/vintagealarm.github.io/actions/runs/50634941366/job/156241942231)。
+- **日時根拠**：ホスト確認 2026-12-22T11:52:46+09:00（JST）。
+
+### 2026-12-20 23:01 JST — 専門担当の短縮引き継ぎと研究再開条件のpilot
+
+- **変更**：既存AGENTSの研究フレームに、重要なOPEN / HOLDの再開時に判断対象・必要証拠・反証条件・次の担当行動を残す運用を追記。専門担当への短縮引き継ぎは既存Task Envelopeから抽出し、Relay v1への対応規則はPCI側の正本を参照する。
+- **理由**：受け渡し時のコンテキスト重複を減らし、未解決事項の再探索・再指示を減らすため。外部ガイドの設計を既存契約と比較した結果、接続部分だけを選択した。効果は未測定。
+- **旧状態・棄却**：既存の権限・証拠・single-agent・独立検証・研究記録契約を維持。TEAM.md、voice.md、新規エージェント、DB、通信形式、全件遡及改稿は新設しない。単一の未解決事項を研究全体の停止条件にしない。
+- **影響範囲**：AGENTS.mdのManager参照および時計研究の標準フレーム、判断履歴のみ。既存研究台帳の事実、公開WATCH、サイト、Council実装、個人情報、外部通信、他PRは変更しない。PCI側との統合は別PRであり、両正本の整合確認まで共同運用の有効化を主張しない。
+- **検証状態**：AGENTSのbranch再取得で追加箇所以外の原文保持を確認。差分・decision log CI・実共同研究での効果はそれぞれ別判定。独立レビュー・実Relay往復・main統合・公開は未実施。
+- **関連**：AGENTS変更commit `a0e9c6a8733064ecd4dc3862c2abf83cef0dd641`、[PCI Draft PR #4](https://github.com/orima1995-create/personal-cognitive-infrastructure/pull/4)、既存の規約整理[PR #248](https://github.com/vintagealarm/vintagealarm.github.io/pull/248)（統合時に追加規則の移管・競合を確認）。
+- **起点・帰属**：外部資料の紹介はU、差分抽出はCouncil起点・A、Uがpilot改修を承認。
+- **日時根拠**：ホスト確認 2026-12-20T23:01:40+09:00（JST）。
+
 ### 2026-12-18 14:57 JST — CYMA観測個体11の素材訂正と三言語反映
 
 - **変更**：OBS-11のケース素材表記をYGから18YGに訂正。代表例の5姿勢ラベルとUNADJUSTEDの見出し・説明を日英独で合わせ、経緯を更新履歴に追記する。

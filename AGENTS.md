@@ -17,7 +17,7 @@ VA案件の各ユーザーメッセージに対するfresh boot契約の正本�
 
 ## Manager Control Plane — pilot
 
-通常作業は `.codex/MANAGER_CONTROL_PLANE.md` を管理プロトコルとして使う。Task Envelopeのfield正本は `.codex/TASK_ENVELOPE_TEMPLATE.md`、推論gate正本は `.codex/FAIL_CLOSED_INFERENCE_GUARDS.md`。
+通常作業は `.codex/MANAGER_CONTROL_PLANE.md` を管理プロトコルとして使う（引き継ぎは§1）。Task Envelopeのfield正本は `.codex/TASK_ENVELOPE_TEMPLATE.md`、推論gate正本は `.codex/FAIL_CLOSED_INFERENCE_GUARDS.md`。
 
 - 既定はsingle-agent。非自明な変更・研究判断・複数工程では、SCOPED後・mutation前にユーザーが見えるCHAT AUDIT REPORTを出す。
 - VerifierはBuilderの自己申告ではなく、正本・diff・test / build / render / live / 実物から再判定する。
@@ -30,7 +30,7 @@ VA案件の各ユーザーメッセージに対するfresh boot契約の正本�
 
 - 分野別routeのcanonical ownerは `PROJECT.md` §2。AGENTSへ一覧を複製しない。
 - SNS / Instagram / X / YouTube → `measurement/.internal/.virtual/social/ROUTER.md`。投稿案はその後 `measurement/.internal/.virtual/social/content-inventory.md`。
-- Council / 焼いて → `council-worker/V3.md` + `council-worker/README.md` + `council-worker/src/v3.ts` + `council-worker/src/index.ts`。
+- Council / 焼いて → [PROJECT §1](PROJECT.md#va-council)。
 - 個人時計台帳 → cross-repo `orima1995-create/watchdiary-ios` のCURRENT Issue群。
 - 対象が絞れている場合、全ルールやリポジトリ全体を理由なく読み直さない。
 
@@ -54,6 +54,7 @@ WATCH / OWNER'S NOTE用の個体研究は、特別な理由がない限り **Pie
    - 特許、軍用、障害支援、特別展示、企業内のモデル変遷等、その時計でだけ必要な論点を追加する
 
 運用ルール:
+- 研究再開 → [SITE_RULES.md](SITE_RULES.md#research-resume-pilot)。
 - archiveや制度史の資料が面白くても、上のどの箱を更新するのか説明できなければP0へ昇格しない。
 - 「契約書が見つかるまで完成しない」のように、単一の未発見資料を研究全体のblockerへしない。
 - Council / 焼いてで研究計画を作る場合も、この既存VA frameを先に適用し、その後に時計固有の論点だけ追加する。
