@@ -2618,3 +2618,21 @@ Listen to the actual recordings on HOW THEY RING — link in bio.
 - Audience: Japan 33.1→38.2% (+5.1pp), US 7.2%, Spain 6.1%, France 5.6%, India 5.3%; 25–44 48.9%, 18–44 64.1%, 55+ 20.6%. No gender data. Descriptive quotients only: 3/263=1.14% follows/viewers, 9/263=3.42% profile accesses/viewers; cannot establish linked individual journey or metric scope. 
 - AI analysis / decision candidate, not adopted: keep sound contrast as a candidate; prioritize one controlled change to the opening, e.g. visible comparison premise and first alarm immediately, both distinct sounds before major drop if technically possible; verify actual audio and current edit before judging cause. Compare same-age Instagram-only views, skip, 3-second retention, profile accesses/follows and confirmed HOW THEY RING arrivals; avoid treating Facebook totals as Instagram reach. Do not repost, change published caption, frequency or strategy on this observation alone.
 - Validation at write: arithmetic (IG+FB), unique observation/field names, insertion position and unchanged existing text checked; full npm validator/report not executed locally in connector session.
+
+## 2026-12-24 JST — Christmas special: Alarm Bells (USER_CONFIRMED concept / working copy; MEDIA_PENDING)
+
+- User approved a newly filmed cross-watch Christmas chorus (fixed camera / watches join one by one, with rhythmic edits or layering of actual mechanical alarm sounds). Reject a simple montage of reused clips because it would feel repetitive; use only physically available watches, with no requirement to include absent specimens. No individual watch list, footage, final shot sequence, actual audio mix or publication has been verified. No personal-collection framing (user explicitly removed “my collection”). BGM-free real alarm audio is the working direction, subject to checking the newly shot material.
+- Seasonal exception concept, not a change to the normal micro-Reel strategy. No new asset boundaries or media keys are confirmed; therefore do not create an Assignment/Execution Brief or mark existing assets reserved before the actual watch/media selection is agreed. This is a planning record, not a published-copy entry.
+- Working English caption (user revision reflected; not media-verified):
+
+> Jingle Bells? No, Alarm Bells. 🔔
+>
+> A little Christmas chorus of vintage mechanical alarm watches.
+>
+> Merry Christmas from VINTAGE ALARM. 🎄
+>
+> #VintageAlarm #AlarmWatch #VintageWatch #MechanicalWatch #MerryChristmas
+
+- Japanese rendering: ジングルベル？ いや、アラームベル。ヴィンテージ機械式アラーム腕時計たちによる、小さなクリスマスの合奏。VINTAGE ALARMより、メリークリスマス。
+- GPT timing recommendation (not user-confirmed or scheduled): 2026-12-24 23:00 JST (India 19:30, Germany 15:00, UK 14:00, New York 09:00, Los Angeles 06:00 on Dec 24). Alternative Dec 25 08:00 JST for Europe/US Christmas Eve; Dec 24 21:00 JST for Asia emphasis. Rationale: historical VA Insights record repeated India shares in the 20–30% range with US and European reach; this is a timezone-based judgment, not an experimentally established optimal slot. Current follower active hours / holiday performance unavailable. Actual filming and publish time remain unconfirmed.
+- Source: user conversation 2026-12-24 JST; historical regional distribution in this operations log and instagram-insights-timeseries.md; date supplied by current conversation context. No external posting or scheduling performed.
