@@ -4122,3 +4122,12 @@ Byte-identical local original-image copies retained under workspace `output/ARSA
 - **Patent family / WEB-CONFIRMED:** [US12429828B2](https://patents.google.com/patent/US12429828B2/en) の本文・請求項・書誌を再取得。米国出願 US18/318,511（2023-05-16）、日本出願 JP2022-095631（2022-06-14）を優先権の基礎とし、2025-09-30に米国特許取得。米国請求項1は触読モード移行時のロックパルス、請求項3は静電容量変化による移行を記載。日本特許 [JP7898948B2](https://patents.google.com/patent/JP7898948B2/ja#claims) とは同じ出願ファミリーだが請求項構成を同一とみなさない。2026年の日本特許の説明は維持し、出典11に米国資料を補足。製品採用・2021年対談との因果は未確認。
 - **Translation:** [Citizen Design, By Eye and Touch](https://www.design.citizenwatch-global.com/en/article/items/20240330-83) の ENGINEER’S EYE を再確認。歯車は常に回転方向へ力を受けるのであって、負荷の大きさが一定との意味ではない。英語版のconstant loadを修正。無銘個体ラベルを日本語に合わせ、HorlbeckのEnicar帰属は出典5に維持。
 
+
+### 2026-10-23 — Reddit実使用者調査の質問対象を「針」に限定（USER_CORRECTION / SCOPE）
+**INGRESS:** ユーザー明示訂正「針だけでいいんですがReddit」、続いて「一旦それも再記憶して」。投稿実行ではなく、後日の質問対象を確定する研究方針の保存指示。
+
+**REDDIT CURRENT — HANDS ONLY:** 触読時計を実際に使う／使った人が、時針・分針、アラーム時計の場合はアラーム針に直接触れた際の感触、指先での識別、針が動いて表示がずれる経験を問う。実使用者の自己申告を各人の体験として扱い、ARSA全機種の挙動へ一般化しない。動作確認のために時計を新たに押したり強く触れたりする実験は依頼しない。
+
+**REDDIT EXCLUDED:** 触覚点・文字盤の点配置、前蓋や開閉、リューズ、時計選び、アラーム音、修理・型式・製造年代は、このReddit質問では聞かない。これらは別の史料・現存個体・機構比較の研究から消すという意味ではない。WatchUSeekの現存個体・史料探索とは別ルート。
+
+**ATTRIBUTION:** Uが収集範囲を針のみに訂正 → Uが後日の再利用可能な記録を明示要求。Aは記録・出典照合のみ。Reddit投稿・実回答・人間による使用実験は未実施。
